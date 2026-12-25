@@ -62,8 +62,8 @@ const $=id=>document.getElementById(id);
 let pdf=null,page=1,scale=1.25,tool='pen',strokes=[],current=null,undoStack=[],cardCount=0;
 const ink=$('ink'),ctx=ink.getContext('2d'),paper=$('paper'),cards=$('cards');
 if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-function sizeCanvas(){const r=paper.getBoundingClientRect();ink.width=Math.max(1,Math.round(r.width*devicePixelRatio));ink.height=Math.max(1,Math.round(r.height*devicePixelRatio));ink.style.width=r.width+'px';ink.style.height=r.height+'px';ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);redraw();}
-function redraw(){const r=paper.getBoundingClientRect();ctx.clearRect(0,0,r.width,r.height);for(const s of strokes){ctx.save();ctx.globalAlpha=s.alpha;ctx.strokeStyle=s.color;ctx.lineWidth=s.width;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();s.points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke();ctx.restore();}}
+function sizeCanvas(){const w=paper.clientWidth,h=paper.clientHeight;ink.width=Math.max(1,Math.round(w*devicePixelRatio));ink.height=Math.max(1,Math.round(h*devicePixelRatio));ink.style.width=w+'px';ink.style.height=h+'px';ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);redraw();}
+function redraw(){const w=paper.clientWidth,h=paper.clientHeight;ctx.clearRect(0,0,w,h);for(const s of strokes){ctx.save();ctx.globalAlpha=s.alpha;ctx.strokeStyle=s.color;ctx.lineWidth=s.width;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();s.points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke();ctx.restore();}}
 new ResizeObserver(sizeCanvas).observe(paper);sizeCanvas();
 let workspaceZoom=1;function point(e){const r=ink.getBoundingClientRect();return{x:(e.clientX-r.left)/workspaceZoom,y:(e.clientY-r.top)/workspaceZoom};}
 document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{tool=b.dataset.tool;document.querySelectorAll('[data-tool]').forEach(x=>x.classList.toggle('active',x===b));$('status').textContent='Tool: '+tool;});
