@@ -15,6 +15,12 @@
   ],
   "icons": [
     {
+      "src": "./apple-touch-icon.png?v=6",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
       "src": "./icon.svg?v=5",
       "sizes": "any",
       "type": "image/svg+xml",
