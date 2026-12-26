@@ -95,6 +95,22 @@
 @media(max-width:650px){.notesBackBubble{right:12px;bottom:14px}}
 
 .cardMoreActions{position:absolute;top:4px;right:4px;z-index:4;border:1px solid #e1e6ee;border-radius:50%;background:#fff;padding:4px 10px;font-size:20px;line-height:1;box-shadow:0 2px 8px #0001;touch-action:manipulation}
+
+/* PDF Study Screen: hide all chrome while retaining a small floating control bar */
+.app.pdfStudyView .top,
+.app.pdfStudyView #pdfPane>.paneHead,
+.app.pdfStudyView #pdfPane>.toolbar,
+.app.pdfStudyView #pdfPane>.status{display:none!important}
+.app.pdfStudyView #pdfPane{display:flex;width:100%!important;flex:1 1 100%;min-width:0}
+.app.pdfStudyView #pdfScroll{flex:1;min-height:0}
+.pdfStudyFloatBar{display:none;position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:1300;align-items:center;gap:7px;padding:7px;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid #d9e1eb;border-radius:24px;box-shadow:0 5px 24px #14243a2a}
+.app.pdfStudyView #pdfStudyFloatBar{display:flex}
+.pdfStudyFloatBar button{border:0;border-radius:18px;padding:10px 15px;font-size:13px;font-weight:800;color:#245889;background:#eef5fc;touch-action:manipulation}
+.pdfStudyFloatBar button.lockAction{background:#172b43;color:#fff}
+.app.studyLocked #pdfStudyFloatBar{display:none!important}
+.app.pdfStudyView #notesBackBubble{display:none!important}
+@media(max-width:650px){.pdfStudyFloatBar{bottom:10px}.pdfStudyFloatBar button{padding:9px 12px}}
+
 </style>
 </head>
 <body>
@@ -131,14 +147,14 @@
 <div class="app hidden">
 <header class="top"><div><div class="brand">KURAMA</div><div class="sub">MEDICAL NOTES STUDIO · PROTOTYPE 1.7</div></div><div class="actions"><button id="libraryBtn" type="button">⌂ Library</button><button id="saveBtn" title="Save notes on this device">Save</button><button id="helpBtn">How to use</button></div></header>
 <main class="workspace" id="workspace">
-<section class="pane pdfPane" id="pdfPane" style="width:50%"><div class="paneHead"><span class="paneTitle">📄 PDF READER</span><div class="actions"><button id="pdfFocusBtn" type="button" title="Read and annotate PDF full screen">⛶ Focus PDF</button><button class="btn primary" id="importPdfBtn" type="button">＋ Import PDF</button></div></div><div class="toolbar"><button class="tool" id="prevPage">‹</button><span class="small" id="pageLabel">No PDF loaded</span><button class="tool" id="nextPage">›</button><button class="tool" id="zoomOut">−</button><button class="tool" id="zoomIn">＋</button><button class="tool" id="addText">Add selected text →</button><button class="tool" id="cropBtn">Crop image</button><button class="tool" id="pdfAnnotateBtn">✎ Annotate PDF</button><select class="tool" id="pdfPenType" aria-label="PDF pen type"><option value="pen">Pen</option><option value="highlighter">Highlighter</option><option value="pencil">Pencil</option><option value="eraser">Eraser</option></select><input class="tool" id="pdfPenColor" type="color" value="#202b3a" title="PDF ink colour" style="width:42px;padding:3px"><label class="tool" style="font-size:11px">Size <input id="pdfPenWidth" type="range" min="1" max="24" step="0.5" value="2" style="width:72px;vertical-align:middle"></label><button class="tool" id="pdfUndoBtn">↶ Undo PDF</button></div><div class="pdfScroll" id="pdfScroll"><div class="empty" id="pdfEmpty"><div class="big">📚</div><b>Bring your textbook into KURAMA</b><span>Import a PDF, select text and send it to your notes, or crop a diagram.</span><button class="btn primary" id="choosePdfBtn" type="button">Choose PDF</button></div><div id="pdfPages"></div></div><div class="status"><span id="pdfStatus">If buttons do nothing, open this HTML file in Safari or Chrome—not the Files/ChatGPT preview.</span><span>PDF panel</span></div></section>
+<section class="pane pdfPane" id="pdfPane" style="width:50%"><div class="paneHead"><span class="paneTitle">📄 PDF READER</span><div class="actions"><button id="pdfFocusBtn" type="button" title="Read and annotate PDF full screen">⛶ Focus PDF</button><button id="pdfStudyViewBtn" type="button" title="Hide PDF controls for full-screen study">⛶ Study Screen</button><button class="btn primary" id="importPdfBtn" type="button">＋ Import PDF</button></div></div><div class="toolbar"><button class="tool" id="prevPage">‹</button><span class="small" id="pageLabel">No PDF loaded</span><button class="tool" id="nextPage">›</button><button class="tool" id="zoomOut">−</button><button class="tool" id="zoomIn">＋</button><button class="tool" id="addText">Add selected text →</button><button class="tool" id="cropBtn">Crop image</button><button class="tool" id="pdfAnnotateBtn">✎ Annotate PDF</button><select class="tool" id="pdfPenType" aria-label="PDF pen type"><option value="pen">Pen</option><option value="highlighter">Highlighter</option><option value="pencil">Pencil</option><option value="eraser">Eraser</option></select><input class="tool" id="pdfPenColor" type="color" value="#202b3a" title="PDF ink colour" style="width:42px;padding:3px"><label class="tool" style="font-size:11px">Size <input id="pdfPenWidth" type="range" min="1" max="24" step="0.5" value="2" style="width:72px;vertical-align:middle"></label><button class="tool" id="pdfUndoBtn">↶ Undo PDF</button></div><div class="pdfScroll" id="pdfScroll"><div class="empty" id="pdfEmpty"><div class="big">📚</div><b>Bring your textbook into KURAMA</b><span>Import a PDF, select text and send it to your notes, or crop a diagram.</span><button class="btn primary" id="choosePdfBtn" type="button">Choose PDF</button></div><div id="pdfPages"></div></div><div class="status"><span id="pdfStatus">If buttons do nothing, open this HTML file in Safari or Chrome—not the Files/ChatGPT preview.</span><span>PDF panel</span></div></section>
 <div class="divider" id="divider" title="Drag to resize panels"></div>
 <section class="pane notesPane" id="notesPane"><div class="paneHead"><span class="paneTitle">✍️ MY NOTES</span><div class="actions"><button id="notesFocusBtn" type="button" title="Study notes in full workspace">⛶ Focus Notes</button><button id="studyViewBtn" type="button" title="Hide all toolbars for full-screen study">⛶ Study Screen</button><select id="paperStyle" aria-label="Paper style"><option value="plain">Plain</option><option value="ruled">Ruled</option><option value="grid">Grid</option><option value="dot">Dot</option></select><button id="addFlow">＋ Flowchart box</button></div></div><div class="penDock" id="tools">
 <div class="penQuick"><button class="dockIcon" id="undo" title="Undo">↶</button><button class="dockIcon" id="redoInk" title="Redo">↷</button><button class="dockIcon" id="clearNotes" title="Clear handwriting">▤</button><span class="dockDivider"></span><button class="quickPen active" data-quick-pen="pen" title="Pen">✎</button><button class="quickPen" data-quick-pen="highlighter" title="Highlighter">▰</button><button class="quickPen" data-quick-pen="lasso" title="Lasso">◌</button><button class="quickPen" data-quick-pen="eraser" title="Eraser">▱</button><button class="addPenTool" id="penTypeButton" type="button">＋ Add tool ▾</button><div class="penTypeMenu hidden" id="penTypeMenu"><button data-pen="flow">♧ Flow Pen</button><button data-pen="art">✎ Art Pen</button><button data-pen="pen">✎ Pen</button><button data-pen="ballpoint">✐ Ballpoint Pen</button><button data-pen="technical">✎ Technical Pen</button><button data-pen="pencil">✏ Pencil</button><button data-pen="highlighter">▰ Highlighter</button><button data-pen="eraser">▱ Eraser</button><button data-pen="lasso">◌ Lasso</button><button data-pen="laser">➤ Laser Pen</button></div></div>
 <div class="penTips" aria-label="Pen colours"><button class="penTip active" data-color="#202b3a" title="Black"><i style="--tip:#202b3a"></i></button><button class="penTip" data-color="#2868b2" title="Blue"><i style="--tip:#2868b2"></i></button><button class="penTip" data-color="#e53935" title="Red"><i style="--tip:#e53935"></i></button><button class="penTip" data-color="#c026d3" title="Purple"><i style="--tip:#c026d3"></i></button><button class="penTip" data-color="#f59e0b" title="Orange"><i style="--tip:#f59e0b"></i></button><button class="penTip" data-color="#16834a" title="Green"><i style="--tip:#16834a"></i></button><input type="color" id="color" value="#202b3a" title="Custom colour"></div>
 <div class="penSettings"><label class="thicknessControl" for="width"><span>Thickness</span><input id="width" type="range" min="0.5" max="12" step="0.1" value="2" title="Pen thickness"><output id="widthValue" for="width">2.0</output></label><button class="tool" data-tool="text">T Text</button><span class="small">Two fingers to zoom · Apple Pencil to write</span><span class="selectionActions hidden" id="selectionActions"><span class="lassoHint" id="selectionCount">Selected</span><button type="button" id="lassoActionsBtn">⋯ Actions</button><button type="button" id="deleteSelection" class="deleteSelection">Delete</button><button type="button" id="deselectInk">Deselect</button></span></div>
 </div><div class="notesZoomBar"><span class="small">Workspace zoom</span><button id="notesZoomOut" type="button">−</button><span class="zoomLabel" id="notesZoomLabel">100%</span><button id="notesZoomIn" type="button">＋</button><button id="notesZoomReset" type="button">100%</button><span class="small">Max 1000%</span></div><div class="notesArea" id="notesArea"><div id="paperStage"><div class="paper" id="paper"><canvas class="ink" id="ink"></canvas><svg class="inkVector" id="inkVector" aria-hidden="true"></svg><div class="noteItems" id="noteItems"></div></div></div></div><div class="status"><span id="noteStatus">Ready · Draw with finger or stylus</span><span>Autosave in this browser</span></div></section>
-</main><button id="pdfBubble" class="pdfBubble" type="button" aria-label="Return to PDF" title="Open PDF and notes side by side">📄 PDF</button><button id="notesBackBubble" class="notesBackBubble" type="button" aria-label="Return to notes" title="Return to PDF and notes side by side">✍ Notes</button><div id="studyFloatBar" class="studyFloatBar"><button id="studyToolsBtn" type="button">✎ Tools</button><button id="studyLockBtn" class="lockAction" type="button">🔒 Lock screen</button></div><div id="studyLockShield" class="studyLockShield" aria-label="Workspace locked"><button id="studyUnlockBtn" class="studyUnlockBtn" type="button">🔒 Locked · Tap to unlock</button></div></div>
+</main><button id="pdfBubble" class="pdfBubble" type="button" aria-label="Return to PDF" title="Open PDF and notes side by side">📄 PDF</button><button id="notesBackBubble" class="notesBackBubble" type="button" aria-label="Return to notes" title="Return to PDF and notes side by side">✍ Notes</button><div id="pdfStudyFloatBar" class="pdfStudyFloatBar"><button id="pdfStudyToolsBtn" type="button">↗ Show tools</button><button id="pdfStudyNotesBtn" type="button">✍ Notes</button><button id="pdfStudyLockBtn" class="lockAction" type="button">🔒 Lock screen</button></div><div id="studyFloatBar" class="studyFloatBar"><button id="studyToolsBtn" type="button">✎ Tools</button><button id="studyLockBtn" class="lockAction" type="button">🔒 Lock screen</button></div><div id="studyLockShield" class="studyLockShield" aria-label="Workspace locked"><button id="studyUnlockBtn" class="studyUnlockBtn" type="button">🔒 Locked · Tap to unlock</button></div></div>
 <div class="modalShade hidden" id="helpModal"><div class="modal"><h2>Welcome to KURAMA 1.7</h2><p><b>PDF:</b> Import a PDF. Select text with touch/mouse and tap “Add selected text”. Use “Crop image”, then drag over a diagram to place it in notes.</p><p><b>Notes:</b> Write with Apple Pencil or stylus. Choose a pen style and colour, pinch with two fingers to zoom, then pan the enlarged white canvas. Use Lasso to circle strokes, drag the selection to move it, or Delete to remove it. Add a flowchart box or switch paper style.</p><p><b>Resize:</b> Drag the divider between PDF and notes. Your notes are saved locally in this browser; this is an early prototype, not yet a native iPad app.</p><div class="modalFoot"><button class="primary" id="closeHelp">Got it</button></div></div></div>
 <div id="toast" class="toast hidden"></div>
 <input id="pdfInput" type="file" accept="application/pdf,.pdf" hidden>
@@ -181,16 +197,26 @@ function layoutPaper(){
  paper.classList.add('infinitePages');
  setNotesZoom(notesZoom);fitCanvas();
 }
+function addNotesPagePairs(){
+ notePageCount+=2;
+ basePaperHeight=Math.max(basePaperHeight,notePageHeight*notePageCount);
+ const paper=$('paper'),stage=$('paperStage');
+ paper.style.height=basePaperHeight+'px';paper.style.minHeight=basePaperHeight+'px';
+ stage.style.height=basePaperHeight*notesZoom+'px';
+ paper.style.setProperty('--note-page-height',notePageHeight+'px');
+ fitCanvas();saveCurrentNotebook();
+ setStatus('Two new note pages added · keep writing');
+}
+function extendNotesPagesForY(y){
+ if(!Number.isFinite(y))return;
+ const triggerAt=basePaperHeight-Math.max(120,notePageHeight*.2);
+ if(y>=triggerAt)addNotesPagePairs();
+}
 function extendNotesPages(){
- const area=$('notesArea'),bottom=(area.scrollTop+area.clientHeight)/notesZoom;
- if(bottom>=basePaperHeight/notesZoom-Math.max(250,(area.clientHeight/notesZoom)*1.3)){
-  notePageCount+=2;basePaperHeight=notePageHeight*notePageCount;
-  const paper=$('paper'),stage=$('paperStage');
-  paper.style.height=basePaperHeight+'px';paper.style.minHeight=basePaperHeight+'px';
-  stage.style.height=basePaperHeight*notesZoom+'px';
-  paper.style.setProperty('--note-page-height',notePageHeight+'px');
-  fitCanvas();saveCurrentNotebook();
- }
+ const area=$('notesArea');
+ const visibleBottom=(area.scrollTop+area.clientHeight)/notesZoom;
+ const triggerAt=basePaperHeight-Math.max(180,(area.clientHeight/notesZoom)*.45);
+ if(visibleBottom>=triggerAt)addNotesPagePairs();
 }
 $('notesArea').addEventListener('scroll',extendNotesPages,{passive:true});
 const areaObserver=new ResizeObserver(()=>{layoutPaper()});areaObserver.observe($('notesArea'));setTimeout(layoutPaper,120);
@@ -291,8 +317,8 @@ function finishStroke(){
 }
 function selectByLasso(poly){if(poly.length<3)return;selectedStrokeIds.clear();for(const st of strokes){if(st.points.some(q=>pointInPolygon(q,poly)))selectedStrokeIds.add(st.id)}redrawInk();closeLassoMenu();setStatus(selectedStrokeIds.size?'Lasso selected '+selectedStrokeIds.size+' stroke(s) · tap inside selection for actions':'No handwriting inside lasso');}
 $('ink').addEventListener('pointerdown',e=>{if(pinchActive)return;const p=coords(e);if(tool==='text'){let t=prompt('Enter note text');if(t)addTextCard(t,p.x,p.y);return}if(tool==='lasso'&&selectedStrokeIds.size){const selected=strokes.filter(st=>selectedStrokeIds.has(st.id));let xs=[],ys=[];selected.forEach(st=>st.points.forEach(q=>{xs.push(q.x);ys.push(q.y)}));if(xs.length&&p.x>=Math.min(...xs)-12/notesZoom&&p.x<=Math.max(...xs)+12/notesZoom&&p.y>=Math.min(...ys)-12/notesZoom&&p.y<=Math.max(...ys)+12/notesZoom){selectionDrag={start:p,last:p,ids:[...selectedStrokeIds],moved:false};drawing=true;drawPointer=e.pointerId;try{$('ink').setPointerCapture(e.pointerId)}catch(_){}return}}if(tool==='lasso'){drawing=true;drawPointer=e.pointerId;lassoPath=[p];try{$('ink').setPointerCapture(e.pointerId)}catch(_){}redrawInk();return}
-snapshot();drawing=true;drawPointer=e.pointerId;try{$('ink').setPointerCapture(e.pointerId)}catch(_){}const base=Number($('width').value)/notesZoom;activeStroke={id:'s'+(++strokeId),points:[p],lastMoveAt:Date.now(),color:tool==='eraser'?'#000':$('color').value,width:base*(tool==='pencil'?.72:tool==='highlighter'?4:tool==='art'?1.8:tool==='flow'?1.35:tool==='technical'?.65:1),alpha:tool==='highlighter'?.25:tool==='pencil'?.62:tool==='laser'?.75:1,erase:tool==='eraser',dash:tool==='laser'?[5/notesZoom,4/notesZoom]:[]};redrawInk();});
-$('ink').addEventListener('pointermove',e=>{if(!drawing||e.pointerId!==drawPointer||pinchActive)return;const p=coords(e);if(selectionDrag){const g=selectionDrag;if(!g.moved&&Math.hypot(p.x-g.start.x,p.y-g.start.y)<6/notesZoom)return;if(!g.moved){snapshot();g.moved=true}const dx=p.x-g.last.x,dy=p.y-g.last.y;strokes.forEach(st=>{if(g.ids.includes(st.id))st.points.forEach(q=>{q.x+=dx;q.y+=dy})});g.last=p;redrawInk();return}if(tool==='lasso'){lassoPath.push(p);redrawInk();return}if(activeStroke){const coalesced=e.getCoalescedEvents?e.getCoalescedEvents():[e];coalesced.forEach(ev=>{const q=coords(ev);const prev=activeStroke.points[activeStroke.points.length-1];if(Math.hypot(q.x-prev.x,q.y-prev.y)>.12)activeStroke.points.push(q)});activeStroke.lastMoveAt=Date.now();clearTimeout(shapeHoldTimer);const heldStroke=activeStroke;shapeHoldTimer=setTimeout(()=>{if(activeStroke!==heldStroke||Date.now()-heldStroke.lastMoveAt<500)return;const shape=recognizeHeldShape(heldStroke);if(shape){heldStroke.points=shape;heldStroke.shape='auto';heldStroke.holdCorrected=true;redrawInk();setStatus('Straightened · lift Apple Pencil when ready')}} ,520);redrawInk();}});
+extendNotesPagesForY(p.y);snapshot();drawing=true;drawPointer=e.pointerId;try{$('ink').setPointerCapture(e.pointerId)}catch(_){}const base=Number($('width').value)/notesZoom;activeStroke={id:'s'+(++strokeId),points:[p],lastMoveAt:Date.now(),color:tool==='eraser'?'#000':$('color').value,width:base*(tool==='pencil'?.72:tool==='highlighter'?4:tool==='art'?1.8:tool==='flow'?1.35:tool==='technical'?.65:1),alpha:tool==='highlighter'?.25:tool==='pencil'?.62:tool==='laser'?.75:1,erase:tool==='eraser',dash:tool==='laser'?[5/notesZoom,4/notesZoom]:[]};redrawInk();});
+$('ink').addEventListener('pointermove',e=>{if(!drawing||e.pointerId!==drawPointer||pinchActive)return;const p=coords(e);if(selectionDrag){const g=selectionDrag;if(!g.moved&&Math.hypot(p.x-g.start.x,p.y-g.start.y)<6/notesZoom)return;if(!g.moved){snapshot();g.moved=true}const dx=p.x-g.last.x,dy=p.y-g.last.y;strokes.forEach(st=>{if(g.ids.includes(st.id))st.points.forEach(q=>{q.x+=dx;q.y+=dy})});g.last=p;redrawInk();return}if(tool==='lasso'){lassoPath.push(p);redrawInk();return}if(activeStroke){extendNotesPagesForY(p.y);const coalesced=e.getCoalescedEvents?e.getCoalescedEvents():[e];coalesced.forEach(ev=>{const q=coords(ev);const prev=activeStroke.points[activeStroke.points.length-1];if(Math.hypot(q.x-prev.x,q.y-prev.y)>.12)activeStroke.points.push(q)});activeStroke.lastMoveAt=Date.now();clearTimeout(shapeHoldTimer);const heldStroke=activeStroke;shapeHoldTimer=setTimeout(()=>{if(activeStroke!==heldStroke||Date.now()-heldStroke.lastMoveAt<500)return;const shape=recognizeHeldShape(heldStroke);if(shape){heldStroke.points=shape;heldStroke.shape='auto';heldStroke.holdCorrected=true;redrawInk();setStatus('Straightened · lift Apple Pencil when ready')}} ,520);redrawInk();}});
 function stopDraw(e){if(!drawing)return;if(selectionDrag){const tapped=!selectionDrag.moved;selectionDrag=null;drawing=false;drawPointer=null;if(tapped)showLassoMenu();else{saveCurrentNotebook();setStatus('Lasso selection moved · press Save to keep your work')}return}if(tool==='lasso'){drawing=false;drawPointer=null;selectByLasso(lassoPath);lassoPath=[];return}if(activeStroke)finishStroke();drawPointer=null;}
 $('ink').addEventListener('pointerup',stopDraw);$('ink').addEventListener('pointercancel',stopDraw);
 let lassoClipboard=[];
@@ -677,7 +703,7 @@ function rehydrateImageCards(){
 
 function setNotesFocusMode(enabled){
  const app=document.querySelector('.app');
- if(enabled)app.classList.remove('pdfFocus');
+ if(enabled)app.classList.remove('pdfFocus','pdfStudyView');
  app.classList.toggle('notesFocus',!!enabled);
  $('notesFocusBtn').textContent=enabled?'↔ Split view':'⛶ Focus Notes';
  $('notesFocusBtn').title=enabled?'Return to PDF and notes side by side':'Study notes in the full workspace';
@@ -688,12 +714,26 @@ $('notesFocusBtn').onclick=()=>setNotesFocusMode(!document.querySelector('.app')
 $('pdfBubble').onclick=()=>setNotesFocusMode(false);
 function setPdfFocusMode(enabled){
  const app=document.querySelector('.app');app.classList.toggle('pdfFocus',!!enabled);
- if(enabled){app.classList.remove('notesFocus','studyView');}
+ if(enabled){app.classList.remove('notesFocus','studyView');}else{app.classList.remove('pdfStudyView');}
  $('pdfFocusBtn').textContent=enabled?'↔ Split view':'⛶ Focus PDF';
  $('pdfFocusBtn').title=enabled?'Return to PDF and notes side by side':'Read and annotate PDF full screen';
  setTimeout(()=>{if(pdf)fitPdfToPaneWidth();if(typeof layoutPaper==='function')layoutPaper()},160);
 }
 $('pdfFocusBtn').onclick=()=>setPdfFocusMode(!document.querySelector('.app').classList.contains('pdfFocus'));
+
+function setPdfStudyView(enabled){
+ const app=document.querySelector('.app');
+ if(enabled&&!app.classList.contains('pdfFocus'))setPdfFocusMode(true);
+ app.classList.toggle('pdfStudyView',!!enabled);
+ $('pdfStudyViewBtn').textContent=enabled?'↗ Show controls':'⛶ Study Screen';
+ $('pdfStudyViewBtn').title=enabled?'Show PDF tools again':'Hide PDF controls for full-screen study';
+ setTimeout(()=>{if(pdf&&enabled){const current=$('pdfPages').querySelector('[data-page="'+page+'"]');if(current)current.scrollIntoView({block:'start'})}},180);
+}
+$('pdfStudyViewBtn').onclick=()=>setPdfStudyView(!document.querySelector('.app').classList.contains('pdfStudyView'));
+$('pdfStudyToolsBtn').onclick=()=>setPdfStudyView(false);
+$('pdfStudyNotesBtn').onclick=()=>{document.querySelector('.app').classList.remove('pdfStudyView');setPdfFocusMode(false)};
+$('pdfStudyLockBtn').onclick=()=>{document.querySelector('.app').classList.add('studyLocked');toast('PDF workspace locked · tap the lock badge to unlock')};
+
 $('notesBackBubble').onclick=()=>setPdfFocusMode(false);
 
 function setStudyView(enabled){
