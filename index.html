@@ -111,6 +111,26 @@
 .app.pdfStudyView #notesBackBubble{display:none!important}
 @media(max-width:650px){.pdfStudyFloatBar{bottom:10px}.pdfStudyFloatBar button{padding:9px 12px}}
 
+
+/* Persistent scrollbars for both workspaces: vertical navigation in each pane,
+   horizontal navigation when zoomed content exceeds the pane width. */
+.pdfScroll,.notesArea{
+ scrollbar-width:auto;
+ scrollbar-color:#8796a8 #edf1f5;
+ overscroll-behavior:contain;
+}
+.pdfScroll{overflow-y:scroll!important;overflow-x:hidden!important;touch-action:pan-y}
+.notesArea{overflow-y:scroll!important;overflow-x:auto!important;touch-action:pan-x pan-y}
+.pdfScroll::-webkit-scrollbar,.notesArea::-webkit-scrollbar{width:13px;height:13px}
+.pdfScroll::-webkit-scrollbar-thumb,.notesArea::-webkit-scrollbar-thumb{background:#9aa8b8;border:3px solid #edf1f5;border-radius:12px}
+.pdfScroll::-webkit-scrollbar-track,.notesArea::-webkit-scrollbar-track{background:#edf1f5;border-radius:12px}
+#pdfPages{width:100%;min-width:0;overflow:visible}
+#pdfPages .pdfPage{width:max-content;max-width:100%;overflow:hidden}
+#pdfPages .pdfPage canvas{max-width:100%;height:auto}
+#pdfPages .pdfPage .pdfInkLayer{max-width:100%}
+/* Floating stationary study controls remain above the scrolling PDF/notes. */
+.studyFloatBar,.pdfStudyFloatBar{position:fixed!important;z-index:1500!important;touch-action:pan-y}
+
 </style>
 </head>
 <body>
@@ -154,7 +174,7 @@
 <div class="penTips" aria-label="Pen colours"><button class="penTip active" data-color="#202b3a" title="Black"><i style="--tip:#202b3a"></i></button><button class="penTip" data-color="#2868b2" title="Blue"><i style="--tip:#2868b2"></i></button><button class="penTip" data-color="#e53935" title="Red"><i style="--tip:#e53935"></i></button><button class="penTip" data-color="#c026d3" title="Purple"><i style="--tip:#c026d3"></i></button><button class="penTip" data-color="#f59e0b" title="Orange"><i style="--tip:#f59e0b"></i></button><button class="penTip" data-color="#16834a" title="Green"><i style="--tip:#16834a"></i></button><input type="color" id="color" value="#202b3a" title="Custom colour"></div>
 <div class="penSettings"><label class="thicknessControl" for="width"><span>Thickness</span><input id="width" type="range" min="0.5" max="12" step="0.1" value="2" title="Pen thickness"><output id="widthValue" for="width">2.0</output></label><button class="tool" data-tool="text">T Text</button><span class="small">Two fingers to zoom · Apple Pencil to write</span><span class="selectionActions hidden" id="selectionActions"><span class="lassoHint" id="selectionCount">Selected</span><button type="button" id="lassoActionsBtn">⋯ Actions</button><button type="button" id="deleteSelection" class="deleteSelection">Delete</button><button type="button" id="deselectInk">Deselect</button></span></div>
 </div><div class="notesZoomBar"><span class="small">Workspace zoom</span><button id="notesZoomOut" type="button">−</button><span class="zoomLabel" id="notesZoomLabel">100%</span><button id="notesZoomIn" type="button">＋</button><button id="notesZoomReset" type="button">100%</button><span class="small">Max 1000%</span></div><div class="notesArea" id="notesArea"><div id="paperStage"><div class="paper" id="paper"><canvas class="ink" id="ink"></canvas><svg class="inkVector" id="inkVector" aria-hidden="true"></svg><div class="noteItems" id="noteItems"></div></div></div></div><div class="status"><span id="noteStatus">Ready · Draw with finger or stylus</span><span>Autosave in this browser</span></div></section>
-</main><button id="pdfBubble" class="pdfBubble" type="button" aria-label="Return to PDF" title="Open PDF and notes side by side">📄 PDF</button><button id="notesBackBubble" class="notesBackBubble" type="button" aria-label="Return to notes" title="Return to PDF and notes side by side">✍ Notes</button><div id="pdfStudyFloatBar" class="pdfStudyFloatBar"><button id="pdfStudyToolsBtn" type="button">↗ Show tools</button><button id="pdfStudyNotesBtn" type="button">✍ Notes</button><button id="pdfStudyLockBtn" class="lockAction" type="button">🔒 Lock screen</button></div><div id="studyFloatBar" class="studyFloatBar"><button id="studyToolsBtn" type="button">✎ Tools</button><button id="studyLockBtn" class="lockAction" type="button">🔒 Lock screen</button></div><div id="studyLockShield" class="studyLockShield" aria-label="Workspace locked"><button id="studyUnlockBtn" class="studyUnlockBtn" type="button">🔒 Locked · Tap to unlock</button></div></div>
+</main><button id="pdfBubble" class="pdfBubble" type="button" aria-label="Return to PDF" title="Open PDF and notes side by side">📄 PDF</button><button id="notesBackBubble" class="notesBackBubble" type="button" aria-label="Return to notes" title="Return to PDF and notes side by side">✍ Notes</button><div id="pdfStudyFloatBar" class="pdfStudyFloatBar"><button id="pdfStudyInkBtn" type="button">✎ Writing on</button><button id="pdfStudyToolsBtn" type="button">↗ Show tools</button><button id="pdfStudyNotesBtn" type="button">✍ Notes</button><button id="pdfStudyLockBtn" class="lockAction" type="button">🔒 Lock screen</button></div><div id="studyFloatBar" class="studyFloatBar"><button id="studyToolsBtn" type="button">✎ Tools</button><button id="studyLockBtn" class="lockAction" type="button">🔒 Lock screen</button></div><div id="studyLockShield" class="studyLockShield" aria-label="Workspace locked"><button id="studyUnlockBtn" class="studyUnlockBtn" type="button">🔒 Locked · Tap to unlock</button></div></div>
 <div class="modalShade hidden" id="helpModal"><div class="modal"><h2>Welcome to KURAMA 1.7</h2><p><b>PDF:</b> Import a PDF. Select text with touch/mouse and tap “Add selected text”. Use “Crop image”, then drag over a diagram to place it in notes.</p><p><b>Notes:</b> Write with Apple Pencil or stylus. Choose a pen style and colour, pinch with two fingers to zoom, then pan the enlarged white canvas. Use Lasso to circle strokes, drag the selection to move it, or Delete to remove it. Add a flowchart box or switch paper style.</p><p><b>Resize:</b> Drag the divider between PDF and notes. Your notes are saved locally in this browser; this is an early prototype, not yet a native iPad app.</p><div class="modalFoot"><button class="primary" id="closeHelp">Got it</button></div></div></div>
 <div id="toast" class="toast hidden"></div>
 <input id="pdfInput" type="file" accept="application/pdf,.pdf" hidden>
@@ -725,11 +745,14 @@ function setPdfStudyView(enabled){
  const app=document.querySelector('.app');
  if(enabled&&!app.classList.contains('pdfFocus'))setPdfFocusMode(true);
  app.classList.toggle('pdfStudyView',!!enabled);
+ // Study Screen is still a writing mode: enable the PDF Pencil layer automatically.
+ if(enabled){app.classList.add('pdfAnnotate');$('pdfAnnotateBtn').classList.add('active');}
  $('pdfStudyViewBtn').textContent=enabled?'↗ Show controls':'⛶ Study Screen';
  $('pdfStudyViewBtn').title=enabled?'Show PDF tools again':'Hide PDF controls for full-screen study';
  setTimeout(()=>{if(pdf&&enabled){const current=$('pdfPages').querySelector('[data-page="'+page+'"]');if(current)current.scrollIntoView({block:'start'})}},180);
 }
 $('pdfStudyViewBtn').onclick=()=>setPdfStudyView(!document.querySelector('.app').classList.contains('pdfStudyView'));
+$('pdfStudyInkBtn').onclick=()=>{const app=document.querySelector('.app'),on=!app.classList.contains('pdfAnnotate');app.classList.toggle('pdfAnnotate',on);$('pdfAnnotateBtn').classList.toggle('active',on);$('pdfStudyInkBtn').textContent=on?'✎ Writing on':'✎ Writing off'};
 $('pdfStudyToolsBtn').onclick=()=>setPdfStudyView(false);
 $('pdfStudyNotesBtn').onclick=()=>{document.querySelector('.app').classList.remove('pdfStudyView');setPdfFocusMode(false)};
 $('pdfStudyLockBtn').onclick=()=>{document.querySelector('.app').classList.add('studyLocked');toast('PDF workspace locked · tap the lock badge to unlock')};
