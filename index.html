@@ -248,7 +248,85 @@ $('cropBtn').onclick=()=>{if(!pdf){toast('Import a PDF first');return}cropMode=!
 $('pdfPages').addEventListener('pointerdown',e=>{if(!cropMode)return;const pageEl=e.target.closest('.pdfPage');if(!pageEl)return;e.preventDefault();e.stopPropagation();const r=pageEl.getBoundingClientRect();cropStart={x:e.clientX-r.left,y:e.clientY-r.top,el:pageEl,rect:r};cropRect=document.createElement('div');cropRect.className='cropBox';Object.assign(cropRect.style,{left:cropStart.x+'px',top:cropStart.y+'px',width:'1px',height:'1px'});pageEl.appendChild(cropRect);});
 document.addEventListener('pointermove',e=>{if(!cropStart||!cropRect)return;const r=cropStart.rect,x=Math.min(cropStart.x,e.clientX-r.left),y=Math.min(cropStart.y,e.clientY-r.top),w=Math.abs(e.clientX-r.left-cropStart.x),h=Math.abs(e.clientY-r.top-cropStart.y);Object.assign(cropRect.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});});
 document.addEventListener('pointerup',e=>{if(!cropStart)return;const el=cropStart.el,rect=cropRect.getBoundingClientRect(),canvas=el.querySelector('canvas'),cr=canvas.getBoundingClientRect();if(rect.width>12&&rect.height>12){const sx=canvas.width/cr.width,sy=canvas.height/cr.height,sx0=(rect.left-cr.left)*sx,sy0=(rect.top-cr.top)*sy,sw=rect.width*sx,sh=rect.height*sy,cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(sw));cv.height=Math.max(1,Math.round(sh));cv.getContext('2d').drawImage(canvas,sx0,sy0,sw,sh,0,0,cv.width,cv.height);addImageCard(cv.toDataURL('image/png'),'PDF crop · page '+page);toast('Diagram crop added to notes');}cropRect?.remove();cropRect=null;cropStart=null;cropMode=false;$('pdfPages').style.touchAction='';$('cropBtn').classList.remove('active');$('pdfStatus').textContent='Crop complete. You can crop or zoom the image in your notes.';});
-function addImageCard(src,label){const card=document.createElement('div');card.className='noteCard';card.style.left='22px';card.style.top='22px';const tag=document.createElement('div');tag.className='tag';tag.textContent=label+' ';const remove=document.createElement('button');remove.className='remove';remove.textContent='×';remove.onclick=()=>card.remove();tag.appendChild(remove);card.appendChild(tag);const tools=document.createElement('div');tools.className='imageTools';const crop=document.createElement('button');crop.textContent='Crop image';const minus=document.createElement('button');minus.textContent='−';const plus=document.createElement('button');plus.textContent='＋';const reset=document.createElement('button');reset.textContent='Fit';tools.append(crop,minus,plus,reset);card.appendChild(tools);const area=document.createElement('div');area.className='imageCropArea';const img=document.createElement('img');img.src=src;img.style.width='260px';img.style.maxWidth='none';area.appendChild(img);card.appendChild(area);let imageZoom=1,cropActive=false,drag=null,selection=null;function applyImageZoom(){img.style.width=(260*imageZoom)+'px'}plus.onclick=()=>{imageZoom=Math.min(10,imageZoom+.25);applyImageZoom()};minus.onclick=()=>{imageZoom=Math.max(.25,imageZoom-.25);applyImageZoom()};reset.onclick=()=>{imageZoom=1;applyImageZoom()};crop.onclick=()=>{cropActive=!cropActive;crop.classList.toggle('active',cropActive);crop.textContent=cropActive?'Drag crop area…':'Crop image';toast(cropActive?'Drag over the image to select a crop':'Image crop cancelled')};area.addEventListener('pointerdown',e=>{if(!cropActive)return;e.preventDefault();area.setPointerCapture(e.pointerId);const r=area.getBoundingClientRect();drag={x:e.clientX-r.left,y:e.clientY-r.top,rect:r};selection=document.createElement('div');selection.className='imageCropSelect';Object.assign(selection.style,{left:drag.x+'px',top:drag.y+'px',width:'1px',height:'1px'});area.appendChild(selection)});area.addEventListener('pointermove',e=>{if(!drag||!selection)return;const r=drag.rect,x=Math.min(drag.x,e.clientX-r.left),y=Math.min(drag.y,e.clientY-r.top);Object.assign(selection.style,{left:x+'px',top:y+'px',width:Math.abs(e.clientX-r.left-drag.x)+'px',height:Math.abs(e.clientY-r.top-drag.y)+'px'})});area.addEventListener('pointerup',()=>{if(!drag)return;const sr=selection.getBoundingClientRect(),ir=img.getBoundingClientRect();if(sr.width>8&&sr.height>8){const sx=img.naturalWidth/ir.width,sy=img.naturalHeight/ir.height,cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(sr.width*sx));cv.height=Math.max(1,Math.round(sr.height*sy));cv.getContext('2d').drawImage(img,(sr.left-ir.left)*sx,(sr.top-ir.top)*sy,cv.width,cv.height,0,0,cv.width,cv.height);img.src=cv.toDataURL('image/png');imageZoom=1;applyImageZoom();toast('Image cropped');}selection?.remove();selection=null;drag=null;cropActive=false;crop.classList.remove('active');crop.textContent='Crop image'});$('noteItems').appendChild(card)}
+function addImageCard(src,label){
+ const card=document.createElement('div');
+ card.className='noteCard imageNoteCard';
+ card.style.left='22px';card.style.top='22px';card.style.maxWidth='none';
+ const tag=document.createElement('div');tag.className='tag';tag.textContent=label+' ';
+ tag.style.cursor='grab';tag.style.touchAction='none';tag.title='Drag this bar to move the image';
+ const remove=document.createElement('button');remove.className='remove';remove.textContent='×';remove.title='Remove image';
+ remove.onclick=e=>{e.stopPropagation();card.remove();saveCurrentNotebookIfAvailable()};
+ tag.appendChild(remove);card.appendChild(tag);
+ const tools=document.createElement('div');tools.className='imageTools';
+ const crop=document.createElement('button');crop.textContent='Crop image';
+ const minus=document.createElement('button');minus.textContent='−';minus.title='Make image smaller';
+ const plus=document.createElement('button');plus.textContent='＋';plus.title='Make image larger';
+ const reset=document.createElement('button');reset.textContent='Fit';
+ tools.append(crop,minus,plus,reset);card.appendChild(tools);
+ const area=document.createElement('div');area.className='imageCropArea';
+ const img=document.createElement('img');img.src=src;img.style.width='260px';img.style.maxWidth='none';img.draggable=false;
+ area.appendChild(img);card.appendChild(area);
+ let imageZoom=1,cropActive=false,drag=null,selection=null;
+ function applyImageZoom(){img.style.width=(260*imageZoom)+'px'}
+ function saveCard(){if(typeof saveCurrentNotebook==='function')saveCurrentNotebook()}
+ plus.onclick=()=>{imageZoom=Math.min(10,imageZoom+.25);applyImageZoom();saveCard()};
+ minus.onclick=()=>{imageZoom=Math.max(.25,imageZoom-.25);applyImageZoom();saveCard()};
+ reset.onclick=()=>{imageZoom=1;applyImageZoom();saveCard()};
+ crop.onclick=()=>{cropActive=!cropActive;crop.classList.toggle('active',cropActive);crop.textContent=cropActive?'Drag crop area…':'Crop image';area.style.cursor=cropActive?'crosshair':'default';toast(cropActive?'Drag over the image to select a crop':'Image crop cancelled')};
+ // Move the image card by dragging its small title strip; controls remain tappable.
+ tag.addEventListener('pointerdown',e=>{
+  if(e.target.closest('button')||cropActive)return;
+  e.preventDefault();e.stopPropagation();
+  const paperRect=$('paper').getBoundingClientRect();
+  const left=parseFloat(card.style.left)||0,top=parseFloat(card.style.top)||0;
+  drag={pointerId:e.pointerId,startX:e.clientX,startY:e.clientY,left,top};
+  tag.style.cursor='grabbing';
+  try{tag.setPointerCapture(e.pointerId)}catch(_){}
+ });
+ tag.addEventListener('pointermove',e=>{
+  if(!drag||e.pointerId!==drag.pointerId)return;
+  const dx=(e.clientX-drag.startX)/notesZoom,dy=(e.clientY-drag.startY)/notesZoom;
+  card.style.left=Math.max(0,drag.left+dx)+'px';
+  card.style.top=Math.max(0,drag.top+dy)+'px';
+ });
+ const stopMove=e=>{if(!drag||e.pointerId!==drag.pointerId)return;drag=null;tag.style.cursor='grab';saveCard()};
+ tag.addEventListener('pointerup',stopMove);tag.addEventListener('pointercancel',stopMove);
+ area.addEventListener('pointerdown',e=>{
+  if(!cropActive)return;
+  e.preventDefault();e.stopPropagation();
+  area.setPointerCapture(e.pointerId);
+  const r=area.getBoundingClientRect();
+  selection=document.createElement('div');selection.className='imageCropSelect';
+  drag={crop:true,x:e.clientX-r.left,y:e.clientY-r.top,rect:r,pointerId:e.pointerId};
+  Object.assign(selection.style,{left:drag.x+'px',top:drag.y+'px',width:'1px',height:'1px'});
+  area.appendChild(selection);
+ });
+ area.addEventListener('pointermove',e=>{
+  if(!drag||!drag.crop||e.pointerId!==drag.pointerId||!selection)return;
+  const r=drag.rect,x=Math.min(drag.x,e.clientX-r.left),y=Math.min(drag.y,e.clientY-r.top);
+  Object.assign(selection.style,{left:x+'px',top:y+'px',width:Math.abs(e.clientX-r.left-drag.x)+'px',height:Math.abs(e.clientY-r.top-drag.y)+'px'});
+ });
+ const finishCrop=e=>{
+  if(!drag||!drag.crop||e.pointerId!==drag.pointerId)return;
+  const sr=selection.getBoundingClientRect(),ir=img.getBoundingClientRect();
+  if(sr.width>8&&sr.height>8&&img.naturalWidth&&img.naturalHeight){
+   const sx=img.naturalWidth/ir.width,sy=img.naturalHeight/ir.height,cv=document.createElement('canvas');
+   cv.width=Math.max(1,Math.round(sr.width*sx));cv.height=Math.max(1,Math.round(sr.height*sy));
+   cv.getContext('2d').drawImage(img,(sr.left-ir.left)*sx,(sr.top-ir.top)*sy,cv.width,cv.height,0,0,cv.width,cv.height);
+   img.src=cv.toDataURL('image/png');imageZoom=1;applyImageZoom();toast('Image cropped');saveCard();
+  }
+  selection?.remove();selection=null;drag=null;cropActive=false;crop.classList.remove('active');crop.textContent='Crop image';area.style.cursor='default';
+ };
+ area.addEventListener('pointerup',finishCrop);area.addEventListener('pointercancel',finishCrop);
+ // Place each new crop in the visible notes area rather than stacking at the top-left.
+ const notes=$('notesArea'),paperRect=$('paper').getBoundingClientRect(),notesRect=notes.getBoundingClientRect();
+ const x=(notes.scrollLeft+notes.clientWidth/2)/notesZoom-130;
+ const y=(notes.scrollTop+notes.clientHeight/2)/notesZoom-80;
+ card.style.left=Math.max(8,x)+'px';card.style.top=Math.max(8,y)+'px';
+ $('noteItems').appendChild(card);
+ toast('Image added · drag its title bar to move it');
+}
+function saveCurrentNotebookIfAvailable(){if(typeof saveCurrentNotebook==='function')saveCurrentNotebook()}
 $('helpBtn').onclick=()=>$('helpModal').classList.remove('hidden');$('closeHelp').onclick=()=>$('helpModal').classList.add('hidden');
 // KURAMA Library: subject folders and study items are stored separately from the editor.
 const defaultFolders=['Microbiology','Medicine','ENT','Ophthalmology','Dermatology','Gynaecology','Surgery','Paediatrics','Orthopaedics','Community Medicine'];
