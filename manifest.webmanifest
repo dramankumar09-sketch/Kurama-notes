@@ -2,13 +2,14 @@
   "id": "./",
   "name": "KURAMA — Medical Notes Studio",
   "short_name": "KURAMA",
-  "description": "Offline medical PDF reader and handwritten notes workspace.",
+  "description": "An offline-first medical PDF reader, handwriting notebook and study workspace.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#f7f8fb",
-  "theme_color": "#f7f8fb",
+  "background_color": "#fff8f3",
+  "theme_color": "#e45d2a",
+  "categories": ["education", "productivity"],
   "icons": [
     { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
   ]
