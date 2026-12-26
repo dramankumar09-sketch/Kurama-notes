@@ -1,11 +1,12 @@
 const CACHE_NAME='kurama-offline-v1';
 const APP_SHELL=['./','./index.html','./manifest.webmanifest','./icon.svg'];
 const PDFJS='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+const PDFJS_WORKER='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{
   const cache=await caches.open(CACHE_NAME);
   await cache.addAll(APP_SHELL);
-  try{const pdfResponse=await fetch(new Request(PDFJS,{mode:'no-cors'}));if(pdfResponse.type==='opaque'||pdfResponse.ok)await cache.put(PDFJS,pdfResponse);}catch(error){console.warn('PDF.js will be cached on first successful load',error);}
+  for(const asset of [PDFJS,PDFJS_WORKER]){try{const response=await fetch(new Request(asset,{mode:'no-cors'}));if(response.type==='opaque'||response.ok)await cache.put(asset,response);}catch(error){console.warn('KURAMA engine asset will be cached on first successful load',asset,error);}}
   await self.skipWaiting();
  })());
 });
@@ -20,7 +21,7 @@ self.addEventListener('fetch',event=>{
  const request=event.request;
  if(request.method!=='GET')return;
  const url=new URL(request.url);
- const isPdfJs=url.href===PDFJS;
+ const isPdfJs=url.href===PDFJS||url.href===PDFJS_WORKER;
  const isSameOrigin=url.origin===self.location.origin;
  if(!isPdfJs&&!isSameOrigin)return;
  event.respondWith((async()=>{
