@@ -327,6 +327,21 @@ function addImageCard(src,label){
  toast('Image added · drag its title bar to move it');
 }
 function saveCurrentNotebookIfAvailable(){if(typeof saveCurrentNotebook==='function')saveCurrentNotebook()}
+function rehydrateImageCards(){
+ const saved=[...$('noteItems').querySelectorAll('.imageNoteCard')].map(card=>({
+  src:card.querySelector('img')?.src,
+  label:card.querySelector('.tag')?.childNodes[0]?.textContent?.trim()||'PDF crop',
+  left:card.style.left||'22px',top:card.style.top||'22px'
+ })).filter(x=>x.src);
+ if(!saved.length)return;
+ $('noteItems').querySelectorAll('.imageNoteCard').forEach(card=>card.remove());
+ saved.forEach(item=>{
+  addImageCard(item.src,item.label);
+  const card=$('noteItems').lastElementChild;
+  card.style.left=item.left;card.style.top=item.top;
+ });
+}
+
 $('helpBtn').onclick=()=>$('helpModal').classList.remove('hidden');$('closeHelp').onclick=()=>$('helpModal').classList.add('hidden');
 // KURAMA Library: subject folders and study items are stored separately from the editor.
 const defaultFolders=['Microbiology','Medicine','ENT','Ophthalmology','Dermatology','Gynaecology','Surgery','Paediatrics','Orthopaedics','Community Medicine'];
@@ -397,7 +412,7 @@ function loadNotebook(item){
  strokes=Array.isArray(data?.strokes)?data.strokes:[];strokeId=strokes.reduce((m,st)=>Math.max(m,Number(String(st.id||'').replace(/^s/,''))||0),0);
  selectedStrokeIds.clear();activeStroke=null;lassoPath=[];legacyInkImage=null;
  $('noteItems').innerHTML='';$('paperStyle').value=data?.style||'plain';$('paper').className='paper '+$('paperStyle').value;
- if(data){$('noteItems').innerHTML=data.items||'';const savedImage=data.legacyInk||data.ink;if(savedImage){let im=new Image();im.onload=()=>{legacyInkImage=im;redrawInk()};im.src=savedImage}}
+ if(data){$('noteItems').innerHTML=data.items||'';rehydrateImageCards();const savedImage=data.legacyInk||data.ink;if(savedImage){let im=new Image();im.onload=()=>{legacyInkImage=im;redrawInk()};im.src=savedImage}}
  redrawInk();
 }
 function openLibraryItem(item){if(item.type==='folder'){activeFolder=item.id;$('libraryTitle').textContent=item.name;renderLibrary();return}saveCurrentNotebook();activeLibraryItem=item;loadNotebook(item);$('libraryScreen').classList.add('hidden');$('libraryScreen').style.display='none';document.querySelector('.app').classList.remove('hidden');document.querySelector('.app').style.display='flex';document.querySelector('.brand').textContent='KURAMA · '+item.name;$('noteStatus').textContent='Workspace · '+item.name;setTimeout(()=>{layoutPaper();setNotesZoom(1)},80);}
