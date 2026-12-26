@@ -80,13 +80,28 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
 (()=>{
-const $=id=>document.getElementById(id);let pdf=null,page=1,scale=1.15,tool='pen',drawing=false,points=[],undoStack=[],cropMode=false,cropStart=null,cropRect=null,dividerDrag=false,notesZoom=1;
+const $=id=>document.getElementById(id);let pdf=null,page=1,scale=1.15,tool='pen',drawing=false,points=[],undoStack=[],redoStack=[],cropMode=false,cropStart=null,cropRect=null,dividerDrag=false,notesZoom=1;
 if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 function toast(s){$('toast').textContent=s;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2400)}
 function setStatus(s){$('noteStatus').textContent=s}
-let basePaperWidth=0;
+let basePaperWidth=0,basePaperHeight=1600;
+function setNotesZoom(value,anchorX,anchorY){
+ const area=$('notesArea'),stage=$('paperStage'),paper=$('paper');
+ const old=notesZoom,next=Math.max(.5,Math.min(10,Number(value)||1));
+ const x=Number.isFinite(anchorX)?anchorX:area.clientWidth/2;
+ const y=Number.isFinite(anchorY)?anchorY:area.clientHeight/2;
+ const contentX=(area.scrollLeft+x)/old,contentY=(area.scrollTop+y)/old;
+ notesZoom=next;
+ paper.style.transform='scale('+notesZoom+')';
+ paper.style.transformOrigin='top left';
+ stage.style.width=Math.max(1,basePaperWidth*notesZoom)+'px';
+ stage.style.height=Math.max(1,basePaperHeight*notesZoom)+'px';
+ $('notesZoomLabel').textContent=Math.round(notesZoom*100)+'%';
+ if(old!==next){area.scrollLeft=Math.max(0,contentX*next-x);area.scrollTop=Math.max(0,contentY*next-y)}
+}
+
 function fitCanvas(){let p=$('paper'),c=$('ink'),r=p.getBoundingClientRect();let old=document.createElement('canvas');old.width=c.width;old.height=c.height;if(old.width&&old.height)old.getContext('2d').drawImage(c,0,0);c.width=Math.max(1,Math.round(p.offsetWidth*devicePixelRatio));c.height=Math.max(1,Math.round(p.offsetHeight*devicePixelRatio));c.style.width=p.offsetWidth+'px';c.style.height=p.offsetHeight+'px';let ctx=c.getContext('2d');ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);if(old.width&&old.height)ctx.drawImage(old,0,0,old.width,old.height,0,0,p.offsetWidth,p.offsetHeight);if(typeof redrawInk==='function'&&strokes.length)redrawInk();}
-let basePaperHeight=1600;function layoutPaper(){const area=$('notesArea'),paper=$('paper');const available=Math.max(240,area.clientWidth);basePaperWidth=available;basePaperHeight=Math.max(1600,area.clientHeight*1.8);paper.style.width=basePaperWidth+'px';paper.style.minWidth=basePaperWidth+'px';paper.style.height=basePaperHeight+'px';paper.style.minHeight=basePaperHeight+'px';setNotesZoom(notesZoom);fitCanvas();}
+function layoutPaper(){const area=$('notesArea'),paper=$('paper');const available=Math.max(240,area.clientWidth);basePaperWidth=available;basePaperHeight=Math.max(1600,area.clientHeight*1.8);paper.style.width=basePaperWidth+'px';paper.style.minWidth=basePaperWidth+'px';paper.style.height=basePaperHeight+'px';paper.style.minHeight=basePaperHeight+'px';setNotesZoom(notesZoom);fitCanvas();}
 const areaObserver=new ResizeObserver(()=>{layoutPaper()});areaObserver.observe($('notesArea'));setTimeout(layoutPaper,120);
 let legacyInkImage=null,strokes=[],selectedStrokeIds=new Set(),lassoPath=[],activeStroke=null,strokeId=0,selectionDrag=null;
 function snapshot(){undoStack.push(JSON.stringify(strokes));if(undoStack.length>40)undoStack.shift();redoStack=[]}
@@ -109,6 +124,23 @@ $('undo').onclick=()=>{if(undoStack.length){redoStack.push(JSON.stringify(stroke
 function addTextCard(text,x=24,y=24){let d=document.createElement('div');d.className='noteCard';d.contentEditable='true';d.style.left=Math.max(4,x)+'px';d.style.top=Math.max(4,y)+'px';d.innerHTML='<div class="tag">Extracted / typed note <button class="remove" title="Remove">×</button></div><div class="body"></div>';d.querySelector('.body').textContent=text;d.querySelector('.remove').onclick=()=>d.remove();$('noteItems').appendChild(d);d.addEventListener('pointerdown',()=>{d.style.zIndex=10});setStatus('Text added · tap to edit');}
 $('addFlow').onclick=()=>{let d=document.createElement('div');d.className='flowBox';d.contentEditable='true';d.textContent='New concept';d.title='Drag this box to move · tap to edit';$('noteItems').appendChild(d);let ox=0,oy=0;d.addEventListener('pointerdown',e=>{if(e.target!==d)return;ox=e.clientX-d.offsetLeft;oy=e.clientY-d.offsetTop;d.setPointerCapture(e.pointerId);d.onpointermove=ev=>{d.style.left=(ev.clientX-ox)+'px';d.style.top=(ev.clientY-oy)+'px'};d.onpointerup=()=>d.onpointermove=null});toast('Flowchart box added. Edit its text and move it.')};
 $('paperStyle').onchange=e=>{$('paper').className='paper '+e.target.value};
+$('notesZoomIn').onclick=()=>setNotesZoom(notesZoom+.25);
+$('notesZoomOut').onclick=()=>setNotesZoom(notesZoom-.25);
+$('notesZoomReset').onclick=()=>{setNotesZoom(1);$('notesArea').scrollTo({left:0,top:0,behavior:'smooth'})};
+function activatePen(next){
+ tool=next;
+ document.querySelectorAll('.quickPen').forEach(b=>b.classList.toggle('active',b.dataset.quickPen===next));
+ document.querySelectorAll('[data-pen]').forEach(b=>b.classList.toggle('active',b.dataset.pen===next));
+ $('penTypeMenu').classList.add('hidden');
+ setStatus(next.charAt(0).toUpperCase()+next.slice(1)+' selected');
+}
+document.querySelectorAll('[data-quick-pen]').forEach(b=>b.addEventListener('click',()=>activatePen(b.dataset.quickPen)));
+document.querySelectorAll('[data-pen]').forEach(b=>b.addEventListener('click',()=>activatePen(b.dataset.pen)));
+$('penTypeButton').onclick=e=>{e.stopPropagation();$('penTypeMenu').classList.toggle('hidden')};
+document.addEventListener('click',e=>{if(!$('penTypeMenu').contains(e.target)&&e.target!==$('penTypeButton'))$('penTypeMenu').classList.add('hidden')});
+document.querySelectorAll('[data-color]').forEach(b=>b.addEventListener('click',()=>{$('color').value=b.dataset.color;document.querySelectorAll('[data-color]').forEach(x=>x.classList.toggle('active',x===b))}));
+document.querySelector('[data-tool="text"]').onclick=()=>activatePen('text');
+
 $('saveBtn').onclick=()=>{try{let data={ink:$('ink').toDataURL(),legacyInk:legacyInkImage?legacyInkImage.src:null,strokes,items:$('noteItems').innerHTML,style:$('paperStyle').value};localStorage.setItem('kurama_notes_v09',JSON.stringify(data));toast('Notes saved on this device')}catch(e){toast('Could not save. Browser storage may be full.')}};
 try{let d=JSON.parse(localStorage.getItem('kurama_notes_v09')||localStorage.getItem('kurama_notes_v08')||localStorage.getItem('kurama_notes_v07')||localStorage.getItem('kurama_notes_v06')||localStorage.getItem('kurama_notes_v04')||'null');if(d){if(Array.isArray(d.strokes)){strokes=d.strokes;strokeId=strokes.length;setTimeout(redrawInk,80);}$('paperStyle').value=d.style||'plain';$('paper').className='paper '+(d.style||'plain');$('noteItems').innerHTML=d.items||'';if(d.legacyInk||!Array.isArray(d.strokes)){let im=new Image();im.onload=()=>{legacyInkImage=im;redrawInk()};im.src=d.legacyInk||d.ink||'';}}}catch(e){}
 // Pinch to zoom; at enlarged zoom, one-finger touch pans the paper while Apple Pencil continues drawing.
