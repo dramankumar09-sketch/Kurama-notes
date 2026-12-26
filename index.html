@@ -511,7 +511,7 @@ async function renderPage(){
   for(const div of wrap.querySelectorAll('.pdfPage'))await renderPdfPageElement(div);
  }
  const target=wrap.querySelector('[data-page="'+wantedPage+'"]');
- if(target)$('pdfScroll').scrollTop=Math.max(0,target.offsetTop-$('pdfScroll').offsetTop);
+ if(target)target.scrollIntoView({block:'start'});
  updatePdfPageFromScroll();
 }
 let pdfPageObserver=null;
