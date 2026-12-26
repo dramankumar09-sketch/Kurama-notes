@@ -97,7 +97,8 @@ function setNotesZoom(value,anchorX,anchorY){
  stage.style.width=Math.max(1,basePaperWidth*notesZoom)+'px';
  stage.style.height=Math.max(1,basePaperHeight*notesZoom)+'px';
  $('notesZoomLabel').textContent=Math.round(notesZoom*100)+'%';
- if(old!==next){area.scrollLeft=Math.max(0,contentX*next-x);area.scrollTop=Math.max(0,contentY*next-y)}
+ area.scrollLeft=Math.max(0,contentX*next-x);
+ area.scrollTop=Math.max(0,contentY*next-y);
 }
 
 function fitCanvas(){let p=$('paper'),c=$('ink'),r=p.getBoundingClientRect();let old=document.createElement('canvas');old.width=c.width;old.height=c.height;if(old.width&&old.height)old.getContext('2d').drawImage(c,0,0);c.width=Math.max(1,Math.round(p.offsetWidth*devicePixelRatio));c.height=Math.max(1,Math.round(p.offsetHeight*devicePixelRatio));c.style.width=p.offsetWidth+'px';c.style.height=p.offsetHeight+'px';let ctx=c.getContext('2d');ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);if(old.width&&old.height)ctx.drawImage(old,0,0,old.width,old.height,0,0,p.offsetWidth,p.offsetHeight);if(typeof redrawInk==='function'&&strokes.length)redrawInk();}
@@ -146,7 +147,7 @@ try{let d=JSON.parse(localStorage.getItem('kurama_notes_v09')||localStorage.getI
 // Pinch to zoom; at enlarged zoom, one-finger touch pans the paper while Apple Pencil continues drawing.
 const activeTouches=new Map();let pinchActive=false,pinchStartDistance=0,pinchStartZoom=1,drawPointer=null,panState=null;
 function touchDistance(){const a=[...activeTouches.values()];if(a.length<2)return 0;return Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)}
-$('notesArea').addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;activeTouches.set(e.pointerId,{x:e.clientX,y:e.clientY});try{$('notesArea').setPointerCapture(e.pointerId)}catch(_){}if(activeTouches.size>=2){pinchActive=true;panState=null;drawing=false;drawPointer=null;pinchStartDistance=touchDistance();pinchStartZoom=notesZoom;e.preventDefault();e.stopPropagation();}else if(notesZoom>1.01 && tool!=='lasso'){panState={id:e.pointerId,x:e.clientX,y:e.clientY,left:$('notesArea').scrollLeft,top:$('notesArea').scrollTop};e.preventDefault();e.stopPropagation();}},true);
+$('notesArea').addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;activeTouches.set(e.pointerId,{x:e.clientX,y:e.clientY});try{$('notesArea').setPointerCapture(e.pointerId)}catch(_){}if(activeTouches.size>=2){pinchActive=true;panState=null;drawing=false;drawPointer=null;pinchStartDistance=touchDistance();pinchStartZoom=notesZoom;e.preventDefault();e.stopPropagation();}},true);
 $('notesArea').addEventListener('pointermove',e=>{if(!activeTouches.has(e.pointerId))return;activeTouches.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pinchActive&&activeTouches.size>=2){const d=touchDistance(),a=[...activeTouches.values()],cx=(a[0].x+a[1].x)/2,cy=(a[0].y+a[1].y)/2,r=$('notesArea').getBoundingClientRect();if(pinchStartDistance>0&&d>0)setNotesZoom(pinchStartZoom*d/pinchStartDistance,cx-r.left,cy-r.top);e.preventDefault();e.stopPropagation();}else if(panState&&panState.id===e.pointerId){$('notesArea').scrollLeft=panState.left-(e.clientX-panState.x);$('notesArea').scrollTop=panState.top-(e.clientY-panState.y);e.preventDefault();e.stopPropagation();}},true);
 function finishTouch(e){activeTouches.delete(e.pointerId);if(panState&&panState.id===e.pointerId)panState=null;if(activeTouches.size<2){pinchActive=false;pinchStartDistance=0;}}
 $('notesArea').addEventListener('pointerup',finishTouch,true);$('notesArea').addEventListener('pointercancel',finishTouch,true);
