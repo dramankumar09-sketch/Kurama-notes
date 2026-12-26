@@ -125,7 +125,7 @@
   </div>
   <div id="settingsShade" class="actionShade hidden" role="dialog" aria-modal="true"><div class="actionPanel"><h2>KURAMA Settings</h2><p class="settingsInfo">Manage your study library and local backups on this device.</p><div class="settingsActions"><button id="settingsSave">Save library</button><button id="settingsExport">Export backup</button><button id="settingsImport">Import backup</button></div><p class="settingsInfo" id="settingsStatus">Your notebooks and folders are stored in this browser on this device.</p><button id="settingsClose" class="closeAction">Close</button></div></div>
   <input id="settingsImportFile" type="file" accept="application/json,.json" hidden>
-  <div id="itemActionShade" class="actionShade hidden" role="dialog" aria-modal="true"><div class="actionPanel"><h2 id="actionTitle">Manage item</h2><button id="actionExport">Export notes (.json)</button><button id="actionRename">Rename</button><button id="actionRestore">Restore</button><button id="actionDelete" class="danger">Delete</button><button id="actionCancel" class="closeAction">Cancel</button></div></div>
+  <div id="itemActionShade" class="actionShade hidden" role="dialog" aria-modal="true"><div class="actionPanel"><h2 id="actionTitle">Manage item</h2><button id="actionExport">Export KURAMA backup (.json)</button><button id="actionExportHtml">Export readable copy (.html)</button><button id="actionRename">Rename</button><button id="actionRestore">Restore</button><button id="actionDelete" class="danger">Delete</button><button id="actionCancel" class="closeAction">Cancel</button></div></div>
   <div id="deleteConfirmShade" class="actionShade hidden" role="dialog" aria-modal="true"><div class="actionPanel"><h2 id="confirmDeleteTitle">Delete item?</h2><p class="settingsInfo" id="confirmDeleteHint"></p><button id="deleteConfirmYes" class="danger">Delete permanently</button><button id="deleteConfirmNo" class="closeAction">Cancel</button></div></div>
 </div>
 <div class="app hidden">
@@ -183,7 +183,7 @@ function layoutPaper(){
 }
 function extendNotesPages(){
  const area=$('notesArea'),bottom=(area.scrollTop+area.clientHeight)/notesZoom;
- if(bottom>=basePaperHeight/notesZoom-notePageHeight*1.1){
+ if(bottom>=basePaperHeight/notesZoom-Math.max(250,(area.clientHeight/notesZoom)*1.3)){
   notePageCount+=2;basePaperHeight=notePageHeight*notePageCount;
   const paper=$('paper'),stage=$('paperStage');
   paper.style.height=basePaperHeight+'px';paper.style.minHeight=basePaperHeight+'px';
@@ -562,7 +562,7 @@ document.addEventListener('selectionchange',()=>{
   if(insidePdf&&selection.toString().trim())$('pdfStatus').textContent='Text selected · tap “Add selected text” to send it to your notes.';
 });
 // PDF crop: use document-level pointer tracking so touch, stylus and mouse all finish reliably.
-$('cropBtn').onclick=()=>{if(!pdf){toast('Import a PDF first');return}cropMode=!cropMode;$('pdfPages').style.touchAction=cropMode?'none':'pan-y';$('cropBtn').classList.toggle('active',cropMode);$('pdfStatus').textContent=cropMode?'Drag over the PDF to crop a diagram.':'Crop mode off';toast(cropMode?'Crop mode: drag around a diagram':'Crop mode off')};
+$('cropBtn').onclick=()=>{if(!pdf){toast('Import a PDF first');return}if(!cropMode&&pdfDrawMode)setPdfAnnotateMode(false);cropMode=!cropMode;$('pdfPages').style.touchAction=cropMode?'none':'pan-y';$('cropBtn').classList.toggle('active',cropMode);$('pdfStatus').textContent=cropMode?'Drag over the PDF to crop a diagram.':'Crop mode off';toast(cropMode?'Crop mode: drag around a diagram':'Crop mode off')};
 $('pdfPages').addEventListener('pointerdown',e=>{if(!cropMode)return;const pageEl=e.target.closest('.pdfPage');if(!pageEl)return;e.preventDefault();e.stopPropagation();const r=pageEl.getBoundingClientRect();cropStart={x:e.clientX-r.left,y:e.clientY-r.top,el:pageEl,rect:r};cropRect=document.createElement('div');cropRect.className='cropBox';Object.assign(cropRect.style,{left:cropStart.x+'px',top:cropStart.y+'px',width:'1px',height:'1px'});pageEl.appendChild(cropRect);});
 document.addEventListener('pointermove',e=>{if(!cropStart||!cropRect)return;const r=cropStart.rect,x=Math.min(cropStart.x,e.clientX-r.left),y=Math.min(cropStart.y,e.clientY-r.top),w=Math.abs(e.clientX-r.left-cropStart.x),h=Math.abs(e.clientY-r.top-cropStart.y);Object.assign(cropRect.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});});
 document.addEventListener('pointerup',e=>{if(!cropStart)return;const el=cropStart.el,rect=cropRect.getBoundingClientRect(),canvas=el.querySelector('canvas'),cr=canvas.getBoundingClientRect();if(rect.width>12&&rect.height>12){const sx=canvas.width/cr.width,sy=canvas.height/cr.height,sx0=(rect.left-cr.left)*sx,sy0=(rect.top-cr.top)*sy,sw=rect.width*sx,sh=rect.height*sy,cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(sw));cv.height=Math.max(1,Math.round(sh));cv.getContext('2d').drawImage(canvas,sx0,sy0,sw,sh,0,0,cv.width,cv.height);addImageCard(cv.toDataURL('image/png'),'PDF crop · page '+(Number(el.dataset.page)||page));toast('Diagram added · crop another, or tap Crop Image to exit');}cropRect?.remove();cropRect=null;cropStart=null;$('pdfPages').style.touchAction=cropMode?'none':'pan-y';$('cropBtn').classList.toggle('active',cropMode);$('pdfStatus').textContent=cropMode?'Crop mode remains on · drag around another diagram, or tap Crop Image to turn it off.':'Crop mode off';});
@@ -771,6 +771,30 @@ function exportNotebookNotes(){
  toast('Notes exported. Open Safari Downloads in Files, then copy the .kurama-notes.json file to your USB drive.');
 }
 $('actionExport').onclick=exportNotebookNotes;
+
+function htmlEscape(value){return String(value??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
+function exportNotebookReadable(){
+ if(!pendingAction||pendingAction.kind!=='item')return;
+ const item=libraryData.items.find(x=>x.id===pendingAction.id);if(!item){toast('Notebook not found');return}
+ let data=null;try{data=JSON.parse(localStorage.getItem('kurama_notebook_'+item.id)||'null')}catch(e){}
+ if(!data){toast('This notebook has no saved notes yet');return}
+ const width=Math.max(240,Number(data.paperWidth)||1000),pageH=Math.max(600,Number(data.pageHeight)||1100),height=Math.max(pageH*2,pageH*(Number(data.pages)||2));
+ const paths=(Array.isArray(data.strokes)?data.strokes:[]).map(st=>{
+  if(!st.points||!st.points.length)return '';
+  const color=st.erase?'#ffffff':(st.color||'#202b3a'),alpha=st.erase?1:Number(st.alpha??1);
+  return '<path d="'+svgPath(st.points)+'" fill="none" stroke="'+htmlEscape(color)+'" stroke-opacity="'+Math.max(0,Math.min(1,alpha))+'" stroke-width="'+Math.max(.5,Number(st.width)||2)+'" stroke-linecap="round" stroke-linejoin="round"/>';
+ }).join('');
+ const style=data.style==='grid'?'background-image:linear-gradient(#e9edf2 1px,transparent 1px),linear-gradient(90deg,#e9edf2 1px,transparent 1px);background-size:24px 24px;':data.style==='ruled'?'background-image:linear-gradient(transparent 31px,#e8edf3 32px);background-size:100% 32px;':data.style==='dot'?'background-image:radial-gradient(#cbd3de 1px,transparent 1px);background-size:18px 18px;':'';
+ const title=htmlEscape(item.name);
+ const html='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+' · KURAMA Notes</title><style>'+
+ '*{box-sizing:border-box}body{margin:0;padding:18px;background:#eef1f5;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#17202b}.heading{max-width:'+width+'px;margin:0 auto 14px;font-weight:800}.paper{position:relative;width:'+width+'px;height:'+height+'px;margin:0 auto;background:#fff;'+style+'box-shadow:0 2px 14px #0002}.pageLines{position:absolute;inset:0;pointer-events:none;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent '+(pageH-1)+'px,#e4e9f0 '+(pageH-1)+'px,#e4e9f0 '+pageH+'px)}.ink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}.noteItems{position:absolute;inset:0;z-index:2;pointer-events:none}.noteCard{position:absolute;left:24px;top:24px;max-width:75%;padding:10px 12px;background:#fffef4;border:1px solid #e8dca8;border-radius:8px;box-shadow:0 2px 7px #0001;white-space:pre-wrap;pointer-events:auto}.tag{font-size:10px;color:#8b7840;margin-bottom:5px;text-transform:uppercase}.remove,.imageActions,.imageResizeHandle{display:none!important}.imageObject{position:absolute;display:block;margin:0;padding:0;border:0;background:transparent;box-shadow:none;pointer-events:auto}.imageObject img{display:block;width:100%;height:100%;object-fit:fill}.flowBox{position:absolute;padding:12px 18px;border:2px solid #2868b2;border-radius:8px;background:#eff6ff;min-width:130px;text-align:center;pointer-events:auto}.imageObjectCropSelection{display:none}@media print{body{padding:0;background:white}.heading{display:none}.paper{margin:0;box-shadow:none;break-after:page}}</style></head><body><div class="heading">'+title+' · KURAMA Notes</div><div class="paper" style="width:'+width+'px;height:'+height+'px"><div class="pageLines"></div><svg class="ink" viewBox="0 0 '+width+' '+height+'" xmlns="http://www.w3.org/2000/svg">'+paths+'</svg><div class="noteItems">'+String(data.items||'')+'</div></div></body></html>';
+ const blob=new Blob([html],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=safeExportName(item.name)+'.kurama-notes.html';document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),2500);$('itemActionShade').classList.add('hidden');pendingAction=null;
+ toast('Readable notes copy exported. Open it in Safari, then Share → Print → Save to Files or your USB drive.');
+}
+$('actionExportHtml').onclick=exportNotebookReadable;
+
 $('actionCancel').onclick=()=>{$('itemActionShade').classList.add('hidden');pendingAction=null};
 $('actionRestore').onclick=()=>{if(!pendingAction||pendingAction.kind!=='trash')return;const e=pendingAction.entry;if(e.kind==='folder'){libraryData.folders.push(e.folder);libraryData.items.push(...e.items)}else libraryData.items.push(e.item);libraryData.trash=libraryData.trash.filter(x=>x.id!==e.id);saveLibrary();$('itemActionShade').classList.add('hidden');activeFolder='all';$('libraryTitle').textContent='My Library';renderLibrary();toast('Restored')};
 $('actionRename').onclick=async()=>{if(!pendingAction)return;const target=pendingAction;$('itemActionShade').classList.add('hidden');const name=await askCreateName('Rename','Enter a new name for this '+(target.kind==='folder'?'folder':'item')+'.','New name',target.name);if(name){const list=target.kind==='folder'?libraryData.folders:libraryData.items;const obj=list.find(x=>x.id===target.id);if(obj){obj.name=name;saveLibrary();$('libraryTitle').textContent=activeFolder==='all'?'My Library':(libraryData.folders.find(x=>x.id===activeFolder)?.name||'My Library');renderLibrary();toast('Renamed')}}pendingAction=null};
@@ -803,7 +827,7 @@ async function createItem(type){
  let name=await askCreateName(title,'Choose a name for this study space.','Enter a name',title);if(!name)return;
  let item={id:'i'+Date.now(),name,type,folderId:activeFolder==='all'?null:activeFolder,created:Date.now()};libraryData.items.push(item);saveLibrary();renderLibrary();openLibraryItem(item);toast(title+' created');
 }
-function saveCurrentNotebook(){if(!activeLibraryItem)return;try{let data={ink:legacyInkImage?legacyInkImage.src:'',legacyInk:legacyInkImage?legacyInkImage.src:null,strokes,items:$('noteItems').innerHTML,style:$('paperStyle').value,pages:notePageCount,pdfAnnotations};localStorage.setItem('kurama_notebook_'+activeLibraryItem.id,JSON.stringify(data))}catch(e){toast('Could not save this notebook') }}
+function saveCurrentNotebook(){if(!activeLibraryItem)return;try{let data={ink:legacyInkImage?legacyInkImage.src:'',legacyInk:legacyInkImage?legacyInkImage.src:null,strokes,items:$('noteItems').innerHTML,style:$('paperStyle').value,pages:notePageCount,paperWidth:basePaperWidth,pageHeight:notePageHeight,pdfAnnotations};localStorage.setItem('kurama_notebook_'+activeLibraryItem.id,JSON.stringify(data))}catch(e){toast('Could not save this notebook') }}
 function loadNotebook(item){
  let data=null;try{data=JSON.parse(localStorage.getItem('kurama_notebook_'+item.id)||'null')}catch(e){}
  notePageCount=Math.max(2,Number(data?.pages)||2);basePaperHeight=0;pdfAnnotations=data?.pdfAnnotations&&typeof data.pdfAnnotations==='object'?data.pdfAnnotations:{};strokes=Array.isArray(data?.strokes)?data.strokes:[];strokeId=strokes.reduce((m,st)=>Math.max(m,Number(String(st.id||'').replace(/^s/,''))||0),0);
