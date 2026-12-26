@@ -875,7 +875,7 @@ function exportNotebookReadable(){
 if('serviceWorker' in navigator){
  window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('KURAMA offline setup:',err)));
 }
-</script>
+<\/script>
 </body></html>';
  const blob=new Blob([html],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
  a.href=url;a.download=safeExportName(item.name)+'.kurama-notes.html';document.body.appendChild(a);a.click();a.remove();
