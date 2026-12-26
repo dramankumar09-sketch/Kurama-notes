@@ -48,14 +48,14 @@
 .imageObjectCropSelection{position:absolute;border:2px dashed #2385f5;background:#2385f522;pointer-events:none;z-index:6}
 
 .lassoMenu{position:fixed;z-index:9999;display:none;min-width:190px;max-height:72vh;overflow:auto;padding:8px;background:rgba(255,255,255,.94);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid #d8dee8;border-radius:22px;box-shadow:0 12px 34px #0003;color:#111}.lassoMenu.open{display:block}.lassoMenu button{display:block;width:100%;text-align:left;padding:10px 12px;border:0;background:transparent;border-radius:9px;font-size:15px;font-weight:600;color:#111;touch-action:manipulation}.lassoMenu button:active{background:#eaf2fc}.lassoMenu button.danger{color:#e33}.lassoMenu .menuDivider{height:1px;background:#e4e8ef;margin:5px 3px}.lassoMenu .menuTitle{font-size:11px;letter-spacing:.08em;color:#718096;padding:5px 12px 7px;font-weight:800}
-/* PDF focus / reading mode */
-.app.pdfFocus #pdfPane{width:100%!important;flex:1 1 100%;min-width:0;border-right:0}
-.app.pdfFocus #notesPane,.app.pdfFocus #divider{display:none!important}
-.notesBubble{display:none;position:fixed;right:22px;bottom:26px;z-index:1200;align-items:center;gap:8px;padding:12px 18px;border:1px solid #c9d9ed;border-radius:28px;background:rgba(255,255,255,.96);box-shadow:0 5px 22px #17202b30;color:#205a99;font-weight:800;font-size:14px;touch-action:manipulation}
-.notesBubble:active{transform:scale(.97)}
-.app.pdfFocus #notesBubble{display:flex}
-.app.pdfFocus #pdfFocusBtn{background:#eaf2fc;border-color:#9bbbe0;color:#174f8d}
-@media(max-width:650px){.notesBubble{right:14px;bottom:18px;padding:11px 15px}}
+/* Notes focus mode: notes fill the workspace; PDF collapses to a floating return bubble */
+.app.notesFocus #notesPane{width:100%!important;flex:1 1 100%;min-width:0;border:0}
+.app.notesFocus #pdfPane,.app.notesFocus #divider{display:none!important}
+.pdfBubble{display:none;position:fixed;right:22px;bottom:26px;z-index:1200;align-items:center;gap:8px;padding:12px 18px;border:1px solid #c9d9ed;border-radius:28px;background:rgba(255,255,255,.97);box-shadow:0 5px 22px #17202b30;color:#205a99;font-weight:800;font-size:14px;touch-action:manipulation}
+.pdfBubble:active{transform:scale(.97)}
+.app.notesFocus #pdfBubble{display:flex}
+.app.notesFocus #notesFocusBtn{background:#eaf2fc;border-color:#9bbbe0;color:#174f8d}
+@media(max-width:650px){.pdfBubble{right:14px;bottom:18px;padding:11px 15px}}
 
 </style>
 </head>
@@ -93,14 +93,14 @@
 <div class="app hidden">
 <header class="top"><div><div class="brand">KURAMA</div><div class="sub">MEDICAL NOTES STUDIO · PROTOTYPE 1.7</div></div><div class="actions"><button id="libraryBtn" type="button">⌂ Library</button><button id="saveBtn" title="Save notes on this device">Save</button><button id="helpBtn">How to use</button></div></header>
 <main class="workspace" id="workspace">
-<section class="pane pdfPane" id="pdfPane" style="width:50%"><div class="paneHead"><span class="paneTitle">📄 PDF READER</span><div class="actions"><button id="pdfFocusBtn" type="button" title="Read PDF in full workspace">⛶ Focus PDF</button><button class="btn primary" id="importPdfBtn" type="button">＋ Import PDF</button></div></div><div class="toolbar"><button class="tool" id="prevPage">‹</button><span class="small" id="pageLabel">No PDF loaded</span><button class="tool" id="nextPage">›</button><button class="tool" id="zoomOut">−</button><button class="tool" id="zoomIn">＋</button><button class="tool" id="addText">Add selected text →</button><button class="tool" id="cropBtn">Crop image</button></div><div class="pdfScroll" id="pdfScroll"><div class="empty" id="pdfEmpty"><div class="big">📚</div><b>Bring your textbook into KURAMA</b><span>Import a PDF, select text and send it to your notes, or crop a diagram.</span><button class="btn primary" id="choosePdfBtn" type="button">Choose PDF</button></div><div id="pdfPages"></div></div><div class="status"><span id="pdfStatus">If buttons do nothing, open this HTML file in Safari or Chrome—not the Files/ChatGPT preview.</span><span>PDF panel</span></div></section>
+<section class="pane pdfPane" id="pdfPane" style="width:50%"><div class="paneHead"><span class="paneTitle">📄 PDF READER</span><div class="actions"><button class="btn primary" id="importPdfBtn" type="button">＋ Import PDF</button></div></div><div class="toolbar"><button class="tool" id="prevPage">‹</button><span class="small" id="pageLabel">No PDF loaded</span><button class="tool" id="nextPage">›</button><button class="tool" id="zoomOut">−</button><button class="tool" id="zoomIn">＋</button><button class="tool" id="addText">Add selected text →</button><button class="tool" id="cropBtn">Crop image</button></div><div class="pdfScroll" id="pdfScroll"><div class="empty" id="pdfEmpty"><div class="big">📚</div><b>Bring your textbook into KURAMA</b><span>Import a PDF, select text and send it to your notes, or crop a diagram.</span><button class="btn primary" id="choosePdfBtn" type="button">Choose PDF</button></div><div id="pdfPages"></div></div><div class="status"><span id="pdfStatus">If buttons do nothing, open this HTML file in Safari or Chrome—not the Files/ChatGPT preview.</span><span>PDF panel</span></div></section>
 <div class="divider" id="divider" title="Drag to resize panels"></div>
-<section class="pane notesPane" id="notesPane"><div class="paneHead"><span class="paneTitle">✍️ MY NOTES</span><div class="actions"><select id="paperStyle" aria-label="Paper style"><option value="plain">Plain</option><option value="ruled">Ruled</option><option value="grid">Grid</option><option value="dot">Dot</option></select><button id="addFlow">＋ Flowchart box</button></div></div><div class="penDock" id="tools">
+<section class="pane notesPane" id="notesPane"><div class="paneHead"><span class="paneTitle">✍️ MY NOTES</span><div class="actions"><button id="notesFocusBtn" type="button" title="Study notes in full workspace">⛶ Focus Notes</button><select id="paperStyle" aria-label="Paper style"><option value="plain">Plain</option><option value="ruled">Ruled</option><option value="grid">Grid</option><option value="dot">Dot</option></select><button id="addFlow">＋ Flowchart box</button></div></div><div class="penDock" id="tools">
 <div class="penQuick"><button class="dockIcon" id="undo" title="Undo">↶</button><button class="dockIcon" id="redoInk" title="Redo">↷</button><button class="dockIcon" id="clearNotes" title="Clear handwriting">▤</button><span class="dockDivider"></span><button class="quickPen active" data-quick-pen="pen" title="Pen">✎</button><button class="quickPen" data-quick-pen="highlighter" title="Highlighter">▰</button><button class="quickPen" data-quick-pen="lasso" title="Lasso">◌</button><button class="quickPen" data-quick-pen="eraser" title="Eraser">▱</button><button class="addPenTool" id="penTypeButton" type="button">＋ Add tool ▾</button><div class="penTypeMenu hidden" id="penTypeMenu"><button data-pen="flow">♧ Flow Pen</button><button data-pen="art">✎ Art Pen</button><button data-pen="pen">✎ Pen</button><button data-pen="ballpoint">✐ Ballpoint Pen</button><button data-pen="technical">✎ Technical Pen</button><button data-pen="pencil">✏ Pencil</button><button data-pen="highlighter">▰ Highlighter</button><button data-pen="eraser">▱ Eraser</button><button data-pen="lasso">◌ Lasso</button><button data-pen="laser">➤ Laser Pen</button></div></div>
 <div class="penTips" aria-label="Pen colours"><button class="penTip active" data-color="#202b3a" title="Black"><i style="--tip:#202b3a"></i></button><button class="penTip" data-color="#2868b2" title="Blue"><i style="--tip:#2868b2"></i></button><button class="penTip" data-color="#e53935" title="Red"><i style="--tip:#e53935"></i></button><button class="penTip" data-color="#c026d3" title="Purple"><i style="--tip:#c026d3"></i></button><button class="penTip" data-color="#f59e0b" title="Orange"><i style="--tip:#f59e0b"></i></button><button class="penTip" data-color="#16834a" title="Green"><i style="--tip:#16834a"></i></button><input type="color" id="color" value="#202b3a" title="Custom colour"></div>
 <div class="penSettings"><label class="thicknessControl" for="width"><span>Thickness</span><input id="width" type="range" min="0.5" max="12" step="0.1" value="2" title="Pen thickness"><output id="widthValue" for="width">2.0</output></label><button class="tool" data-tool="text">T Text</button><span class="small">Two fingers to zoom · Apple Pencil to write</span><span class="selectionActions hidden" id="selectionActions"><span class="lassoHint" id="selectionCount">Selected</span><button type="button" id="lassoActionsBtn">⋯ Actions</button><button type="button" id="deleteSelection" class="deleteSelection">Delete</button><button type="button" id="deselectInk">Deselect</button></span></div>
 </div><div class="notesZoomBar"><span class="small">Workspace zoom</span><button id="notesZoomOut" type="button">−</button><span class="zoomLabel" id="notesZoomLabel">100%</span><button id="notesZoomIn" type="button">＋</button><button id="notesZoomReset" type="button">100%</button><span class="small">Max 1000%</span></div><div class="notesArea" id="notesArea"><div id="paperStage"><div class="paper" id="paper"><canvas class="ink" id="ink"></canvas><svg class="inkVector" id="inkVector" aria-hidden="true"></svg><div class="noteItems" id="noteItems"></div></div></div></div><div class="status"><span id="noteStatus">Ready · Draw with finger or stylus</span><span>Autosave in this browser</span></div></section>
-</main><button id="notesBubble" class="notesBubble" type="button" aria-label="Return to notes workspace" title="Open notes and split view">✍ Notes</button></div>
+</main><button id="pdfBubble" class="pdfBubble" type="button" aria-label="Return to PDF" title="Open PDF and notes side by side">📄 PDF</button></div>
 <div class="modalShade hidden" id="helpModal"><div class="modal"><h2>Welcome to KURAMA 1.7</h2><p><b>PDF:</b> Import a PDF. Select text with touch/mouse and tap “Add selected text”. Use “Crop image”, then drag over a diagram to place it in notes.</p><p><b>Notes:</b> Write with Apple Pencil or stylus. Choose a pen style and colour, pinch with two fingers to zoom, then pan the enlarged white canvas. Use Lasso to circle strokes, drag the selection to move it, or Delete to remove it. Add a flowchart box or switch paper style.</p><p><b>Resize:</b> Drag the divider between PDF and notes. Your notes are saved locally in this browser; this is an early prototype, not yet a native iPad app.</p><div class="modalFoot"><button class="primary" id="closeHelp">Got it</button></div></div></div>
 <div id="toast" class="toast hidden"></div>
 <input id="pdfInput" type="file" accept="application/pdf,.pdf" hidden>
@@ -449,16 +449,16 @@ function rehydrateImageCards(){
 }
 
 
-function setPdfFocusMode(enabled){
+function setNotesFocusMode(enabled){
  const app=document.querySelector('.app');
- app.classList.toggle('pdfFocus',!!enabled);
- $('pdfFocusBtn').textContent=enabled?'↔ Split view':'⛶ Focus PDF';
- $('pdfFocusBtn').title=enabled?'Return to PDF and notes side by side':'Read PDF in the full workspace';
- $('pdfFocusBtn').setAttribute('aria-expanded',enabled?'true':'false');
- setTimeout(()=>{if(typeof layoutPaper==='function')layoutPaper();},80);
+ app.classList.toggle('notesFocus',!!enabled);
+ $('notesFocusBtn').textContent=enabled?'↔ Split view':'⛶ Focus Notes';
+ $('notesFocusBtn').title=enabled?'Return to PDF and notes side by side':'Study notes in the full workspace';
+ $('notesFocusBtn').setAttribute('aria-expanded',enabled?'true':'false');
+ setTimeout(()=>{if(typeof layoutPaper==='function')layoutPaper();},100);
 }
-$('pdfFocusBtn').onclick=()=>setPdfFocusMode(!document.querySelector('.app').classList.contains('pdfFocus'));
-$('notesBubble').onclick=()=>setPdfFocusMode(false);
+$('notesFocusBtn').onclick=()=>setNotesFocusMode(!document.querySelector('.app').classList.contains('notesFocus'));
+$('pdfBubble').onclick=()=>setNotesFocusMode(false);
 
 $('helpBtn').onclick=()=>$('helpModal').classList.remove('hidden');$('closeHelp').onclick=()=>$('helpModal').classList.add('hidden');
 // KURAMA Library: subject folders and study items are stored separately from the editor.
