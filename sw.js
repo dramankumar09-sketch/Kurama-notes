@@ -1,5 +1,5 @@
-const CACHE_NAME='kurama-offline-v4';
-const APP_SHELL=['./','./index.html','./manifest.webmanifest','./icon.svg'];
+const CACHE_NAME='kurama-offline-v5';
+const APP_SHELL=['./','./index.html','./manifest.webmanifest','./icon.svg?v=5'];
 const PDFJS='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
 const PDFJS_WORKER='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
