@@ -1,7 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<rect width="512" height="512" rx="112" fill="#f7f8fb"/>
-<rect x="88" y="76" width="264" height="348" rx="24" fill="#fff" stroke="#2868b2" stroke-width="22"/>
-<path d="M150 170h140M150 230h140M150 290h105" stroke="#2868b2" stroke-width="22" stroke-linecap="round"/>
-<path d="M334 294l54 54-102 102-54-54z" fill="#f4b928" stroke="#17202b" stroke-width="16" stroke-linejoin="round"/>
-<path d="M232 396l-12 68 68-12" fill="#17202b"/>
+<defs>
+ <linearGradient id="fur" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffbd43"/><stop offset=".55" stop-color="#f47732"/><stop offset="1" stop-color="#d93d2e"/></linearGradient>
+ <linearGradient id="tail" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffcf55"/><stop offset="1" stop-color="#ed5b2e"/></linearGradient>
+</defs>
+<rect width="512" height="512" rx="112" fill="#fff4e8"/>
+<circle cx="256" cy="260" r="218" fill="#ffe3c7"/>
+<!-- nine flowing tails -->
+<g fill="url(#tail)" stroke="#b9362c" stroke-width="9" stroke-linejoin="round">
+ <path d="M225 340C94 348 47 278 65 174c38 55 82 65 132 75z"/>
+ <path d="M238 328C116 290 101 194 142 105c19 64 59 94 111 116z"/>
+ <path d="M250 322C170 235 195 145 260 75c-4 70 19 112 51 157z"/>
+ <path d="M287 322C342 218 320 135 278 69c-10 73-1 121 8 166z"/>
+ <path d="M302 326C394 242 399 154 373 91c-15 69-46 106-87 139z"/>
+ <path d="M309 341C431 296 461 218 454 151c-34 63-74 86-126 104z"/>
+ <path d="M218 350C113 381 87 443 103 474c37-46 78-62 130-67z"/>
+ <path d="M273 351C355 385 378 442 365 477c-31-48-70-65-119-76z"/>
+ <path d="M256 350C256 407 280 449 310 480c4-54-9-91-36-128z"/>
+</g>
+<!-- fox head -->
+<path d="M111 160L180 181Q256 135 332 181L401 160L378 275Q357 377 256 410Q155 377 134 275Z" fill="url(#fur)" stroke="#a8322a" stroke-width="12" stroke-linejoin="round"/>
+<path d="M123 170L177 190L154 258Z" fill="#ffdc83"/>
+<path d="M389 170L335 190L358 258Z" fill="#ffdc83"/>
+<!-- forehead markings -->
+<path d="M256 174L226 240L256 226L286 240Z" fill="#fff1d9"/>
+<path d="M168 266Q202 234 236 267Q202 296 168 266Z" fill="#fff6e8"/>
+<path d="M344 266Q310 234 276 267Q310 296 344 266Z" fill="#fff6e8"/>
+<path d="M184 265L226 270" stroke="#572a2a" stroke-width="12" stroke-linecap="round"/>
+<path d="M328 265L286 270" stroke="#572a2a" stroke-width="12" stroke-linecap="round"/>
+<path d="M187 260L219 266" stroke="#d83235" stroke-width="15" stroke-linecap="round"/>
+<path d="M325 260L293 266" stroke="#d83235" stroke-width="15" stroke-linecap="round"/>
+<!-- muzzle and nose -->
+<path d="M205 310Q256 286 307 310Q296 356 256 360Q216 356 205 310Z" fill="#fff0dc"/>
+<path d="M239 311Q256 294 273 311L256 328Z" fill="#35212a"/>
+<path d="M256 328V347M256 347Q239 365 222 350M256 347Q273 365 290 350" fill="none" stroke="#59313a" stroke-width="8" stroke-linecap="round"/>
+<path d="M111 160L180 181M401 160L332 181" stroke="#fff1d9" stroke-width="10" stroke-linecap="round"/>
 </svg>
