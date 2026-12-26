@@ -5,7 +5,7 @@ self.addEventListener('install',event=>{
  event.waitUntil((async()=>{
   const cache=await caches.open(CACHE_NAME);
   await cache.addAll(APP_SHELL);
-  try{await cache.add(new Request(PDFJS,{mode:'no-cors'}));}catch(error){console.warn('PDF.js will be cached on first successful load',error);}
+  try{const pdfResponse=await fetch(new Request(PDFJS,{mode:'no-cors'}));if(pdfResponse.type==='opaque'||pdfResponse.ok)await cache.put(PDFJS,pdfResponse);}catch(error){console.warn('PDF.js will be cached on first successful load',error);}
   await self.skipWaiting();
  })());
 });
