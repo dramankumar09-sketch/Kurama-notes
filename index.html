@@ -145,7 +145,7 @@
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
-$('width').addEventListener('input',()=>{$('widthValue').textContent=Number($('width').value).toFixed(1)});let pdf=null,page=1,scale=1.15,tool='pen',drawing=false,points=[],undoStack=[],redoStack=[],cropMode=false,cropStart=null,cropRect=null,dividerDrag=false,notesZoom=1,pdfAnnotations={},pdfDrawMode=false,pdfActiveStroke=null;
+$('width').addEventListener('input',()=>{$('widthValue').textContent=Number($('width').value).toFixed(1)});let pdf=null,page=1,scale=1.15,tool='pen',drawing=false,points=[],undoStack=[],redoStack=[],cropMode=false,cropStart=null,cropRect=null,dividerDrag=false,notesZoom=1,pdfAnnotations={},pdfDrawMode=false,pdfActiveStroke=null,pdfShapeHoldTimer=null;
 if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 function toast(s){$('toast').textContent=s;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2400)}
 function setStatus(s){$('noteStatus').textContent=s}
