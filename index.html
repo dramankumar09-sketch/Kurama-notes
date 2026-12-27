@@ -305,12 +305,32 @@ body{background:#fff8f3}
 .app.studyView #notesArea{flex:1;min-height:0;padding:76px 0 20px;background:#fff;touch-action:none}
 .app.studyView #paper{background-color:#fff!important;will-change:transform}
 .app.studyView #pdfBubble,.app.studyView #studyFloatBar{display:none!important}
-.notesFocusToolbar{display:none;position:fixed;left:18px;right:18px;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:1320;height:54px;align-items:center;justify-content:space-between;gap:12px;padding:5px 12px;background:rgba(255,255,255,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid #dce4ee;border-radius:28px;box-shadow:0 4px 20px #17202b16}
+.notesFocusToolbar{display:none;position:fixed;left:50%;right:auto;top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 30px);transform:translateX(-50%);width:min(960px,calc(100vw - 56px));z-index:1320;height:82px;align-items:center;justify-content:space-between;gap:12px;padding:5px 12px;background:rgba(255,255,255,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid #dce4ee;border-radius:28px;box-shadow:0 4px 20px #17202b16}
 .app.studyView #notesFocusToolbar{display:flex}
 .focusToolbarGroup{display:flex;align-items:center;gap:5px;flex-shrink:0}
 .focusToolbarGroup button,.focusLockBtn,.focusMorePens{width:38px;height:38px;border:0;border-radius:13px;background:transparent;color:#2868b2;font-size:22px;font-weight:800;padding:0;touch-action:manipulation}
 .focusToolbarGroup button:first-child{font-size:28px}
-.focusDragHandle{cursor:grab!important;color:#9aa5b2!important;font-size:20px!important;touch-action:none!important;user-select:none;-webkit-user-select:none}
+.focusDragHandle{cursor:grab!important;color:#2868b2!important;font-size:23px!important;touch-action:none!important;user-select:none;-webkit-user-select:none;width:54px!important;height:54px!important;border-radius:50%!important;background:#e9d5f2!important;flex:0 0 54px}
+.notesFocusToolbar{gap:14px;padding:9px 18px;background:rgba(255,224,231,.94);border:1px solid #f3c6d0;border-radius:48px;box-shadow:0 8px 26px #7c536022}
+.focusToolbarGroup{gap:4px}
+.focusToolbarGroup button:not(.focusDragHandle){width:34px;height:38px;font-size:21px}
+.focusPencilRack{gap:16px;justify-content:space-evenly}
+.focusPen{height:66px;width:46px;min-width:40px}
+.pencilBody{width:14px;height:55px;border-radius:5px 5px 2px 2px;background:linear-gradient(90deg,#c7cdd5 0%,#fff 22%,var(--pencil-color) 34% 70%,#fff 82%,#b9c2cc 100%);box-shadow:0 4px 9px #17202b28;transform:rotate(1deg)}
+.pencilBody:before{left:2px;top:-12px;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:13px solid var(--pencil-tip)}
+.pencilBody:after{left:2px;bottom:-4px;width:10px;height:5px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,#d8dce3,var(--pencil-color),#d8dce3)}
+.eraserBody{width:17px;height:49px;border-radius:6px 6px 4px 4px;background:linear-gradient(90deg,#d6dbe2,#fff 36%,#d8dee7 70%,#aab4c0);box-shadow:0 4px 9px #17202b28}
+.notesFocusToolbar.is-floating{width:68px!important;height:68px!important;min-width:68px!important;padding:7px!important;border-radius:50%!important;justify-content:center!important;gap:0!important;transform:none!important;background:rgba(255,224,231,.97)}
+.notesFocusToolbar.is-floating .focusToolbarGroup,
+.notesFocusToolbar.is-floating .focusPencilRack>button:not(.active),
+.notesFocusToolbar.is-floating .focusLockBtn{display:none!important}
+.notesFocusToolbar.is-floating .focusPencilRack{flex:none!important;width:52px!important;height:52px!important;overflow:visible!important}
+.notesFocusToolbar.is-floating .focusPen.active{display:flex!important;width:52px!important;height:52px!important;min-width:52px!important;border:0!important;background:transparent!important}
+.notesFocusToolbar.is-floating .pencilBody{height:42px;width:13px}
+.notesFocusToolbar.is-floating .eraserBody{height:38px}
+.notesFocusToolbar.is-floating .focusMorePens{display:none!important}
+.notesFocusToolbar.is-dragging{transition:none!important;opacity:.98;box-shadow:0 12px 34px #17202b35}
+@media(max-width:700px){.notesFocusToolbar{width:calc(100vw - 24px);height:72px;padding:6px 9px;gap:5px}.focusPencilRack{gap:5px}.focusPen{min-width:30px;width:34px}.focusToolbarGroup button:not(.focusDragHandle){width:28px}.focusDragHandle{width:46px!important;height:46px!important;flex-basis:46px!important}}
 .notesFocusToolbar.is-dragging{transition:none!important;opacity:.97}
 .focusDragHandle:active{cursor:grabbing!important}
 /* Stationery-style barrel, metal edge and sharpened wooden nib. */
@@ -1609,13 +1629,39 @@ function persistPenSettings(){try{localStorage.setItem('kurama_pen_settings_v1',
 
 (function(){
  const bar=$('notesFocusToolbar'),grip=$('focusDragHandle');if(!bar||!grip)return;
- let drag=null;
- try{const saved=JSON.parse(localStorage.getItem('kurama_focus_toolbar_position')||'null');if(saved&&Number.isFinite(saved.x)&&Number.isFinite(saved.y)){bar.style.left=Math.max(4,Math.min(innerWidth-bar.offsetWidth-4,saved.x))+'px';bar.style.top=Math.max(4,Math.min(innerHeight-bar.offsetHeight-4,saved.y))+'px';bar.style.right='auto'}}catch(_){}
- grip.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;const r=bar.getBoundingClientRect();drag={dx:e.clientX-r.left,dy:e.clientY-r.top,id:e.pointerId};bar.classList.add('is-dragging');try{grip.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
- grip.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const x=Math.max(4,Math.min(innerWidth-bar.offsetWidth-4,e.clientX-drag.dx)),y=Math.max(4,Math.min(innerHeight-bar.offsetHeight-4,e.clientY-drag.dy));bar.style.left=x+'px';bar.style.top=y+'px';bar.style.right='auto'});
- const end=e=>{if(!drag||drag.id!==e.pointerId)return;drag=null;bar.classList.remove('is-dragging');try{localStorage.setItem('kurama_focus_toolbar_position',JSON.stringify({x:parseFloat(bar.style.left),y:parseFloat(bar.style.top)}))}catch(_){}};
- grip.addEventListener('pointerup',end);grip.addEventListener('pointercancel',end);
- window.addEventListener('resize',()=>{if(bar.style.right==='auto'){const r=bar.getBoundingClientRect();bar.style.left=Math.max(4,Math.min(innerWidth-r.width-4,r.left))+'px';bar.style.top=Math.max(4,Math.min(innerHeight-r.height-4,r.top))+'px'}});
+ let press=null,timer=null,dragging=false;
+ const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+ function placeAt(cx,cy,collapsed){
+  const w=collapsed?68:bar.offsetWidth,h=collapsed?68:bar.offsetHeight;
+  const x=clamp(cx-w/2,4,innerWidth-w-4),y=clamp(cy-h/2,4,innerHeight-h-4);
+  bar.style.left=x+'px';bar.style.top=y+'px';bar.style.right='auto';bar.style.bottom='auto';bar.style.transform='none';
+ }
+ function save(){try{const r=bar.getBoundingClientRect();localStorage.setItem('kurama_focus_toolbar_position',JSON.stringify({x:r.left,y:r.top}))}catch(_){}}
+ try{const p=JSON.parse(localStorage.getItem('kurama_focus_toolbar_position')||'null');if(p&&Number.isFinite(p.x)&&Number.isFinite(p.y)){bar.style.left=clamp(p.x,4,innerWidth-bar.offsetWidth-4)+'px';bar.style.top=clamp(p.y,4,innerHeight-bar.offsetHeight-4)+'px';bar.style.right='auto';bar.style.bottom='auto';bar.style.transform='none'}}catch(_){}
+ grip.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='mouse'&&e.button!==0)return;
+  press={id:e.pointerId,x:e.clientX,y:e.clientY};dragging=false;
+  try{grip.setPointerCapture(e.pointerId)}catch(_){}
+  timer=setTimeout(()=>{if(!press)return;dragging=true;bar.classList.add('is-floating','is-dragging');placeAt(press.x,press.y,true)},420);
+  e.preventDefault();
+ });
+ grip.addEventListener('pointermove',e=>{
+  if(!press||press.id!==e.pointerId)return;
+  if(dragging){placeAt(e.clientX,e.clientY,true);e.preventDefault()}
+  else if(Math.hypot(e.clientX-press.x,e.clientY-press.y)>12){clearTimeout(timer);timer=null}
+ });
+ const finish=e=>{
+  if(!press||press.id!==e.pointerId)return;
+  clearTimeout(timer);timer=null;
+  if(dragging){
+   placeAt(e.clientX,e.clientY,false);
+   bar.classList.remove('is-floating','is-dragging');
+   requestAnimationFrame(()=>{const r=bar.getBoundingClientRect();bar.style.left=clamp(r.left,4,innerWidth-r.width-4)+'px';bar.style.top=clamp(r.top,4,innerHeight-r.height-4)+'px';save()});
+  }
+  press=null;dragging=false;
+ };
+ grip.addEventListener('pointerup',finish);grip.addEventListener('pointercancel',finish);
+ window.addEventListener('resize',()=>{if(bar.style.left){const r=bar.getBoundingClientRect();bar.style.left=clamp(r.left,4,innerWidth-r.width-4)+'px';bar.style.top=clamp(r.top,4,innerHeight-r.height-4)+'px'}});
 })();
 function updatePenSetting(name,key,value){
  const settings=currentPenSettings(name);settings[key]=value;penSettingsByTool[name]=settings;persistPenSettings();
