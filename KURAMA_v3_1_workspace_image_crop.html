@@ -121,6 +121,7 @@ body.study-mode .top{display:none}
 .notesScrollTrack.horizontal{height:13px}
 .notesScrollThumb{position:absolute;display:block;border:1px solid #ffffff;background:#7892b1;border-radius:10px;min-width:25px;min-height:25px;padding:0;touch-action:none;box-shadow:0 1px 4px #18283b35}
 .notesScrollThumb:active{background:#315f91}
+#panModeBtn.active{background:#eaf2fc;border-color:#78a9dc;color:#174f8d;box-shadow:inset 0 0 0 1px #b6d1ed}
 #imageCropModeBtn.active{background:#eaf2fc;border-color:#78a9dc;color:#174f8d;box-shadow:inset 0 0 0 1px #b6d1ed}
 #cropBtn.active{background:#eaf2fc;border-color:#78a9dc;color:#174f8d;box-shadow:inset 0 0 0 1px #b6d1ed}
 @media(max-width:650px){.notesScrollTrack.vertical{width:15px}.notesScrollTrack.horizontal{height:15px}.notesScrollThumb{min-width:30px;min-height:30px}}
@@ -163,7 +164,7 @@ body.study-mode .top{display:none}
 <section class="pane pdfPane" id="pdfPane" style="width:50%"><div class="paneHead"><span class="paneTitle">📄 PDF READER</span><div class="actions"><button class="btn primary" id="importPdfBtn" type="button">＋ Import PDF</button></div></div><div class="toolbar"><button class="tool" id="prevPage">‹</button><span class="small" id="pageLabel">No PDF loaded</span><button class="tool" id="nextPage">›</button><button class="tool" id="zoomOut">−</button><button class="tool" id="zoomIn">＋</button><button class="tool" id="cropBtn" aria-pressed="false">Crop image</button></div><div class="pdfScroll" id="pdfScroll"><div class="empty" id="pdfEmpty"><div class="big">📚</div><b>Bring your textbook into KURAMA</b><span>Import a PDF, select text and send it to your notes, or crop a diagram.</span><button class="btn primary" id="choosePdfBtn" type="button">Choose PDF</button></div><div id="pdfPages"></div></div><div class="status"><span id="pdfStatus">If buttons do nothing, open this HTML file in Safari or Chrome—not the Files/ChatGPT preview.</span><span>PDF panel</span></div></section>
 <div class="divider" id="divider" title="Drag to resize panels"></div>
 <section class="pane notesPane" id="notesPane"><div class="paneHead"><span class="paneTitle">✍️ MY NOTES</span><div class="actions"><select id="paperStyle" aria-label="Paper style"><option value="plain">Plain</option><option value="ruled">Ruled</option><option value="grid">Grid</option><option value="dot">Dot</option></select><button id="addFlow">＋ Flowchart box</button></div></div><div class="penDock" id="tools">
-<div class="penQuick"><button class="dockIcon" id="undo" title="Undo">↶</button><button class="dockIcon" id="redoInk" title="Redo">↷</button><button class="dockIcon" id="clearNotes" title="Clear handwriting">▤</button><span class="dockDivider"></span><button class="quickPen active" data-quick-pen="pen" title="Pen" style="--pen-color:#2868b2">Pen</button><button class="quickPen" data-quick-pen="pencil" title="Pencil" style="--pen-color:#9aa5b3">Pencil</button><button class="quickPen" data-quick-pen="highlighter" title="Highlighter" style="--pen-color:#e6b63f">Highlighter</button><button class="quickPen" data-quick-pen="ballpoint" title="Ballpoint" style="--pen-color:#2868b2">Ballpoint</button><button class="quickPen" data-quick-pen="technical" title="Technical pen" style="--pen-color:#202b3a">Technical</button><button class="quickPen" data-quick-pen="eraser" title="Eraser">Eraser</button><button class="quickPen" data-quick-pen="lasso" title="Lasso" style="--pen-color:#8b5cf6">Lasso</button><button class="addPenTool" id="penTypeButton" type="button">＋ Tools</button><button class="dockIcon toolboxExpandBtn" id="toolboxExpandBtn" type="button" title="Show colour and size settings" aria-label="Show colour and size settings">⚙</button><div class="penTypeMenu hidden" id="penTypeMenu"><button data-pen="flow">♧ Flow Pen</button><button data-pen="art">✎ Art Pen</button><button data-pen="pen">✎ Pen</button><button data-pen="ballpoint">✐ Ballpoint Pen</button><button data-pen="technical">✎ Technical Pen</button><button data-pen="pencil">✏ Pencil</button><button data-pen="highlighter">▰ Highlighter</button><button data-pen="eraser">▱ Eraser</button><button data-pen="lasso">◌ Lasso</button><button data-pen="laser">➤ Laser Pen</button></div></div>
+<div class="penQuick"><button class="dockIcon" id="undo" title="Undo">↶</button><button class="dockIcon" id="redoInk" title="Redo">↷</button><button class="dockIcon" id="clearNotes" title="Clear handwriting">▤</button><button class="dockIcon" id="panModeBtn" type="button" title="Pan workspace · turn on to slide the notebook">✋</button><span class="dockDivider"></span><button class="quickPen active" data-quick-pen="pen" title="Pen" style="--pen-color:#2868b2">Pen</button><button class="quickPen" data-quick-pen="pencil" title="Pencil" style="--pen-color:#9aa5b3">Pencil</button><button class="quickPen" data-quick-pen="highlighter" title="Highlighter" style="--pen-color:#e6b63f">Highlighter</button><button class="quickPen" data-quick-pen="ballpoint" title="Ballpoint" style="--pen-color:#2868b2">Ballpoint</button><button class="quickPen" data-quick-pen="technical" title="Technical pen" style="--pen-color:#202b3a">Technical</button><button class="quickPen" data-quick-pen="eraser" title="Eraser">Eraser</button><button class="quickPen" data-quick-pen="lasso" title="Lasso" style="--pen-color:#8b5cf6">Lasso</button><button class="addPenTool" id="penTypeButton" type="button">＋ Tools</button><button class="dockIcon toolboxExpandBtn" id="toolboxExpandBtn" type="button" title="Show colour and size settings" aria-label="Show colour and size settings">⚙</button><div class="penTypeMenu hidden" id="penTypeMenu"><button data-pen="flow">♧ Flow Pen</button><button data-pen="art">✎ Art Pen</button><button data-pen="pen">✎ Pen</button><button data-pen="ballpoint">✐ Ballpoint Pen</button><button data-pen="technical">✎ Technical Pen</button><button data-pen="pencil">✏ Pencil</button><button data-pen="highlighter">▰ Highlighter</button><button data-pen="eraser">▱ Eraser</button><button data-pen="lasso">◌ Lasso</button><button data-pen="laser">➤ Laser Pen</button></div></div>
 <div class="penTips" aria-label="Pen colours"><button class="penTip active" data-color="#202b3a" title="Black"><i style="--tip:#202b3a"></i></button><button class="penTip" data-color="#2868b2" title="Blue"><i style="--tip:#2868b2"></i></button><button class="penTip" data-color="#e53935" title="Red"><i style="--tip:#e53935"></i></button><button class="penTip" data-color="#c026d3" title="Purple"><i style="--tip:#c026d3"></i></button><button class="penTip" data-color="#f59e0b" title="Orange"><i style="--tip:#f59e0b"></i></button><button class="penTip" data-color="#16834a" title="Green"><i style="--tip:#16834a"></i></button><input type="color" id="color" value="#202b3a" title="Custom colour"></div>
 <div class="penSettings"><select id="width" title="Pen thickness"><option value="1">Fine</option><option value="2" selected>Medium</option><option value="4">Thick</option><option value="7">Very thick</option><option value="11">Extra thick</option></select><button class="tool" data-tool="text">T Text</button><span class="small">Pinch with two fingers · Use your stylus or finger to write</span><span class="selectionActions hidden" id="selectionActions"><span class="lassoHint" id="selectionCount">Selected</span><button type="button" id="copySelection">Copy</button><button type="button" id="deleteSelection" class="deleteSelection">Delete</button><button type="button" id="deselectInk">Deselect</button></span></div>
 </div><div class="notesZoomBar"><span class="small">Workspace zoom</span><button id="notesZoomOut" type="button">−</button><span class="zoomLabel" id="notesZoomLabel">100%</span><button id="notesZoomIn" type="button">＋</button><button id="notesZoomReset" type="button">100%</button><button id="imageCropModeBtn" type="button" aria-pressed="false" title="Tap this, then draw a lasso on the image you want to crop">✂ Image Crop</button><span class="small">Max 1000%</span></div><div class="notesArea" id="notesArea"><section id="notebookCover" class="hidden"></section><div id="paperStage"><div class="paper" id="paper"><canvas class="ink" id="ink"></canvas><div class="noteItems" id="noteItems"></div></div></div></div><div class="workspaceScrollbars" aria-label="Workspace position controls"><div class="notesScrollTrack vertical" id="notesVerticalTrack"><button class="notesScrollThumb" id="notesVerticalThumb" type="button" aria-label="Drag to move vertically"></button></div><div class="notesScrollTrack horizontal" id="notesHorizontalTrack"><button class="notesScrollThumb" id="notesHorizontalThumb" type="button" aria-label="Drag to move horizontally"></button></div></div><div class="status"><span id="noteStatus">Ready · Draw with finger or stylus</span><span>Autosave in this browser</span></div></section>
@@ -177,7 +178,7 @@ body.study-mode .top{display:none}
 
 <script>
 (()=>{
-const $=id=>document.getElementById(id);let pdf=null,page=1,scale=1.15,tool='pen',drawing=false,points=[],undoStack=[],redoStack=[],cropMode=false,cropStart=null,cropRect=null,dividerDrag=false,notesZoom=1,imageCropPickMode=false,inkRenderScale=window.devicePixelRatio||1,inkRenderTimer=null;
+const $=id=>document.getElementById(id);let pdf=null,page=1,scale=1.15,tool='pen',drawing=false,points=[],undoStack=[],redoStack=[],cropMode=false,cropStart=null,cropRect=null,dividerDrag=false,notesZoom=1,imageCropPickMode=false,panModeActive=false,inkRenderScale=window.devicePixelRatio||1,inkRenderTimer=null;
 if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 function toast(s){$('toast').textContent=s;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2400)}
 function setStatus(s){$('noteStatus').textContent=s}
@@ -189,8 +190,9 @@ function setImageCropPickMode(on){
 }
 $('imageCropModeBtn').addEventListener('click',()=>setImageCropPickMode(!imageCropPickMode));
 let copiedStrokes=[];
-function chooseTool(next){tool=next;document.querySelectorAll('.quickPen').forEach(b=>b.classList.toggle('active',b.dataset.quickPen===next));document.querySelectorAll('.penTypeMenu button').forEach(b=>b.classList.toggle('active',b.dataset.pen===next));$('penTypeMenu').classList.add('hidden');setStatus(next.charAt(0).toUpperCase()+next.slice(1)+' selected');}
+function chooseTool(next){tool=next;panModeActive=false;$('panModeBtn').classList.remove('active');document.querySelectorAll('.quickPen').forEach(b=>b.classList.toggle('active',b.dataset.quickPen===next));document.querySelectorAll('.penTypeMenu button').forEach(b=>b.classList.toggle('active',b.dataset.pen===next));$('penTypeMenu').classList.add('hidden');setStatus(next.charAt(0).toUpperCase()+next.slice(1)+' selected');}
 document.querySelectorAll('.quickPen').forEach(b=>b.addEventListener('click',()=>chooseTool(b.dataset.quickPen)));
+$('panModeBtn').addEventListener('click',()=>{panModeActive=!panModeActive;$('panModeBtn').classList.toggle('active',panModeActive);setStatus(panModeActive?'Pan mode ON · drag the workspace to move it. Tap Pan again to write.':'Pan mode OFF · writing enabled.');toast(panModeActive?'Pan mode ON':'Pan mode OFF · writing enabled');});
 document.querySelectorAll('.penTypeMenu button').forEach(b=>b.addEventListener('click',()=>chooseTool(b.dataset.pen)));
 $('penTypeButton').addEventListener('click',()=> $('penTypeMenu').classList.toggle('hidden'));
 $('toolboxExpandBtn').addEventListener('click',()=>{const expanded=$('tools').classList.toggle('tools-expanded');$('toolboxExpandBtn').classList.toggle('active',expanded);$('toolboxExpandBtn').title=expanded?'Hide colour and size settings':'Show colour and size settings';});
@@ -269,8 +271,33 @@ try{let d=JSON.parse(localStorage.getItem('kurama_notes_v09')||localStorage.getI
 // Pinch to zoom; at enlarged zoom, one-finger touch pans the paper while Apple Pencil continues drawing.
 const activeTouches=new Map();let pinchActive=false,pinchStartDistance=0,pinchStartZoom=1,drawPointer=null,panState=null;
 function touchDistance(){const a=[...activeTouches.values()];if(a.length<2)return 0;return Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)}
-$('notesArea').addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;if(e.target.closest('.imageObject'))return;activeTouches.set(e.pointerId,{x:e.clientX,y:e.clientY});if(activeTouches.size>=2){pinchActive=true;panState=null;drawing=false;drawPointer=null;pinchStartDistance=touchDistance();pinchStartZoom=notesZoom;e.preventDefault();e.stopPropagation();}else if(tool!=='lasso'&&!e.target.closest('.imageObject')&&!e.target.closest('.noteCard')){panState={id:e.pointerId,x:e.clientX,y:e.clientY,left:$('notesArea').scrollLeft,top:$('notesArea').scrollTop};e.preventDefault();e.stopPropagation();}},true);
-$('notesArea').addEventListener('pointermove',e=>{if(!activeTouches.has(e.pointerId))return;activeTouches.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pinchActive&&activeTouches.size>=2){const d=touchDistance(),a=[...activeTouches.values()],cx=(a[0].x+a[1].x)/2,cy=(a[0].y+a[1].y)/2,r=$('notesArea').getBoundingClientRect();if(pinchStartDistance>0&&d>0)setNotesZoom(pinchStartZoom*d/pinchStartDistance,cx-r.left,cy-r.top);e.preventDefault();e.stopPropagation();}else if(panState&&panState.id===e.pointerId){$('notesArea').scrollLeft=panState.left-(e.clientX-panState.x);$('notesArea').scrollTop=panState.top-(e.clientY-panState.y);e.preventDefault();e.stopPropagation();}},true);
+$('notesArea').addEventListener('pointerdown',e=>{
+ if(e.target.closest('.imageObject'))return;
+ if(e.pointerType==='touch')activeTouches.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(activeTouches.size>=2){
+  pinchActive=true;panState=null;drawing=false;drawPointer=null;
+  pinchStartDistance=touchDistance();pinchStartZoom=notesZoom;e.preventDefault();e.stopPropagation();return;
+ }
+ if(panModeActive){
+  panState={id:e.pointerId,x:e.clientX,y:e.clientY,left:$('notesArea').scrollLeft,top:$('notesArea').scrollTop};
+  e.preventDefault();e.stopPropagation();return;
+ }
+},true);
+$('notesArea').addEventListener('pointermove',e=>{
+ if(activeTouches.has(e.pointerId)){
+  activeTouches.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pinchActive&&activeTouches.size>=2){
+   const d=touchDistance(),a=[...activeTouches.values()],cx=(a[0].x+a[1].x)/2,cy=(a[0].y+a[1].y)/2,r=$('notesArea').getBoundingClientRect();
+   if(pinchStartDistance>0&&d>0)setNotesZoom(pinchStartZoom*d/pinchStartDistance,cx-r.left,cy-r.top);
+   e.preventDefault();e.stopPropagation();return;
+  }
+ }
+ if(panState&&panState.id===e.pointerId){
+  $('notesArea').scrollLeft=panState.left-(e.clientX-panState.x);
+  $('notesArea').scrollTop=panState.top-(e.clientY-panState.y);
+  e.preventDefault();e.stopPropagation();
+ }
+},true);
 function finishTouch(e){activeTouches.delete(e.pointerId);if(panState&&panState.id===e.pointerId)panState=null;if(activeTouches.size<2){pinchActive=false;pinchStartDistance=0;}}
 $('notesArea').addEventListener('pointerup',finishTouch,true);$('notesArea').addEventListener('pointercancel',finishTouch,true);
 $('notesArea').addEventListener('contextmenu',e=>{e.preventDefault();showPasteMenu(e.clientX,e.clientY)});
@@ -452,7 +479,7 @@ function bindImageObject(obj){
  obj.addEventListener('pointerdown',e=>{
   if(obj.classList.contains('transferFresh')){obj.classList.remove('transferFresh');obj.dataset.transferAccepted='1'}
   if(e.target.closest('.objectToolbar')||e.target.classList.contains('resizeHandle')||e.target.classList.contains('cropOverlay'))return;
-  if(imageCropPickMode){beginImageCrop(e);return;}
+  if(imageCropPickMode){selectImageObject(obj);obj.classList.add('cropping');setStatus('Image selected · draw a freehand lasso over the part to keep.');toast('Image selected · draw your lasso');return;}
   selectImageObject(obj);if(locked||obj.classList.contains('cropping'))return;
   e.preventDefault();e.stopPropagation();
   const r=obj.getBoundingClientRect(),paper=$('paper').getBoundingClientRect();
@@ -479,7 +506,7 @@ function bindImageObject(obj){
    if(pts.length>=3&&img.complete&&img.naturalWidth>0&&img.naturalHeight>0){
     // Convert each lasso point from the image-object's local CSS coordinates
     // into the source image's pixel coordinates. This avoids border/zoom offsets.
-    const scaleX=img.naturalWidth/Math.max(1,ir.width),scaleY=img.naturalHeight/Math.max(1,ir.height);
+    const scaleX=img.naturalWidth/Math.max(1,img.offsetWidth),scaleY=img.naturalHeight/Math.max(1,img.offsetHeight);
     const offsetX=(ir.left-or.left)*(obj.offsetWidth/Math.max(1,or.width));
     const offsetY=(ir.top-or.top)*(obj.offsetHeight/Math.max(1,or.height));
     const srcPts=pts.map(p=>({x:(p.x-offsetX)*scaleX,y:(p.y-offsetY)*scaleY}));
