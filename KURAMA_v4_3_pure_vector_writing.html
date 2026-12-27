@@ -1,0 +1,1169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#f7f8fb"><title>KURAMA — Medical Notes Studio · v4.3</title>
+<style>
+:root{--blue:#2868b2;--ink:#17202b;--muted:#748091;--line:#dce2ea;--panel:#fff;--bg:#f5f7fa;--accent:#eaf2fc}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow:hidden}.app{height:100dvh;display:flex;flex-direction:column}.top{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#fff;border-bottom:1px solid var(--line);flex-shrink:0}.brand{font-weight:850;letter-spacing:.08em;color:var(--blue);font-size:19px}.sub{font-size:11px;color:var(--muted);letter-spacing:.03em}.actions{display:flex;gap:7px;align-items:center}.btn,button,select{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 11px;color:var(--ink);font:inherit}.btn.primary{background:var(--blue);color:white;border-color:var(--blue)}button:active{transform:scale(.98)}.workspace{display:flex;flex:1;min-height:0;overflow:hidden}.pane{min-width:0;display:flex;flex-direction:column;background:#fff}.pdfPane{width:50%;border-right:0}.notesPane{flex:1;border-left:0}.paneHead{height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;border-bottom:1px solid var(--line);gap:8px;flex-shrink:0}.paneTitle{font-weight:750}.small{font-size:12px;color:var(--muted)}.toolbar{display:flex;gap:5px;align-items:center;overflow:auto;padding:7px 9px;border-bottom:1px solid var(--line);flex-shrink:0}.tool{white-space:nowrap;padding:7px 9px;font-size:12px}.tool.active{background:var(--accent);border-color:#9bbbe0;color:#174f8d}.divider{width:9px;cursor:col-resize;background:#edf0f4;position:relative;flex-shrink:0;touch-action:none}.divider:after{content:"";position:absolute;width:3px;height:42px;border-radius:5px;background:#aab4c1;left:3px;top:calc(50% - 21px)}.pdfScroll{flex:1;overflow:auto;background:#eef1f5;padding:18px;position:relative}.pdfPage{position:relative;margin:0 auto 18px;background:white;box-shadow:0 2px 12px #15223820;max-width:100%}.pdfPage canvas{display:block;width:100%;height:auto}.textLayer{position:absolute;inset:0;overflow:hidden;line-height:1;opacity:1;user-select:text;-webkit-user-select:text;-webkit-touch-callout:default;pointer-events:auto;touch-action:auto;z-index:2}.textLayer span{position:absolute;white-space:pre;transform-origin:0 0;color:rgba(0,0,0,.01);cursor:text;user-select:text;-webkit-user-select:text}.textLayer ::selection{background:#7eb7ff88}.empty{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--muted);padding:25px;gap:12px}.empty .big{font-size:42px}.notesArea{position:relative;flex:1;min-height:0;overflow:auto;background:#fff;padding:0;overscroll-behavior:contain}.paper{position:relative;margin:12px;background:#fff;min-height:1576px;width:calc(100% - 24px);max-width:none;outline:1.5px dashed #aeb9c8;outline-offset:-1px;box-shadow:none;touch-action:none}.paper.grid{background-image:linear-gradient(#e9edf2 1px,transparent 1px),linear-gradient(90deg,#e9edf2 1px,transparent 1px);background-size:24px 24px}.paper.ruled{background-image:linear-gradient(transparent 31px,#e8edf3 32px);background-size:100% 32px}.paper.dot{background-image:radial-gradient(#cbd3de 1px,transparent 1px);background-size:18px 18px}.ink{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;z-index:3;pointer-events:auto}.noteItems{position:absolute;inset:0;pointer-events:none;z-index:4}.noteCard{position:absolute;left:24px;top:24px;max-width:75%;background:#fff;border:1px solid #2583e9;border-radius:8px;padding:10px 12px;box-shadow:0 2px 7px #00000012;pointer-events:auto;white-space:pre-wrap;user-select:text}.noteCard.importedTransfer{background:#fff;border:1px solid #2583e9;box-shadow:0 1px 5px #2583e91c}.noteCard.importedTransfer.transferAccepted{border-color:transparent;box-shadow:none}.noteCard img{max-width:100%;display:block;transform-origin:top left}.imageObject{position:absolute;left:28px;top:28px;width:260px;max-width:none;background:transparent;border:0;border-radius:0;padding:0;pointer-events:auto;touch-action:none;user-select:none;outline:none;box-shadow:none}.imageObject.transferFresh{border:1px solid #2583e9}.imageObject.transferFresh:active{border-color:transparent}.imageObject.selected{border:0;outline:none;box-shadow:none}.imageObject.locked{border-color:transparent}.imageObject>img{display:block;width:100%;height:auto;max-width:none;pointer-events:none;user-select:none;-webkit-user-drag:none}.imageObject .objectToolbar{position:absolute;left:50%;bottom:calc(100% + 9px);transform:translateX(-50%) scale(var(--inverse-zoom,1));transform-origin:bottom center;display:none;gap:0;align-items:center;white-space:nowrap;background:#fff;border:1px solid #dce2ea;border-radius:24px;padding:5px;box-shadow:0 3px 14px #0002;z-index:20}.imageObject.selected .objectToolbar{display:flex}.imageObject .objectToolbar button{border:0;border-right:1px solid #e5e7eb;border-radius:0;padding:6px 9px;font-size:12px;background:#fff}.imageObject .objectToolbar button:last-child{border:0;color:#d22}.imageObject .resizeHandle{position:absolute;width:12px;height:12px;border:2px solid #fff;border-radius:50%;background:#1683ef;display:none;z-index:4;touch-action:none}.imageObject.selected .resizeHandle{display:block}.resizeHandle.nw{left:-7px;top:-7px}.resizeHandle.ne{right:-7px;top:-7px}.resizeHandle.sw{left:-7px;bottom:-7px}.resizeHandle.se{right:-7px;bottom:-7px}.imageObject .cropOverlay{position:absolute;inset:0;display:none;border:2px dashed #1683ef;background:#1683ef18;touch-action:none;user-select:none;-webkit-user-select:none}.imageObject.cropping .cropOverlay{display:block}.imageTools{display:flex;gap:4px;flex-wrap:wrap;margin:5px 0}.imageTools button{font-size:11px;padding:4px 7px}.imageCropArea{position:relative;display:inline-block;max-width:100%;touch-action:none}.imageCropArea img{user-select:none;-webkit-user-drag:none}.imageCropSelect{position:absolute;border:2px dashed var(--blue);background:#5b9ce322;pointer-events:none;z-index:2}.notesZoomBar{display:flex;align-items:center;gap:5px;padding:5px 9px;border-bottom:1px solid var(--line);background:#fff;flex-shrink:0}.notesZoomBar button{padding:5px 9px;font-size:12px}.notesZoomBar .zoomLabel{min-width:58px;text-align:center;font-size:12px;color:var(--muted)}#paperStage{position:relative;transform-origin:top left;background:#fff;min-width:100%}#paper{transform-origin:top left}.noteCard .tag{font-size:10px;color:#8b7840;margin-bottom:5px;text-transform:uppercase;letter-spacing:.06em}.noteCard .remove{float:right;border:0;padding:0 4px;background:transparent;color:#9b7b43}.noteCard[contenteditable=true]{outline:2px solid #8bb8e8}.status{padding:6px 11px;font-size:11px;color:var(--muted);border-top:1px solid var(--line);background:#fff;display:flex;justify-content:space-between;gap:8px;flex-shrink:0}.hidden{display:none!important}.modalShade{position:fixed;inset:0;background:#0b172855;display:flex;align-items:center;justify-content:center;padding:18px;z-index:5}.modal{background:white;border-radius:18px;padding:20px;max-width:430px;width:100%;box-shadow:0 12px 50px #0003}.modal h2{margin:0 0 8px}.modal p{color:var(--muted);line-height:1.5}.modalFoot{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.cropBox{position:absolute;border:2px dashed var(--blue);background:#5b9ce322;z-index:4;pointer-events:none}.flowBox{position:absolute;left:35%;top:35%;padding:12px 18px;border:2px solid var(--blue);border-radius:8px;background:#eff6ff;min-width:130px;text-align:center;pointer-events:auto;touch-action:none}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1c2938;color:#fff;padding:10px 15px;border-radius:20px;font-size:13px;z-index:10;box-shadow:0 4px 15px #0002}.fileLabel{display:inline-flex;align-items:center;gap:6px;cursor:pointer}.fileLabel input{display:none}@media(max-width:650px){.top{height:50px;padding:0 9px}.brand{font-size:17px}.sub{display:none}.btn{padding:7px 8px;font-size:12px}.paneHead{padding:0 8px}.paneTitle{font-size:13px}.toolbar{padding:6px}.tool{font-size:11px;padding:7px}.pdfScroll{padding:9px}.notesArea{padding:9px}.divider{width:8px}}
+
+.libraryScreen{height:100dvh;display:flex;background:#f7f8fa;color:#171b22;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow:hidden}.librarySidebar{width:255px;flex:0 0 255px;background:#f4f5f6;border-right:1px solid #dfe2e6;padding:18px 14px;overflow:auto}.profileRow{height:58px;display:flex;align-items:center;gap:10px;padding:0 5px 14px;font-size:18px}.avatar{width:38px;height:38px;border-radius:50%;background:#e1e4e8;color:#858c95;display:grid;place-items:center}.sideSpacer{flex:1}.profileRow button,.folderHeading button{border:0;background:transparent;color:#3674b7;font-size:22px}.sideLink{height:56px;width:100%;display:flex;align-items:center;padding:0 12px;font-size:15px;font-weight:600;border-radius:10px;color:#242a32;border:0;background:transparent;text-align:left;cursor:pointer}.sideDivider{height:1px;background:#e0e3e7;margin:10px 8px 16px}.sideCount{margin-left:auto;color:#8b929b}.folderHeading{display:flex;align-items:center;justify-content:space-between;padding:16px 10px 8px}.folderList{display:flex;flex-direction:column;gap:3px}.folderItem{border:0;background:transparent;text-align:left;padding:13px 12px;border-radius:10px;font-size:15px;font-weight:600;display:flex;align-items:center;gap:10px;color:#272d35}.folderItem.active{background:#e2e9f2;color:#2868b2}.folderItem .count{margin-left:auto;color:#9097a0}.libraryMain{flex:1;min-width:0;overflow:auto;padding:26px 28px}.libraryHeader{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}.libraryTitle{font-size:27px;font-weight:800;color:#10151c}.librarySubtitle{font-size:13px;color:#8a9099;margin-top:4px}.libraryActions{display:flex;gap:10px}.libraryActions button{width:48px;height:42px;border-radius:22px;font-size:25px;color:#2868b2}.libraryActions .createPlus{background:#fff}.libraryBanner{min-height:74px;background:linear-gradient(100deg,#e9edf9,#e8edff);border-radius:12px;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}.libraryBanner b,.libraryBanner span{display:block}.libraryBanner span{font-size:13px;color:#737b89;margin-top:3px}.libraryBanner button{background:#315efb;color:#fff;border:0;border-radius:22px;padding:10px 22px}.libraryTabs{display:flex;gap:10px;border-bottom:1px solid #e5e7eb;padding-bottom:14px;margin-bottom:24px}.tab{border:0;background:transparent;border-radius:22px;padding:8px 18px;font-weight:650;color:#606873}.tab.active{background:#e8eaed;color:#171b22}.libraryGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:24px 22px;align-items:start}.libraryCard{border:0;background:transparent;text-align:center;min-width:0;padding:0;color:#161b22;cursor:pointer}.cardThumb{height:176px;border-radius:13px;background:#fff;box-shadow:0 4px 15px #1b2a3a18;border:1px solid #e9edf2;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;max-width:145px;font-size:48px;color:#3674b7;overflow:hidden}.cardThumb.folder{height:110px;background:linear-gradient(145deg,#edf3fa,#fff)}.cardThumb.whiteboard{background:linear-gradient(135deg,#fff,#eaf2fb)}.cardName{font-weight:650;font-size:15px;line-height:1.35;overflow-wrap:anywhere}.cardMeta{font-size:12px;color:#969ca5;margin-top:5px}.libraryEmpty{min-height:45vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#727b86;text-align:center}.libraryEmpty>div{font-size:42px;color:#3674b7}.libraryEmpty b{color:#202630}.libraryEmpty button{margin-top:8px;background:#2868b2;color:#fff;border:0}.createMenu{position:fixed;right:24px;top:78px;width:240px;padding:10px;background:#fff;border:1px solid #e3e7ed;border-radius:18px;box-shadow:0 12px 36px #1a26351f;z-index:20}.createMenu button{display:block;width:100%;border:0;background:transparent;text-align:left;padding:13px 10px;border-radius:9px;font-weight:600}.createMenu button:active,.folderItem:active{background:#edf2f8}.menuRule{height:1px;background:#e6e9ee;margin:6px}.app.hidden{display:none!important}
+.folderRow,.cardWrap{position:relative}.folderRow .folderItem{width:100%;min-width:0;touch-action:pan-y}.cardWrap{min-width:0}.cardWrap .libraryCard{width:100%;touch-action:pan-y}.folderItem,.libraryCard{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}.actionShade{position:fixed;inset:0;background:#10182766;display:flex;align-items:center;justify-content:center;padding:18px;z-index:1100}.actionPanel{background:#fff;border-radius:18px;padding:20px;width:min(360px,100%);box-shadow:0 14px 45px #0003}.actionPanel h2{margin:0 0 14px;font-size:20px}.actionPanel button{display:block;width:100%;text-align:left;padding:13px;margin:7px 0;border-radius:10px;font-weight:750}.actionPanel .danger{color:#b42318;border-color:#f1c4c1}.actionPanel .closeAction{background:#f4f6f8;text-align:center}.settingsInfo{color:#657181;font-size:13px;line-height:1.5}.settingsActions{display:flex;gap:8px;flex-wrap:wrap}.settingsActions button{flex:1;text-align:center}
+@media(max-width:700px){.librarySidebar{width:185px;flex-basis:185px;padding:12px 8px}.libraryMain{padding:18px 14px}.libraryGrid{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:18px 12px}.cardThumb{height:142px;max-width:116px}.libraryTitle{font-size:22px}.libraryBanner{padding:12px}.libraryBanner span{font-size:11px}.sideLink,.folderItem{font-size:13px}.createMenu{right:12px;top:65px}}
+@media(max-width:480px){.librarySidebar{width:145px;flex-basis:145px}.profileRow{font-size:14px}.sideLink{padding:0 5px}.folderItem{padding:11px 6px}.libraryMain{padding:14px 10px}.libraryBanner button{padding:8px 12px}}
+
+/* KURAMA 1.0: stronger typography and touch-friendly creation dialog */
+.libraryScreen,.libraryScreen button,.libraryScreen input{font-weight:700}
+.librarySubtitle,.cardMeta,.libraryBanner span{font-weight:600}
+.createMenu button{font-weight:800;font-size:15px;padding:15px 12px}
+.folderHeading b,.sideLink,.folderItem,.libraryTabs .tab,.libraryEmpty b,.libraryTitle,.cardName{font-weight:800}
+.libraryActions button,.folderHeading button{font-weight:900;touch-action:manipulation;min-width:46px;min-height:44px}
+.createDialogShade{position:fixed;inset:0;background:#10182777;display:flex;align-items:center;justify-content:center;padding:20px;z-index:1000}
+.createDialog{width:min(420px,100%);background:#fff;border-radius:18px;padding:22px;box-shadow:0 18px 55px #0004}
+.createDialog h2{margin:0 0 8px;font-size:21px;font-weight:850}
+.createDialog p{margin:0 0 15px;color:#687386;font-weight:600}
+.createDialog input{width:100%;padding:13px 14px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px;font-weight:650;outline:none}
+.createDialog input:focus{border-color:#2868b2;box-shadow:0 0 0 3px #2868b222}
+.createDialogActions{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}
+.createDialogActions button{padding:10px 16px;font-weight:800;border-radius:10px}
+.createDialogActions .confirm{background:#2868b2;color:#fff;border-color:#2868b2}
+@media(max-width:700px){.createMenu{right:12px;top:65px}.createDialog{padding:18px}}
+
+.penDock{display:flex;flex-direction:column;gap:7px;padding:8px 12px;background:linear-gradient(90deg,#dff1ff,#fff0ef);border-bottom:1px solid #d8e2ee;flex-shrink:0;position:relative;z-index:3}.penQuick{display:flex;align-items:center;gap:7px;position:relative;min-height:42px;flex-wrap:wrap}.quickPen{min-width:42px;height:42px;border:0;border-radius:13px;background:transparent;font-size:22px;color:#34465b;padding:4px}.quickPen.active{background:#ffffffd9;box-shadow:inset 0 0 0 1px #c8d8eb;color:#2868b2}.addPenTool{white-space:nowrap;border:1px solid #d6dfeb;background:#ffffffd9;border-radius:18px;padding:8px 12px;font-size:12px;font-weight:700;color:#2868b2}.dockIcon{width:34px;height:32px;border:0;background:#ffffffa8;color:#2868b2;font-size:20px;padding:2px;border-radius:10px}.dockDivider{height:24px;width:1px;background:#cbd5e1;margin:0 3px}.penTypeButton{border:1px solid #d5deeb;background:#ffffffd9;border-radius:18px;padding:7px 12px;font-weight:700;color:#244d7d}.penTypeMenu{position:absolute;top:40px;right:0;width:210px;max-height:62vh;overflow:auto;background:#fff8f7;border:1px solid #e7d8d5;border-radius:16px;padding:8px;box-shadow:0 12px 32px #17202b30;z-index:30}.penTypeMenu button{display:block;width:100%;border:0;background:transparent;text-align:left;padding:10px 9px;border-radius:9px;font-weight:600}.penTypeMenu button.active,.penTypeMenu button:active{background:#eaf2fc;color:#174f8d}.penTips{display:flex;align-items:center;gap:9px;min-height:38px;padding:2px 5px;overflow-x:auto}.penTip{height:35px;min-width:34px;padding:4px;border:1px solid transparent;background:transparent;border-radius:10px}.penTip i{display:block;width:7px;height:26px;border-radius:6px 6px 3px 3px;background:linear-gradient(90deg,#ddd,var(--tip),#fff);margin:auto;transform:rotate(8deg);box-shadow:0 1px 3px #0002}.penTip.active{background:#ffffffba;border-color:#cbd8e8}.penTips input[type=color]{width:31px;height:31px;border:0;padding:0;background:transparent}.penSettings{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.penSettings select{padding:6px 8px;font-size:12px}.penSettings .small{font-size:11px}.selectionActions{display:flex;gap:6px;align-items:center}.selectionActions button{font-size:11px;padding:5px 9px;border-radius:9px}.selectionActions .deleteSelection{background:#fff0f0;border-color:#ffc4c4;color:#c62828}.lassoHint{font-size:11px;color:#2868b2;font-weight:650}.notesArea{touch-action:none}.paper{touch-action:none}
+
+
+/* KURAMA 2.1: floating Pencil palette, cover page, refined library and image controls */
+.penDock{padding:10px 12px;background:linear-gradient(105deg,#f8e3e8 0%,#edf3ff 48%,#fff 100%)}
+.penQuick{min-height:70px;display:flex;align-items:center;justify-content:flex-start;gap:8px;flex-wrap:nowrap;overflow-x:auto;overflow-y:visible;padding:8px 12px;border:1px solid #e2e5ed;border-radius:42px;background:#ffffffc9;box-shadow:0 5px 18px #26364b12}
+.penQuick .dockIcon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 32px;width:32px;height:34px;border-radius:10px;background:#ffffffa8;color:#2868b2;font-size:18px;padding:2px}.penQuick .dockDivider{display:block;flex:0 0 1px;height:30px;width:1px;background:#cbd5e1;margin:0 2px}
+.quickPen{position:relative;flex:0 0 48px;min-width:48px;width:48px;height:62px;border:0;border-radius:12px;background:transparent;color:#26384e;font-size:0;padding:0;transition:transform .16s ease,filter .16s ease;overflow:visible}
+.quickPen:before{content:"";position:absolute;left:17px;top:8px;width:14px;height:44px;border-radius:7px 7px 3px 3px;background:linear-gradient(90deg,#cbd3dd,#fff 35%,#d9e0e9 70%,#aeb9c8);box-shadow:0 2px 4px #18283b22;clip-path:polygon(0 13%,50% 0,100% 13%,100% 91%,50% 100%,0 91%)}
+.quickPen:after{content:"";position:absolute;left:17px;top:12px;width:14px;height:7px;background:var(--pen-color,#2868b2);border-radius:3px}
+.quickPen[data-quick-pen="pencil"]:before{background:repeating-linear-gradient(135deg,#c4cbd4 0 3px,#f7f8fa 3px 6px)}
+.quickPen[data-quick-pen="eraser"]:before{background:linear-gradient(90deg,#e9a1a6,#ffb8bd,#d97f87);border-radius:5px 5px 3px 3px}
+.quickPen[data-quick-pen="highlighter"]:before{background:linear-gradient(90deg,#e9c66d,#fff2b7,#d9a83a)}
+.quickPen.active{transform:translateY(-11px);background:transparent;box-shadow:none;filter:drop-shadow(0 5px 4px #22344a30)}
+.quickPen.active:before{box-shadow:0 5px 8px #17202b30}
+.quickPen.active:after{height:10px;top:10px}
+.penQuick .addPenTool{margin-left:auto;flex:0 0 auto}
+.penTypeMenu{top:78px}
+.penTip i{height:30px;width:8px}
+.cardThumb{width:100%;max-width:112px;height:176px;aspect-ratio:0.64;border-radius:11px}
+@media(max-width:700px){.cardThumb{width:100%;max-width:92px;height:142px;aspect-ratio:0.65}.penQuick{gap:3px;padding:7px}.quickPen{flex-basis:39px;min-width:39px;width:39px;height:58px}.quickPen:before,.quickPen:after{left:13px}.penQuick .addPenTool{font-size:10px;padding:7px 8px}}
+.imageObject .objectToolbar{left:0;right:auto;top:calc(100% + 8px);bottom:auto;transform:none;display:none;flex-wrap:wrap;max-width:min(330px,calc(100vw - 28px));gap:3px;padding:5px;border-radius:14px;white-space:normal;z-index:80;box-sizing:border-box}
+.imageObject.selected .objectToolbar{display:flex}
+.imageObject .objectToolbar button{flex:0 0 auto;border:0;border-radius:9px;padding:7px 9px;font-size:12px;line-height:1.15;white-space:nowrap}
+.imageObject .objectToolbar button:last-child{color:#c62828}
+#notebookCover{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;width:100%;min-height:760px;margin:0 auto 22px;padding:42px 24px;overflow:hidden;border:1px solid #d9e2ef;border-radius:5px;background:radial-gradient(circle at 15% 12%,#e5f1ff 0,transparent 35%),linear-gradient(145deg,#f8fbff,#e9f0fb 55%,#fdf8f4);box-shadow:0 5px 22px #26364b18;text-align:center}
+#notebookCover:before{content:"";position:absolute;inset:18px;border:1px solid #b9cbe2;pointer-events:none}
+#notebookCover .coverMark{font-size:42px;color:#2868b2}
+#notebookCover .coverEyebrow{font-size:11px;letter-spacing:.22em;font-weight:800;color:#6d7f98;text-transform:uppercase}
+#notebookCover .coverTitle{font-size:clamp(25px,4vw,42px);font-weight:850;letter-spacing:.04em;color:#203c60;overflow-wrap:anywhere;max-width:90%}
+#notebookCover .coverRule{width:76px;height:3px;background:#e26b43;border-radius:4px}
+#notebookCover .coverSub{font-size:13px;letter-spacing:.12em;color:#718097;text-transform:uppercase}
+#notebookCover .coverOpen{margin-top:24px;padding:12px 24px;border:0;border-radius:24px;background:#2868b2;color:#fff;font-weight:750;box-shadow:0 4px 12px #2868b233}
+#notebookCover.hidden{display:none!important}
+#notesArea{display:flex;flex-direction:column;align-items:stretch}
+#paperStage{flex:0 0 auto}
+#ink{image-rendering:auto}
+
+
+/* KURAMA 2.2 focus and study modes */
+body.focus-pdf #notesPane,body.focus-pdf #divider{display:none!important}
+body.focus-notes #pdfPane,body.focus-notes #divider{display:none!important}
+body.focus-pdf #pdfPane,body.focus-notes #notesPane{width:100%!important;flex:1!important;min-width:0}
+body.study-pdf #notesPane,body.study-pdf #divider{display:none!important}
+body.study-notes #pdfPane,body.study-notes #divider{display:none!important}
+body.study-pdf #pdfPane,body.study-notes #notesPane{width:100%!important;flex:1!important;min-width:0}
+body.study-mode #tools{display:none!important}
+body.focus-mode #tools{position:fixed;left:18px;top:110px;width:min(340px,calc(100vw - 36px));max-height:70vh;overflow:auto;border:1px solid #cbd8e8;border-radius:16px;box-shadow:0 10px 32px #15223835;z-index:1000;touch-action:pan-y}
+body.focus-mode #tools .penQuick{cursor:grab}
+#focusModeBtn.mode-active,#studyModeBtn.mode-active{background:#eaf2fc;border-color:#8bb4e0;color:#174f8d;font-weight:750}
+#kuramaModeBar{position:fixed;right:14px;top:70px;z-index:1100;display:none;gap:7px;align-items:center}
+body.focus-mode #kuramaModeBar,body.study-mode #kuramaModeBar{display:flex}
+#kuramaModeBar button{background:#fff;border:1px solid #cbd5e1;border-radius:20px;padding:9px 13px;box-shadow:0 3px 12px #17202b20;font-weight:700}
+#kuramaLockShade{position:fixed;inset:0;z-index:2000;background:#101827d9;color:#fff;display:none;align-items:center;justify-content:center;text-align:center;padding:24px}
+#kuramaLockShade.visible{display:flex}
+#kuramaLockShade button{margin-top:14px;padding:12px 22px;border:0;border-radius:22px;background:#fff;color:#17202b;font-weight:800}
+body.study-mode .top{display:none}
+@media(max-width:650px){body.focus-mode #tools{left:8px;top:62px;width:min(300px,calc(100vw - 16px));max-height:62vh}#kuramaModeBar{right:8px;top:8px}}
+
+
+/* KURAMA 2.3 — compact tools, colourful library, PDF highlight transfer, adaptive image controls */
+:root{--library-word:#2868b2;--library-soft:#eaf2fc}
+.libraryPalettePanel{position:absolute;right:28px;top:88px;z-index:40;width:min(285px,calc(100vw - 32px));padding:14px;background:#fff;border:1px solid #e1e7f0;border-radius:17px;box-shadow:0 12px 35px #18283b22}
+.paletteHeading{display:flex;align-items:center;justify-content:space-between;font-weight:850;font-size:14px;color:#26384e}.paletteHeading button{border:0;background:#f2f5f9;border-radius:50%;width:26px;height:26px;font-size:18px;padding:0}.paletteHint{font-size:11px;color:#7b8797;margin:4px 0 11px;line-height:1.4}.librarySwatches{display:grid;grid-template-columns:repeat(6,1fr);gap:9px}.librarySwatches button{width:27px;height:27px;border-radius:50%;background:var(--swatch);border:3px solid #fff;box-shadow:0 0 0 1px #d5dce7;min-width:0;min-height:0;padding:0}.librarySwatches button.active{box-shadow:0 0 0 2px var(--swatch),0 2px 7px #0002;transform:scale(1.08)}
+.libraryTitle,.cardName{color:var(--library-word)!important}.folderItem.active{color:var(--library-word)!important;background:var(--library-soft)!important}.folderHeading b{color:var(--library-word)}.libraryTabs .tab.active{color:var(--library-word);background:var(--library-soft)}.cardThumb{background:linear-gradient(145deg,var(--library-soft),#fff 72%)!important;border-color:color-mix(in srgb,var(--library-word) 18%,white)}.cardThumb.folder{background:linear-gradient(145deg,var(--library-soft),#fff)!important}.libraryActions #libraryPaletteBtn{font-size:20px}
+/* Keep the toolbox to one neat compact strip unless advanced controls are requested. */
+.penDock{padding:4px 7px;gap:3px;background:linear-gradient(100deg,#f7edf5 0%,#edf4ff 55%,#fbfbff 100%);border-bottom:1px solid #e5e9f1}
+.penQuick{height:45px;min-height:45px;max-height:45px;gap:4px;padding:4px 7px;border-radius:16px;box-shadow:0 3px 12px #26364b0d;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.penQuick::-webkit-scrollbar{display:none}.penQuick .dockIcon{flex:0 0 29px;width:29px;height:29px;border-radius:9px;font-size:16px;background:#f5f7fb;padding:0}
+.quickPen{flex:0 0 33px;min-width:33px;width:33px;height:35px;border-radius:9px}
+.quickPen:before{left:10px;top:5px;width:13px;height:26px}.quickPen:after{left:10px;top:8px;width:13px;height:5px}.quickPen.active{transform:translateY(-3px)}.quickPen.active:after{height:7px;top:7px}
+.penQuick .addPenTool{margin-left:auto;flex:0 0 auto;border-radius:12px;padding:7px 9px;font-size:11px;background:#f5f8ff}.penQuick .toolboxExpandBtn{flex:0 0 29px}
+.penTips,.penSettings{display:none!important}.penDock.tools-expanded .penTips,.penDock.tools-expanded .penSettings{display:flex!important}
+.penTips{min-height:34px;padding:1px 6px;gap:5px}.penTip{height:30px;min-width:29px;padding:2px}.penTip i{height:24px;width:6px}.penTips input[type=color]{width:27px;height:27px}.penSettings{min-height:34px;gap:6px;padding:2px 5px}.penSettings select{padding:5px 7px;font-size:11px}.penSettings .small{font-size:10px}.selectionActions button{padding:4px 7px;font-size:10px}
+#tools{min-width:0}.penTypeMenu{top:42px;right:4px;width:190px;max-height:55vh;border-radius:13px}
+.pdfPage{isolation:isolate;position:relative}.pdfHighlightMark{position:absolute;z-index:3;border-radius:2px;pointer-events:none;opacity:.62;mix-blend-mode:multiply}.textLayer{z-index:2}.pdfPages-cropping .textLayer{pointer-events:none!important;user-select:none!important;-webkit-user-select:none!important}.pdfPages-cropping .pdfPage{cursor:crosshair;touch-action:none}.pdfPages-cropping .pdfPage canvas{pointer-events:none}.pdfPages-cropping .textLayer{pointer-events:none!important}.cropBox{position:absolute;z-index:8;border:2px dashed #2868b2;background:#5b9ce344;pointer-events:none;box-sizing:border-box}.imageObject.cropping .cropOverlay{display:block!important;z-index:10;cursor:crosshair;background:#1683ef10}.imageObject.cropping .resizeHandle{display:none!important}.imageObject .imageCropSelect{z-index:12;border:2px dashed #1683ef;background:#1683ef28;box-sizing:border-box}
+.imageObject .objectToolbar{left:0;right:auto;top:auto;bottom:calc(100% + 6px);transform:scale(var(--object-ui-scale,1));transform-origin:bottom left;display:none;flex-wrap:nowrap;gap:2px;padding:3px;border-radius:10px;white-space:nowrap;max-width:none;background:#fffefa;border-color:#d9e1ec;box-shadow:0 3px 12px #15223824}
+.imageObject.selected .objectToolbar{display:flex}.imageObject .objectToolbar button{border:0!important;border-radius:7px!important;padding:5px 6px!important;font-size:10px!important;line-height:1!important;min-width:0!important;min-height:25px!important;background:#f4f6fa!important;color:#344256!important}.imageObject .objectToolbar button:last-child{color:#bd3434!important;background:#fff0f0!important}
+.imageObject .resizeHandle{width:10px;height:10px}.imageObject.selected{border-color:#438ce0}
+@media(max-width:650px){.penDock{padding:3px 4px}.penQuick{gap:2px;padding:3px 5px}.quickPen{flex-basis:30px;min-width:30px;width:30px}.quickPen:before,.quickPen:after{left:8px}.penQuick .addPenTool{padding:6px 7px;font-size:10px}.libraryPalettePanel{right:10px;top:70px}.imageObject .objectToolbar button{padding:4px 5px!important;font-size:9px!important}}
+
+
+/* KURAMA 3.1: real two-axis scrolling, stable zoom geometry and accessible scroll handles */
+.notesPane{position:relative}
+#notesArea{position:relative;overflow:auto!important;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#8b9db2 #edf1f6}
+#paperStage{transform:none!important;transform-origin:top left;position:relative;overflow:visible}
+#paper{transform-origin:top left;will-change:transform}
+.workspaceScrollbars{position:absolute;inset:0;pointer-events:none;z-index:42}
+.notesScrollTrack{position:absolute;display:block;border-radius:12px;background:#e9eef4dd;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.notesScrollTrack.vertical{width:13px}
+.notesScrollTrack.horizontal{height:13px}
+.notesScrollThumb{position:absolute;display:block;border:1px solid #ffffff;background:#7892b1;border-radius:10px;min-width:25px;min-height:25px;padding:0;touch-action:none;box-shadow:0 1px 4px #18283b35}
+.notesScrollThumb:active{background:#315f91}
+#panModeBtn.active{background:#eaf2fc;border-color:#78a9dc;color:#174f8d;box-shadow:inset 0 0 0 1px #b6d1ed}
+#imageCropModeBtn.active{background:#eaf2fc;border-color:#78a9dc;color:#174f8d;box-shadow:inset 0 0 0 1px #b6d1ed}
+#cropBtn.active{background:#eaf2fc;border-color:#78a9dc;color:#174f8d;box-shadow:inset 0 0 0 1px #b6d1ed}
+@media(max-width:650px){.notesScrollTrack.vertical{width:15px}.notesScrollTrack.horizontal{height:15px}.notesScrollThumb{min-width:30px;min-height:30px}}
+
+/* KURAMA 3.2: PDF pages stack vertically; scroll indicators stay slim */
+.paper{outline:none!important;outline-offset:0!important}
+.pdfScroll{overflow-y:auto!important;overflow-x:hidden!important;scrollbar-width:thin;overscroll-behavior-y:contain}
+#pdfPages{display:flex;flex-direction:column;align-items:center;width:100%;min-width:0;overflow-x:hidden}
+.pdfPage{flex:0 0 auto;margin:0 auto 18px;max-width:none}
+.pdfPage canvas{display:block}
+.workspaceScrollbars{z-index:42}
+.notesScrollTrack.vertical{width:10px;background:transparent}
+.notesScrollTrack.horizontal{height:10px;background:transparent}
+.notesScrollThumb{min-width:4px;min-height:4px;border:0;background:#869bb4;border-radius:8px;opacity:.7;box-shadow:none}
+.notesScrollThumb:active{opacity:1;background:#45698f}
+.notesScrollThumb#notesVerticalThumb{width:4px!important}
+.notesScrollThumb#notesHorizontalThumb{height:4px!important}
+.penModeToggle{flex:0 0 48px;width:48px;height:48px;border:0;border-radius:50%;background:transparent;color:#2868b2;font-size:27px;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.penModeToggle.active{background:#dceafb;box-shadow:inset 0 0 0 1px #b8d0ec}
+.penQuick{background:#ffffffd9;border-radius:28px;border:1px solid #e4e9f0;box-shadow:0 4px 16px #24364a12}
+
+/* KURAMA 3.3 floating compact pen palette */
+#notesPane{position:relative}
+.penDock#tools{
+ position:sticky;top:8px;z-index:60;
+ display:flex;flex-direction:column;align-items:center;gap:0;
+ width:max-content;max-width:calc(100% - 24px);
+ margin:10px auto 8px;padding:7px 13px;
+ border:1px solid #e3e8ef;border-radius:40px;
+ background:rgba(255,255,255,.92);
+ box-shadow:0 5px 24px rgba(27,48,73,.12);
+ backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+ overflow:visible;
+}
+.penQuick{display:flex;flex-direction:row;align-items:center;gap:8px;flex-wrap:nowrap;min-height:66px;max-width:100%;overflow-x:auto;overflow-y:visible;scrollbar-width:none}
+.penQuick::-webkit-scrollbar{display:none}
+.penDock .dockIcon{width:48px;height:48px;flex:0 0 48px;border-radius:50%;font-size:24px;background:transparent}
+.penDock .penModeToggle{background:#dceafa;color:#2868b2;box-shadow:inset 0 0 0 1px #c4d9f0;font-size:28px}
+.penDock .penModeToggle:not(.active){background:#f1f3f6;color:#8190a2;box-shadow:none}
+.penDock .dockDivider{height:42px;flex:0 0 1px}
+.penDock .quickPen{
+ position:relative;flex:0 0 48px;width:48px;min-width:48px;height:62px;
+ border:0;border-radius:13px;background:transparent;padding:0;
+ color:transparent;font-size:0;overflow:visible;
+}
+.penDock .quickPen:before{
+ content:"";position:absolute;left:18px;top:6px;width:13px;height:49px;
+ border-radius:7px 7px 3px 3px;
+ background:linear-gradient(90deg,#c6cbd1 0%,#fff 34%,#d9dde2 70%,#aeb5bd 100%);
+ box-shadow:0 3px 8px #1e293b22;
+}
+.penDock .quickPen:after{
+ content:"";position:absolute;left:18px;top:3px;width:13px;height:12px;
+ border-radius:5px 5px 1px 1px;background:var(--pen-color,#2868b2);
+ clip-path:polygon(0 0,100% 0,100% 70%,50% 100%,0 70%);
+}
+.penDock .quickPen[data-quick-pen="eraser"]:before{top:14px;height:35px;border-radius:5px;background:linear-gradient(90deg,#e7a3a5,#fff,#d96b70)}
+.penDock .quickPen[data-quick-pen="eraser"]:after{top:9px;background:#f18a90;height:12px}
+.penDock .quickPen.active{background:#edf4fc;box-shadow:inset 0 0 0 1px #d2e2f4}
+.penDock .quickPen.active:before{filter:drop-shadow(0 2px 3px #2868b233)}
+.penDock .addPenTool{height:42px;flex:0 0 auto;border-radius:24px;padding:0 14px}
+.penDock .penTips,.penDock .penSettings{display:none}
+.penDock.tools-expanded .penTips,.penDock.tools-expanded .penSettings{display:flex}
+.penDock.tools-expanded{border-radius:28px}
+.penDock .penTips{justify-content:center;flex-wrap:wrap;padding:10px 4px 2px}
+.penDock .penSettings{justify-content:center;padding:8px 4px 4px}
+.penDock .penTypeMenu{top:72px;right:8px;z-index:90}
+@media(max-width:700px){
+ .penDock#tools{max-width:calc(100% - 12px);padding:5px 8px}
+ .penQuick{gap:4px;min-height:58px}
+ .penDock .dockIcon{width:42px;height:42px;flex-basis:42px}
+ .penDock .quickPen{flex-basis:38px;width:38px;min-width:38px}
+ .penDock .quickPen:before,.penDock .quickPen:after{left:13px}
+ .penDock .addPenTool{padding:0 9px;font-size:11px}
+}
+
+/* KURAMA 3.4: compact, movable floating toolbox */
+.penDock#tools{
+ position:fixed!important;top:112px;left:50%;right:auto;bottom:auto;
+ transform:translateX(-50%);z-index:9999;
+ width:max-content;max-width:calc(100vw - 18px);
+ margin:0;padding:4px 8px;border-radius:28px;
+ box-shadow:0 3px 14px rgba(27,48,73,.14);
+}
+.penQuick{min-height:43px;gap:4px}
+.penDock .dockIcon{width:34px;height:34px;flex:0 0 34px;font-size:18px}
+.penDock .penModeToggle{font-size:21px}
+.penDock .dockDivider{height:28px}
+.penDock .quickPen{flex:0 0 30px;width:30px;min-width:30px;height:40px;border-radius:9px}
+.penDock .quickPen:before{left:9px;top:5px;width:11px;height:31px}
+.penDock .quickPen:after{left:9px;top:2px;width:11px;height:8px}
+.penDock .quickPen[data-quick-pen="eraser"]:before{top:10px;height:24px}
+.penDock .quickPen[data-quick-pen="eraser"]:after{top:6px;height:8px}
+.penDock .addPenTool{height:31px;padding:0 9px;font-size:11px}
+.penDock .toolboxGrip{
+ width:23px;height:32px;flex:0 0 23px;padding:0;border:0;border-radius:8px;
+ background:#eef2f7;color:#73849a;font-size:18px;line-height:1;
+ cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;
+}
+.penDock .toolboxGrip:active{cursor:grabbing;background:#dceafa;color:#2868b2}
+.penDock.tools-expanded{padding:5px 9px}
+.penDock .penTypeMenu{top:48px}
+@media(max-width:700px){
+ .penDock#tools{max-width:calc(100vw - 10px);padding:3px 5px}
+ .penQuick{gap:2px;min-height:39px}
+ .penDock .dockIcon{width:30px;height:30px;flex-basis:30px}
+ .penDock .quickPen{flex-basis:26px;width:26px;min-width:26px;height:36px}
+ .penDock .quickPen:before,.penDock .quickPen:after{left:7px}
+ .penDock .addPenTool{height:28px;padding:0 6px;font-size:10px}
+}
+
+/* KURAMA 3.5: pointed pen nibs */
+.penDock .quickPen:before{
+ clip-path:polygon(0 0,100% 0,100% 83%,50% 100%,0 83%)!important;
+ border-radius:6px 6px 0 0!important;
+}
+.penDock .quickPen:after{
+ clip-path:polygon(0 0,100% 0,100% 66%,50% 100%,0 66%)!important;
+}
+.penDock .quickPen[data-quick-pen="eraser"]:before{
+ clip-path:none!important;border-radius:5px!important;
+}
+.penDock .quickPen[data-quick-pen="eraser"]:after{
+ clip-path:none!important;border-radius:4px 4px 1px 1px!important;
+}
+
+/* KURAMA 3.6 picture arrangement mode */
+.penDock .arrangeImageToggle{color:#2868b2;font-size:20px;background:#f5f8fc}
+.penDock .arrangeImageToggle.active{background:#dceafa;box-shadow:inset 0 0 0 1px #a9c8eb;color:#185a9f}
+#noteItems.arranging-images .imageObject{cursor:move}
+#noteItems.arranging-images .imageObject.selected .resizeHandle{display:block}
+
+/* KURAMA 3.7: compact scrollable FreeNotes-style pen dock and zoomable image objects */
+.penDock#tools{position:fixed!important;top:112px;left:50%;right:auto;bottom:auto;transform:translateX(-50%);width:min(430px,calc(100vw - 18px));max-width:calc(100vw - 18px);padding:5px 7px!important;border-radius:24px!important;gap:0!important;background:linear-gradient(105deg,#f8e8ed,#edf4ff 55%,#fff)!important;box-shadow:0 5px 18px #26364b22!important;z-index:9999}
+.penDock#tools .penQuick{width:100%;height:48px;min-height:48px;max-height:48px;display:flex;flex-wrap:nowrap;align-items:center;gap:5px;overflow-x:auto!important;overflow-y:hidden!important;padding:3px 5px;border-radius:18px;scrollbar-width:none;touch-action:pan-x!important;overscroll-behavior-x:contain}
+.penDock#tools .penQuick::-webkit-scrollbar{display:none}
+.penDock#tools .toolboxGrip{flex:0 0 24px;width:24px;height:32px;touch-action:none}
+.penDock#tools .dockIcon{flex:0 0 30px;width:30px;height:30px}
+.penDock#tools .quickPen{flex:0 0 32px;width:32px;min-width:32px;height:38px}
+.penDock#tools .quickPen:before,.penDock#tools .quickPen:after{left:10px}
+.penDock#tools .addPenTool{flex:0 0 auto;margin-left:2px}
+.penDock#tools .penTips,.penDock#tools .penSettings{display:none!important}
+.penDock#tools.tools-expanded .penTips{display:flex!important;overflow-x:auto;max-width:100%;padding:3px 6px}
+.penDock#tools.tools-expanded .penSettings{display:flex!important;padding:3px 6px}
+.penDock#tools .penTypeMenu{top:52px;right:4px;max-height:55vh}
+.penDock#tools .penQuick .dockDivider{flex:0 0 1px}
+.imageObject{transform-origin:top left}
+.imageObject .objectToolbar{transform:scale(var(--inverse-zoom,1));transform-origin:top left}
+@media(max-width:700px){.penDock#tools{width:min(390px,calc(100vw - 12px));padding:4px 5px!important}.penDock#tools .penQuick{gap:3px}.penDock#tools .quickPen{flex-basis:29px;width:29px;min-width:29px}.penDock#tools .quickPen:before,.penDock#tools .quickPen:after{left:8px}}
+
+
+/* KURAMA 3.9: natural zoom for pictures with constant-screen-size selection controls */
+.imageObject .objectToolbar{transform:scale(var(--object-ui-scale,1))!important;transform-origin:bottom left!important}
+.imageObject .resizeHandle{transform:scale(var(--inverse-zoom,1));transform-origin:center center}
+.imageObject .cropOverlay{transform:none}
+.imageObject>img{image-rendering:auto}
+#ink{touch-action:none;user-select:none;-webkit-user-select:none}.penControl{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:#405875;white-space:nowrap}.penControl input[type=range]{width:82px;accent-color:#2868b2}.penControl output{font-size:10px;color:#2868b2;min-width:30px}.penQuick{min-height:54px!important;gap:5px!important;padding:5px 8px!important}.quickPen{min-width:27px!important;width:27px!important;height:42px!important;position:relative;font-size:0!important;flex:0 0 27px!important}.quickPen:before{content:"";position:absolute;left:50%;top:8px;transform:translateX(-50%);width:9px;height:31px;border-radius:4px 4px 2px 2px;background:linear-gradient(90deg,#aeb9c8,#fff 42%,#dce4ef)}.quickPen:after{content:"";position:absolute;left:50%;top:2px;transform:translateX(-50%);width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:9px solid var(--pen-color,#2868b2)}.quickPen.active{transform:translateY(-5px)!important;background:#eaf3ff!important;box-shadow:0 4px 10px #2868b233!important}
+
+/* KURAMA 4.1: scalable vector ink layer for crisp handwriting at 1000% */
+#ink{z-index:3;pointer-events:auto;touch-action:none}
+#inkVector{position:absolute;inset:0;width:100%;height:100%;z-index:4;display:block;overflow:visible;pointer-events:none;touch-action:none}
+#noteItems{z-index:5!important}
+.penDock .quickPen{position:relative;flex:0 0 34px;min-width:34px;width:34px;height:43px;font-size:0;color:transparent}
+.penDock .quickPen:before{content:"";position:absolute;left:50%;top:10px;transform:translateX(-50%);width:10px;height:31px;border-radius:5px 5px 2px 2px;background:linear-gradient(90deg,#aeb9c8,#fff 40%,#d9e2ee 72%,#95a5ba);box-shadow:0 2px 4px #1b2c4126}
+.penDock .quickPen:after{content:"";position:absolute;left:50%;top:2px;transform:translateX(-50%);width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:11px solid var(--pen-color,#2868b2)}
+.penDock .quickPen.active{transform:translateY(-7px)!important;background:linear-gradient(180deg,#e6f2ff,#fff)!important;box-shadow:0 5px 12px #245fa833!important}
+.penDock .quickPen.active:before{box-shadow:0 4px 8px #245fa844}
+.penDock .penSettings{gap:10px;align-items:center}
+
+#penModeBtn svg{display:block;width:26px;height:26px}
+#penModeBtn.active{background:linear-gradient(145deg,#e4f1ff,#fff);box-shadow:0 0 0 1.5px #8bb8e8,0 4px 11px #2868b233}
+.penDock .quickPen{transition:transform .16s ease,box-shadow .16s ease,background .16s ease}
+.penDock .quickPen.active{transform:translateY(-7px)!important;background:linear-gradient(180deg,#eaf4ff,#fff)!important;box-shadow:0 5px 13px #2868b23b!important}
+.penDock .quickPen.active:before{filter:drop-shadow(0 2px 3px #2868b23b)}
+
+/* KURAMA 4.3: clean, opaque vector pen strokes */
+#inkVector path{shape-rendering:geometricPrecision}
+#ink{touch-action:none}
+</style>
+</head>
+<body>
+<div id="libraryScreen" class="libraryScreen">
+  <aside class="librarySidebar">
+    <div class="profileRow"><div class="avatar">●</div><b>KURAMA</b><span class="sideSpacer"></span><button id="settingsBtn" aria-label="Settings">⚙</button></div>
+    <div class="sideLink">◇　KURAMA Academy</div>
+    <div class="sideDivider"></div>
+    <button id="trashNav" class="sideLink" type="button">▱　Trash <span id="trashCount" class="sideCount">0</span></button>
+    <div class="folderHeading"><b>▣　Folders</b><button id="sideAddFolder" aria-label="New folder">＋</button></div>
+    <div id="folderList" class="folderList"></div>
+  </aside>
+  <section class="libraryMain">
+    <header class="libraryHeader"><div><div class="libraryTitle" id="libraryTitle">My Library</div><div class="librarySubtitle">Your subjects, notebooks and study files</div></div><div class="libraryActions"><button id="libraryPaletteBtn" title="Library colours" aria-label="Library colours">🎨</button><button id="searchLibrary" title="Search">⌕</button><button id="createMenuBtn" class="createPlus" title="Create">＋</button></div></header><div class="libraryPalettePanel hidden" id="libraryPalettePanel"><div class="paletteHeading">Library colours <button type="button" id="closeLibraryPalette" aria-label="Close">×</button></div><div class="paletteHint">Choose a colour for your library names and subject labels.</div><div class="librarySwatches"><button type="button" data-library-theme="#2868b2" style="--swatch:#2868b2" aria-label="Blue"></button><button type="button" data-library-theme="#7c3aed" style="--swatch:#7c3aed" aria-label="Violet"></button><button type="button" data-library-theme="#db2777" style="--swatch:#db2777" aria-label="Pink"></button><button type="button" data-library-theme="#0f8b78" style="--swatch:#0f8b78" aria-label="Teal"></button><button type="button" data-library-theme="#e07816" style="--swatch:#e07816" aria-label="Orange"></button><button type="button" data-library-theme="#b45309" style="--swatch:#b45309" aria-label="Amber"></button><button type="button" data-library-theme="#4f6d3a" style="--swatch:#4f6d3a" aria-label="Olive"></button><button type="button" data-library-theme="#475569" style="--swatch:#475569" aria-label="Slate"></button><button type="button" data-library-theme="#c2413a" style="--swatch:#c2413a" aria-label="Coral"></button><button type="button" data-library-theme="#2563a6" style="--swatch:#2563a6" aria-label="Ocean"></button><button type="button" data-library-theme="#8b5e34" style="--swatch:#8b5e34" aria-label="Brown"></button><button type="button" data-library-theme="#334155" style="--swatch:#334155" aria-label="Graphite"></button></div></div>
+    <nav class="libraryTabs"><button class="tab active" data-filter="all">All</button><button class="tab" data-filter="notebook">Notebooks</button><button class="tab" data-filter="whiteboard">Whiteboards</button><button class="tab" data-filter="pdf">PDFs</button></nav>
+    <div id="libraryGrid" class="libraryGrid"></div>
+    <div id="libraryEmpty" class="libraryEmpty hidden"><div>＋</div><b>This folder is empty</b><span>Create a notebook or add a folder to start organising this subject.</span><button id="emptyCreate">＋ Create something</button></div>
+  </section>
+  <div id="createMenu" class="createMenu hidden">
+    <button data-create="quick">▤　QuickNote</button><button data-create="notebook">▱　New Notebook</button><button data-create="whiteboard">▦　New Whiteboard</button><button data-create="folder">▣　New Folder</button><div class="menuRule"></div><button data-create="pdf">⇩　Import PDF</button>
+  </div>
+  <input id="libraryPdfInput" type="file" accept="application/pdf,.pdf" hidden>
+  <div id="createDialogShade" class="createDialogShade hidden" role="dialog" aria-modal="true" aria-labelledby="createDialogTitle">
+    <div class="createDialog"><h2 id="createDialogTitle">Create</h2><p id="createDialogHint">Give your item a name.</p>
+      <input id="createDialogInput" type="text" autocomplete="off" maxlength="80" placeholder="Enter a name">
+      <div class="createDialogActions"><button id="createDialogCancel" type="button">Cancel</button><button id="createDialogConfirm" class="confirm" type="button">Create</button></div>
+    </div>
+  </div>
+  <div id="settingsShade" class="actionShade hidden" role="dialog" aria-modal="true"><div class="actionPanel"><h2>KURAMA Settings</h2><p class="settingsInfo">Manage your study library and local backups on this device.</p><div class="settingsActions"><button id="settingsSave">Save library</button><button id="settingsExport">Export backup</button><button id="settingsImport">Import backup</button></div><p class="settingsInfo" id="settingsStatus">Your notebooks and folders are stored in this browser on this device.</p><button id="settingsClose" class="closeAction">Close</button></div></div>
+  <input id="settingsImportFile" type="file" accept="application/json,.json" hidden>
+  <div id="itemActionShade" class="actionShade hidden" role="dialog" aria-modal="true"><div class="actionPanel"><h2 id="actionTitle">Manage item</h2><button id="actionRename">Rename</button><button id="actionRestore">Restore</button><button id="actionDelete" class="danger">Delete</button><button id="actionCancel" class="closeAction">Cancel</button></div></div>
+  <div id="deleteConfirmShade" class="actionShade hidden" role="dialog" aria-modal="true"><div class="actionPanel"><h2 id="confirmDeleteTitle">Delete item?</h2><p class="settingsInfo" id="confirmDeleteHint"></p><button id="deleteConfirmYes" class="danger">Delete permanently</button><button id="deleteConfirmNo" class="closeAction">Cancel</button></div></div>
+</div>
+<div class="app hidden">
+<header class="top"><div><div class="brand">KURAMA</div><div class="sub">MEDICAL NOTES STUDIO · STUDIO UPDATE 4.3</div></div><div class="actions"><button id="focusModeBtn" type="button">Focus Mode</button><button id="studyModeBtn" type="button">Study Mode</button><button id="libraryBtn" type="button">⌂ Library</button><button id="saveBtn" title="Save notes on this device">Save</button><button id="helpBtn">How to use</button></div></header>
+<main class="workspace" id="workspace">
+<section class="pane pdfPane" id="pdfPane" style="width:50%"><div class="paneHead"><span class="paneTitle">📄 PDF READER</span><div class="actions"><button class="btn primary" id="importPdfBtn" type="button">＋ Import PDF</button></div></div><div class="toolbar"><button class="tool" id="prevPage">‹</button><span class="small" id="pageLabel">No PDF loaded</span><button class="tool" id="nextPage">›</button><button class="tool" id="zoomOut">−</button><button class="tool" id="zoomIn">＋</button><button class="tool" id="cropBtn" aria-pressed="false">Crop image</button></div><div class="pdfScroll" id="pdfScroll"><div class="empty" id="pdfEmpty"><div class="big">📚</div><b>Bring your textbook into KURAMA</b><span>Import a PDF, then tap Crop image to transfer diagrams into Notes.</span><button class="btn primary" id="choosePdfBtn" type="button">Choose PDF</button></div><div id="pdfPages"></div></div><div class="status"><span id="pdfStatus">If buttons do nothing, open this HTML file in Safari or Chrome—not the Files/ChatGPT preview.</span><span>PDF panel</span></div></section>
+<div class="divider" id="divider" title="Drag to resize panels"></div>
+<section class="pane notesPane" id="notesPane"><div class="paneHead"><span class="paneTitle">✍️ MY NOTES</span><div class="actions"><select id="paperStyle" aria-label="Paper style"><option value="plain">Plain</option><option value="ruled">Ruled</option><option value="grid">Grid</option><option value="dot">Dot</option></select><button id="addFlow">＋ Flowchart box</button></div></div><div class="penDock" id="tools">
+<div class="penQuick">
+<button class="toolboxGrip" id="toolboxGrip" type="button" aria-label="Move toolbar" title="Drag to move toolbar">⠿</button>
+<button class="dockIcon penModeToggle active" id="penModeBtn" type="button" title="Writing ON · tap to scroll" aria-pressed="true"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 31 27 7q2-2 4 0l3 3q2 2 0 4L14 35 6 37z" fill="#fff" stroke="#2868b2" stroke-width="2.5" stroke-linejoin="round"/><path d="m7 31 7 4-8 2z" fill="#2868b2"/><path d="m25 10 6 6" stroke="#91bce8" stroke-width="2"/></svg></button>
+<button class="dockIcon arrangeImageToggle" id="arrangeImageBtn" type="button" title="Arrange pictures · tap, then select and move/resize an inserted image" aria-pressed="false">▧</button>
+<span class="dockDivider"></span>
+<button class="quickPen active" data-quick-pen="pen" title="Pen" style="--pen-color:#2868b2">Pen</button><button class="quickPen" data-quick-pen="pencil" title="Pencil" style="--pen-color:#9aa5b3">Pencil</button><button class="quickPen" data-quick-pen="highlighter" title="Highlighter" style="--pen-color:#e6b63f">Highlighter</button><button class="quickPen" data-quick-pen="ballpoint" title="Ballpoint" style="--pen-color:#2868b2">Ballpoint</button><button class="quickPen" data-quick-pen="technical" title="Technical pen" style="--pen-color:#202b3a">Technical</button><button class="quickPen" data-quick-pen="eraser" title="Eraser">Eraser</button><button class="quickPen" data-quick-pen="lasso" title="Lasso" style="--pen-color:#8b5cf6">Lasso</button>
+<button class="addPenTool" id="penTypeButton" type="button">＋ Tools</button><button class="dockIcon toolboxExpandBtn" id="toolboxExpandBtn" type="button" title="Show colour and size settings" aria-label="Show colour and size settings">⚙</button>
+<button class="dockIcon" id="undo" title="Undo">↶</button><button class="dockIcon" id="redoInk" title="Redo">↷</button><button class="dockIcon" id="clearNotes" title="Clear handwriting">▤</button>
+<div class="penTypeMenu hidden" id="penTypeMenu"><button data-pen="flow">♧ Flow Pen</button><button data-pen="art">✎ Art Pen</button><button data-pen="pen">✎ Pen</button><button data-pen="ballpoint">✐ Ballpoint Pen</button><button data-pen="technical">✎ Technical Pen</button><button data-pen="pencil">✏ Pencil</button><button data-pen="highlighter">▰ Highlighter</button><button data-pen="eraser">▱ Eraser</button><button data-pen="lasso">◌ Lasso</button><button data-pen="laser">➤ Laser Pen</button></div></div>
+<div class="penTips" aria-label="Pen colours"><button class="penTip active" data-color="#202b3a" title="Black"><i style="--tip:#202b3a"></i></button><button class="penTip" data-color="#2868b2" title="Blue"><i style="--tip:#2868b2"></i></button><button class="penTip" data-color="#e53935" title="Red"><i style="--tip:#e53935"></i></button><button class="penTip" data-color="#c026d3" title="Purple"><i style="--tip:#c026d3"></i></button><button class="penTip" data-color="#f59e0b" title="Orange"><i style="--tip:#f59e0b"></i></button><button class="penTip" data-color="#16834a" title="Green"><i style="--tip:#16834a"></i></button><input type="color" id="color" value="#202b3a" title="Custom colour"></div>
+<div class="penSettings"><label class="penControl">Thickness <select id="width" title="Pen thickness"><option value="1">Fine</option><option value="2" selected>Medium</option><option value="4">Thick</option><option value="7">Very thick</option><option value="11">Extra thick</option></select></label><label class="penControl">Stability <input id="stability" type="range" min="0" max="90" step="5" value="35"><output id="stabilityOut">35%</output></label><label class="penControl">Concentration <input id="concentration" type="range" min="20" max="100" step="5" value="100"><output id="concentrationOut">100%</output></label><button class="tool" data-tool="text">T Text</button><span class="small">Pinch with two fingers · Use your stylus or finger to write</span><span class="selectionActions hidden" id="selectionActions"><span class="lassoHint" id="selectionCount">Selected</span><button type="button" id="copySelection">Copy</button><button type="button" id="deleteSelection" class="deleteSelection">Delete</button><button type="button" id="deselectInk">Deselect</button></span></div>
+</div><div class="notesZoomBar"><span class="small">Workspace zoom</span><button id="notesZoomOut" type="button">−</button><span class="zoomLabel" id="notesZoomLabel">100%</span><button id="notesZoomIn" type="button">＋</button><button id="notesZoomReset" type="button">100%</button><button id="imageCropModeBtn" type="button" aria-pressed="false" title="Tap this, then draw a lasso on the image you want to crop">✂ Image Crop</button><span class="small">Max 1000%</span></div><div class="notesArea" id="notesArea"><section id="notebookCover" class="hidden"></section><div id="paperStage"><div class="paper" id="paper"><canvas class="ink" id="ink"></canvas><svg class="inkVector" id="inkVector" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg><div class="noteItems" id="noteItems"></div></div></div></div><div class="workspaceScrollbars" aria-label="Workspace position controls"><div class="notesScrollTrack vertical" id="notesVerticalTrack"><button class="notesScrollThumb" id="notesVerticalThumb" type="button" aria-label="Drag to move vertically"></button></div><div class="notesScrollTrack horizontal" id="notesHorizontalTrack"><button class="notesScrollThumb" id="notesHorizontalThumb" type="button" aria-label="Drag to move horizontally"></button></div></div><div class="status"><span id="noteStatus">Ready · Draw with finger or stylus</span><span>Autosave in this browser</span></div></section>
+</main></div>
+<div id="kuramaModeBar"><button id="exitKuramaMode" type="button">↙ Exit mode</button><button id="lockKuramaScreen" type="button">🔒 Lock screen</button></div><div id="kuramaLockShade"><div><div style="font-size:42px">🔒</div><h2>Screen locked</h2><p>Touch is disabled to prevent accidental changes.</p><button id="unlockKuramaScreen" type="button">Unlock</button></div></div>
+<div class="modalShade hidden" id="helpModal"><div class="modal"><h2>Welcome to KURAMA 3.4</h2><p><b>PDF:</b> Tap Crop image to turn PDF rectangle cropping on or off; it stays on after each crop.</p><p><b>Notes:</b> Use the slim vertical and horizontal indicators to see your position. Tap the first pen button to switch Writing mode on or off. When Writing mode is off, drag down to move down the notebook; drag left to move the workspace to the right. Tap Image Crop, select an inserted image, then draw a lasso to crop it.</p><p><b>Handwriting:</b> Write with your stylus or finger. The compact toolbox keeps common pens visible; open the gear for colour and size settings. Choose a pen style and colour, pinch with two fingers to zoom, then pan the enlarged white canvas. Use Lasso to circle strokes, Copy the selection, then long-press the notebook to Paste it. Drag the selection to move it, or Delete to remove it. Add a flowchart box or switch paper style.</p><p><b>Resize:</b> Drag the divider between PDF and notes. Your notes are saved locally in this browser; this is an early prototype, not yet a native iPad app.</p><div class="modalFoot"><button class="primary" id="closeHelp">Got it</button></div></div></div>
+<div id="toast" class="toast hidden"></div>
+<input id="pdfInput" type="file" accept="application/pdf,.pdf,image/jpeg,image/png,image/webp" hidden>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);let pdf=null,page=1,scale=1,tool='pen',drawing=false,points=[],undoStack=[],redoStack=[],cropMode=false,cropStart=null,cropRect=null,dividerDrag=false,notesZoom=1,imageCropPickMode=false,penModeActive=true,arrangeImageMode=false,inkRenderScale=window.devicePixelRatio||1,inkRenderTimer=null;
+if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+function toast(s){$('toast').textContent=s;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2400)}
+function setStatus(s){$('noteStatus').textContent=s}
+function setImageCropPickMode(on){
+ imageCropPickMode=!!on;
+ const btn=$('imageCropModeBtn');btn.classList.toggle('active',imageCropPickMode);btn.setAttribute('aria-pressed',String(imageCropPickMode));
+ if(imageCropPickMode){setStatus('Image Crop ON · draw a freehand lasso on the image you want to crop. Tap Image Crop again to stop.');toast('Image Crop ON · tap and draw around an inserted image');}
+ else{document.querySelectorAll('.imageObject.cropping').forEach(o=>o.classList.remove('cropping'));setStatus('Image Crop OFF');toast('Image Crop OFF');}
+}
+$('imageCropModeBtn').addEventListener('click',()=>setImageCropPickMode(!imageCropPickMode));
+let copiedStrokes=[];
+function setPenSettingsOpen(open){
+ $('tools').classList.toggle('tools-expanded',!!open);
+ $('toolboxExpandBtn').classList.toggle('active',!!open);
+ $('toolboxExpandBtn').title=open?'Hide pen settings':'Show pen settings';
+}
+function chooseTool(next){
+ tool=next;penModeActive=true;
+ $('penModeBtn').classList.add('active');$('penModeBtn').setAttribute('aria-pressed','true');
+ $('penModeBtn').title='Writing ON · tap to scroll';
+ document.querySelectorAll('.quickPen').forEach(b=>b.classList.toggle('active',b.dataset.quickPen===next));
+ document.querySelectorAll('.penTypeMenu button').forEach(b=>b.classList.toggle('active',b.dataset.pen===next));
+ $('penTypeMenu').classList.add('hidden');
+ setPenSettingsOpen(true);
+ setStatus(next.charAt(0).toUpperCase()+next.slice(1)+' selected · pen settings are open');
+}
+document.querySelectorAll('.quickPen').forEach(b=>b.addEventListener('click',()=>chooseTool(b.dataset.quickPen)));
+$('arrangeImageBtn').addEventListener('click',()=>{
+ arrangeImageMode=!arrangeImageMode;
+ $('arrangeImageBtn').classList.toggle('active',arrangeImageMode);
+ $('arrangeImageBtn').setAttribute('aria-pressed',String(arrangeImageMode));
+ if(arrangeImageMode){
+  penModeActive=false;$('penModeBtn').classList.remove('active');$('penModeBtn').setAttribute('aria-pressed','false');
+  if(imageCropPickMode)setImageCropPickMode(false);
+  setStatus('Arrange Pictures ON · tap an inserted picture to select it, drag to move, use corner handles to resize, and its mini-toolbar to rotate or crop.');
+  toast('Arrange Pictures ON · select an inserted image');
+ }else{
+  setStatus('Arrange Pictures OFF · one-finger page scrolling is available.');
+  toast('Arrange Pictures OFF');
+ }
+});
+$('penModeBtn').addEventListener('click',()=>{
+ penModeActive=!penModeActive;
+ $('penModeBtn').classList.toggle('active',penModeActive);
+ $('penModeBtn').setAttribute('aria-pressed',String(penModeActive));
+ $('penModeBtn').title=penModeActive?'Writing ON · tap to scroll':'Writing OFF · swipe to scroll';
+ setPenSettingsOpen(penModeActive);
+ setStatus(penModeActive?'Writing ON · colour, thickness, stability and concentration are available.':'Writing OFF · swipe with one finger to move the notebook.');
+ toast(penModeActive?'Writing mode ON':'Scroll mode ON');
+});
+document.querySelectorAll('.penTypeMenu button').forEach(b=>b.addEventListener('click',()=>chooseTool(b.dataset.pen)));
+$('penTypeButton').addEventListener('click',()=> $('penTypeMenu').classList.toggle('hidden'));
+$('toolboxExpandBtn').addEventListener('click',()=>setPenSettingsOpen(!$('tools').classList.contains('tools-expanded')));$('stability').addEventListener('input',e=>$('stabilityOut').textContent=e.target.value+'%');$('concentration').addEventListener('input',e=>$('concentrationOut').textContent=e.target.value+'%');
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#penTypeButton')&&!e.target.closest('#penTypeMenu'))$('penTypeMenu').classList.add('hidden')});
+document.querySelectorAll('.penTip').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.penTip').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('color').value=b.dataset.color}));
+let basePaperWidth=0;
+function fitCanvas(){
+ const paper=$('paper'),canvas=$('ink'),dpr=Math.max(1,window.devicePixelRatio||1);
+ // The canvas is now only a viewport/input and legacy-raster layer. New ink is SVG,
+ // so its display resolution is independent of zoom and does not require a huge bitmap.
+ inkRenderScale=dpr;
+ canvas.width=Math.max(1,Math.round(paper.offsetWidth*dpr));
+ canvas.height=Math.max(1,Math.round(paper.offsetHeight*dpr));
+ canvas.style.width=paper.offsetWidth+'px';
+ canvas.style.height=paper.offsetHeight+'px';
+ const vector=$('inkVector');
+ vector.setAttribute('viewBox',`0 0 ${paper.offsetWidth} ${paper.offsetHeight}`);
+ vector.setAttribute('width',paper.offsetWidth);
+ vector.setAttribute('height',paper.offsetHeight);
+ if(typeof redrawInk==='function')redrawInk();
+}
+function scheduleInkQualityRender(){if(inkRenderTimer)clearTimeout(inkRenderTimer);inkRenderTimer=setTimeout(()=>{inkRenderTimer=null;fitCanvas();},180);}
+function setNotesZoom(value,originX,originY){
+ notesZoom=Math.max(0.5,Math.min(10,Number(value)||1));
+ const stage=$('paperStage'),paper=$('paper');
+ stage.style.transform='none';
+ stage.style.width=(basePaperWidth*notesZoom)+'px';
+ stage.style.height=(basePaperHeight*notesZoom)+'px';
+ stage.style.minWidth=(basePaperWidth*notesZoom)+'px';
+ stage.style.minHeight=(basePaperHeight*notesZoom)+'px';
+ paper.style.transform='scale('+notesZoom+')';
+ stage.style.setProperty('--inverse-zoom',String(1/notesZoom));
+ paper.style.setProperty('--inverse-zoom',String(1/notesZoom));
+ $('notesZoomLabel').textContent=Math.round(notesZoom*100)+'%';
+ if(typeof applyImageUiScale==='function')document.querySelectorAll('.imageObject').forEach(applyImageUiScale);
+ scheduleInkQualityRender();
+ if(typeof updateWorkspaceScrollbars==='function')requestAnimationFrame(updateWorkspaceScrollbars);
+}
+$('notesZoomOut').addEventListener('click',()=>setNotesZoom(notesZoom/1.2));
+$('notesZoomIn').addEventListener('click',()=>setNotesZoom(notesZoom*1.2));
+$('notesZoomReset').addEventListener('click',()=>setNotesZoom(1));
+let basePaperHeight=1600;
+function layoutPaper(){
+ const area=$('notesArea'),paper=$('paper');
+ const available=Math.max(240,area.clientWidth);
+ basePaperWidth=available;
+ basePaperHeight=Math.max(1600,area.clientHeight*1.8);
+ paper.style.width=basePaperWidth+'px';paper.style.minWidth=basePaperWidth+'px';
+ paper.style.height=basePaperHeight+'px';paper.style.minHeight=basePaperHeight+'px';
+ setNotesZoom(notesZoom);
+ if(typeof updateWorkspaceScrollbars==='function')requestAnimationFrame(updateWorkspaceScrollbars);
+}
+const areaObserver=new ResizeObserver(()=>{layoutPaper()});areaObserver.observe($('notesArea'));setTimeout(layoutPaper,120);
+let legacyInkImage=null,strokes=[],selectedStrokeIds=new Set(),lassoPath=[],activeStroke=null,strokeId=0,selectionDrag=null;
+function snapshot(){undoStack.push(JSON.stringify(strokes));if(undoStack.length>40)undoStack.shift();redoStack=[]}
+function redrawUndo(data){try{strokes=JSON.parse(data);selectedStrokeIds.clear();redrawInk()}catch(e){}}
+const SVG_NS='http://www.w3.org/2000/svg';
+function svgNode(name,attrs={}){
+ const node=document.createElementNS(SVG_NS,name);
+ Object.entries(attrs).forEach(([key,value])=>node.setAttribute(key,String(value)));
+ return node;
+}
+function strokePathData(points,stability=0){
+ if(!points||!points.length)return '';
+ const amount=Math.max(0,Math.min(.9,Number(stability)||0));
+ let d='M '+points[0].x+' '+points[0].y;
+ if(points.length===1)return d+' L '+(points[0].x+.01)+' '+(points[0].y+.01);
+ let prev={x:points[0].x,y:points[0].y};
+ for(let i=1;i<points.length;i++){
+  const raw=points[i];
+  const smooth={x:prev.x+(raw.x-prev.x)*(1-amount*.72),y:prev.y+(raw.y-prev.y)*(1-amount*.72)};
+  const next=points[i+1]||raw;
+  d+=' Q '+smooth.x+' '+smooth.y+' '+((smooth.x+next.x)/2)+' '+((smooth.y+next.y)/2);
+  prev=smooth;
+ }
+ const last=points[points.length-1];
+ return d+' L '+last.x+' '+last.y;
+}
+function redrawInk(){
+ const canvas=$('ink'),ctx=canvas.getContext('2d'),vector=$('inkVector'),paper=$('paper');
+ // Keep the legacy bitmap layer for previously imported raster handwriting only.
+ ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);ctx.restore();
+ ctx.save();ctx.setTransform(inkRenderScale,0,0,inkRenderScale,0,0);
+ ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+ /* Raster handwriting intentionally disabled in v4.3. */
+ ctx.restore();
+
+ vector.replaceChildren();
+ vector.setAttribute('viewBox',`0 0 ${paper.offsetWidth} ${paper.offsetHeight}`);
+ vector.setAttribute('preserveAspectRatio','none');
+ const defs=svgNode('defs');vector.appendChild(defs);
+ let layer=svgNode('g');vector.appendChild(layer);
+ let maskIndex=0;
+ const allStrokes=activeStroke?[...strokes,activeStroke]:strokes;
+ allStrokes.forEach(st=>{
+  if(!st.points||!st.points.length)return;
+  const d=strokePathData(st.points,st.stability||0);
+  if(st.erase){
+   const id='kuramaEraseMask'+(++maskIndex);
+   const mask=svgNode('mask',{id,maskUnits:'userSpaceOnUse',x:0,y:0,width:paper.offsetWidth,height:paper.offsetHeight,'mask-type':'luminance'});
+   mask.appendChild(svgNode('rect',{x:0,y:0,width:paper.offsetWidth,height:paper.offsetHeight,fill:'#fff'}));
+   mask.appendChild(svgNode('path',{d,fill:'none',stroke:'#000','stroke-width':Math.max(.1,st.width||2),'stroke-linecap':'round','stroke-linejoin':'round'}));
+   defs.appendChild(mask);
+   layer.setAttribute('mask',`url(#${id})`);
+   layer=svgNode('g');vector.appendChild(layer);
+  }else{
+   layer.appendChild(svgNode('path',{
+    d,fill:'none',stroke:st.color||'#202b3a','stroke-width':Math.max(.08,st.width||2),
+    'stroke-opacity':st.alpha==null?1:st.alpha,'stroke-linecap':'round','stroke-linejoin':'round',
+    'stroke-dasharray':Array.isArray(st.dash)&&st.dash.length?st.dash.join(' '):'none'
+   }));
+  }
+ });
+ if(lassoPath.length>1&&tool==='lasso'&&drawing){
+  vector.appendChild(svgNode('path',{d:strokePathData(lassoPath,0),fill:'none',stroke:'#8b5cf6','stroke-width':1.6/notesZoom,'stroke-dasharray':(5/notesZoom)+' '+(4/notesZoom),'stroke-linecap':'round','stroke-linejoin':'round'}));
+ }
+ if(selectedStrokeIds.size){
+  const chosen=strokes.filter(st=>selectedStrokeIds.has(st.id));let xs=[],ys=[];
+  chosen.forEach(st=>st.points.forEach(q=>{xs.push(q.x);ys.push(q.y)}));
+  if(xs.length){
+   const pad=7/notesZoom,x=Math.min(...xs)-pad,y=Math.min(...ys)-pad;
+   const w=Math.max(8/notesZoom,Math.max(...xs)-Math.min(...xs)+2*pad);
+   const h=Math.max(8/notesZoom,Math.max(...ys)-Math.min(...ys)+2*pad);
+   vector.appendChild(svgNode('rect',{x,y,width:w,height:h,fill:'none',stroke:'#8b5cf6','stroke-width':1.8/notesZoom,'stroke-dasharray':(5/notesZoom)+' '+(3/notesZoom)}));
+   [['#ff4d8d',x,y],['#18bfae',x+w,y],['#ffb020',x,y+h],['#4285f4',x+w,y+h]].forEach(([color,cx,cy])=>{
+    vector.appendChild(svgNode('circle',{cx,cy,r:4.5/notesZoom,fill:color,stroke:'#fff','stroke-width':1/notesZoom}));
+   });
+  }
+ }
+ $('selectionActions').classList.toggle('hidden',!selectedStrokeIds.size);
+ $('selectionCount').textContent=selectedStrokeIds.size+' stroke'+(selectedStrokeIds.size===1?'':'s')+' selected';
+}
+function coords(e){
+ const canvas=$('ink'),rect=canvas.getBoundingClientRect();
+ const logicalWidth=canvas.clientWidth||rect.width/notesZoom;
+ const logicalHeight=canvas.clientHeight||rect.height/notesZoom;
+ return {x:(e.clientX-rect.left)*logicalWidth/Math.max(1,rect.width),y:(e.clientY-rect.top)*logicalHeight/Math.max(1,rect.height)};
+}
+function pointInPolygon(p,poly){let inside=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){let a=poly[i],b=poly[j];if(((a.y>p.y)!=(b.y>p.y))&&(p.x<(b.x-a.x)*(p.y-a.y)/(b.y-a.y)+a.x))inside=!inside}return inside}
+function finishStroke(){if(!activeStroke)return; if(activeStroke.points.length===1)activeStroke.points.push({...activeStroke.points[0],x:activeStroke.points[0].x+.01});strokes.push(activeStroke);activeStroke=null;drawing=false;redrawInk();setStatus('Ink added · press Save to keep your work')}
+function selectByLasso(poly){if(poly.length<3)return;selectedStrokeIds.clear();for(const st of strokes){if(st.points.some(q=>pointInPolygon(q,poly)))selectedStrokeIds.add(st.id)}redrawInk();setStatus(selectedStrokeIds.size?'Lasso selected '+selectedStrokeIds.size+' stroke(s)':'No handwriting inside lasso');}
+$('ink').addEventListener('pointerdown',e=>{if(!penModeActive||pinchActive||e.pointerType==='touch'&&activeTouches.size>1)return;const p=coords(e);if(tool==='text'){let t=prompt('Enter note text');if(t)addTextCard(t,p.x,p.y);return}if(tool==='lasso'&&selectedStrokeIds.size){const selected=strokes.filter(st=>selectedStrokeIds.has(st.id));let xs=[],ys=[];selected.forEach(st=>st.points.forEach(q=>{xs.push(q.x);ys.push(q.y)}));if(xs.length&&p.x>=Math.min(...xs)-12/notesZoom&&p.x<=Math.max(...xs)+12/notesZoom&&p.y>=Math.min(...ys)-12/notesZoom&&p.y<=Math.max(...ys)+12/notesZoom){snapshot();selectionDrag={start:p,ids:[...selectedStrokeIds]};drawing=true;drawPointer=e.pointerId;try{$('ink').setPointerCapture(e.pointerId)}catch(_){}return}}if(tool==='lasso'){drawing=true;drawPointer=e.pointerId;lassoPath=[p];try{$('ink').setPointerCapture(e.pointerId)}catch(_){}redrawInk();return}
+snapshot();drawing=true;drawPointer=e.pointerId;try{$('ink').setPointerCapture(e.pointerId)}catch(_){}const base=Number($('width').value)/notesZoom;activeStroke={id:'s'+(++strokeId),points:[p],color:tool==='eraser'?'#000':$('color').value,width:base*(tool==='pencil'?.72:tool==='highlighter'?4:tool==='art'?1.8:tool==='flow'?1.35:tool==='technical'?.65:1),alpha:tool==='highlighter'?.25:tool==='pencil'?.62:tool==='laser'?.75:(Number($('concentration').value)/100),erase:tool==='eraser',dash:tool==='laser'?[5/notesZoom,4/notesZoom]:[],stability:Number($('stability').value)/100};redrawInk();});
+$('ink').addEventListener('pointermove',e=>{if(!drawing||e.pointerId!==drawPointer||pinchActive)return;const p=coords(e);if(selectionDrag){const dx=p.x-selectionDrag.start.x,dy=p.y-selectionDrag.start.y;strokes.forEach(st=>{if(selectionDrag.ids.includes(st.id))st.points.forEach(q=>{q.x+=dx;q.y+=dy})});selectionDrag.start=p;redrawInk();return}if(tool==='lasso'){lassoPath.push(p);redrawInk();return}if(activeStroke){const coalesced=e.getCoalescedEvents?e.getCoalescedEvents():[e];coalesced.forEach(ev=>{const q=coords(ev);const prev=activeStroke.points[activeStroke.points.length-1];if(Math.hypot(q.x-prev.x,q.y-prev.y)>.12)activeStroke.points.push(q)});redrawInk();}});
+function stopDraw(e){if(!drawing)return;if(selectionDrag){selectionDrag=null;drawing=false;drawPointer=null;return}if(tool==='lasso'){drawing=false;drawPointer=null;selectByLasso(lassoPath);lassoPath=[];return}if(activeStroke)finishStroke();drawPointer=null;}
+$('ink').addEventListener('pointerup',stopDraw);$('ink').addEventListener('pointercancel',stopDraw);
+$('copySelection').onclick=()=>{if(!selectedStrokeIds.size){toast('Select handwriting with Lasso first');return}copiedStrokes=strokes.filter(st=>selectedStrokeIds.has(st.id)).map(st=>JSON.parse(JSON.stringify(st)));toast('Handwriting copied · long-press to paste')};
+$('deleteSelection').onclick=()=>{if(!selectedStrokeIds.size)return;snapshot();strokes=strokes.filter(st=>!selectedStrokeIds.has(st.id));selectedStrokeIds.clear();redrawInk();toast('Selected handwriting deleted')};$('deselectInk').onclick=()=>{selectedStrokeIds.clear();redrawInk()};
+$('undo').onclick=()=>{if(undoStack.length){redoStack.push(JSON.stringify(strokes));redrawUndo(undoStack.pop())}else toast('Nothing to undo')};$('redoInk').onclick=()=>{if(redoStack.length){undoStack.push(JSON.stringify(strokes));redrawUndo(redoStack.pop())}else toast('Nothing to redo')};$('clearNotes').onclick=()=>{if(confirm('Clear all handwriting on this page?')){snapshot();strokes=[];selectedStrokeIds.clear();redrawInk();toast('Ink cleared')}};
+function addTextCard(text,x=24,y=24){let d=document.createElement('div');d.className='noteCard importedTransfer';d.contentEditable='true';d.style.left=Math.max(4,x)+'px';d.style.top=Math.max(4,y)+'px';d.innerHTML='<div class="tag">Extracted / typed note <button class="remove" title="Remove">×</button></div><div class="body"></div>';d.querySelector('.body').textContent=text;d.querySelector('.remove').onclick=()=>d.remove();$('noteItems').appendChild(d);d.addEventListener('pointerdown',()=>{d.style.zIndex=10;d.classList.add('transferAccepted')},{once:true});
+d.addEventListener('focusin',()=>d.classList.add('transferAccepted'),{once:true});
+setStatus('Text added · tap to edit');}
+$('addFlow').onclick=()=>{let d=document.createElement('div');d.className='flowBox';d.contentEditable='true';d.textContent='New concept';d.title='Drag this box to move · tap to edit';$('noteItems').appendChild(d);let ox=0,oy=0;d.addEventListener('pointerdown',e=>{if(e.target!==d)return;ox=e.clientX-d.offsetLeft;oy=e.clientY-d.offsetTop;d.setPointerCapture(e.pointerId);d.onpointermove=ev=>{d.style.left=(ev.clientX-ox)+'px';d.style.top=(ev.clientY-oy)+'px'};d.onpointerup=()=>d.onpointermove=null});toast('Flowchart box added. Edit its text and move it.')};
+$('paperStyle').onchange=e=>{$('paper').className='paper '+e.target.value};
+$('saveBtn').onclick=()=>{saveCurrentNotebook();toast('Vector notes saved on this device')};
+// v4.3 clean vector start: discard old bitmap handwriting once, but keep notebook
+// records, inserted images and typed objects. New ink is saved as SVG stroke data.
+(()=>{
+ const marker='kurama_v43_vector_clean_start';
+ try{
+  if(localStorage.getItem(marker)!=='1'){
+   ['kurama_notes_v09','kurama_notes_v08','kurama_notes_v07','kurama_notes_v06','kurama_notes_v04'].forEach(k=>localStorage.removeItem(k));
+   const notebookKeys=[];
+   for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(key&&key.startsWith('kurama_notebook_'))notebookKeys.push(key);}
+   notebookKeys.forEach(key=>{
+    try{
+     const data=JSON.parse(localStorage.getItem(key)||'null');
+     if(data&&typeof data==='object'){
+      data.vectorInk=true;data.strokes=[];delete data.ink;delete data.legacyInk;
+      localStorage.setItem(key,JSON.stringify(data));
+     }
+    }catch(_){}
+   });
+   localStorage.setItem(marker,'1');
+  }
+ }catch(err){console.warn('KURAMA clean-vector migration could not complete',err)}
+ legacyInkImage=null;strokes=[];activeStroke=null;selectedStrokeIds.clear();strokeId=0;
+ $('noteItems').innerHTML='';
+ requestAnimationFrame(()=>{fitCanvas();redrawInk();});
+})();
+// Pinch to zoom; at enlarged zoom, one-finger touch pans the paper while Apple Pencil continues drawing.
+const activeTouches=new Map();let pinchActive=false,pinchStartDistance=0,pinchStartZoom=1,drawPointer=null,panState=null;
+function touchDistance(){const a=[...activeTouches.values()];if(a.length<2)return 0;return Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)}
+$('notesArea').addEventListener('pointerdown',e=>{
+ if(e.target.closest('.imageObject'))return;
+ if(e.pointerType==='touch')activeTouches.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(activeTouches.size>=2){
+  pinchActive=true;panState=null;drawing=false;drawPointer=null;
+  pinchStartDistance=touchDistance();pinchStartZoom=notesZoom;e.preventDefault();e.stopPropagation();return;
+ }
+ if(!penModeActive){
+  panState={id:e.pointerId,x:e.clientX,y:e.clientY,left:$('notesArea').scrollLeft,top:$('notesArea').scrollTop};
+  e.preventDefault();e.stopPropagation();return;
+ }
+},true);
+$('notesArea').addEventListener('pointermove',e=>{
+ if(activeTouches.has(e.pointerId)){
+  activeTouches.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pinchActive&&activeTouches.size>=2){
+   const d=touchDistance(),a=[...activeTouches.values()],cx=(a[0].x+a[1].x)/2,cy=(a[0].y+a[1].y)/2,r=$('notesArea').getBoundingClientRect();
+   if(pinchStartDistance>0&&d>0)setNotesZoom(pinchStartZoom*d/pinchStartDistance,cx-r.left,cy-r.top);
+   e.preventDefault();e.stopPropagation();return;
+  }
+ }
+ if(panState&&panState.id===e.pointerId){
+  $('notesArea').scrollLeft=panState.left-(e.clientX-panState.x);
+  $('notesArea').scrollTop=panState.top+(e.clientY-panState.y);
+  e.preventDefault();e.stopPropagation();
+ }
+},true);
+function finishTouch(e){activeTouches.delete(e.pointerId);if(panState&&panState.id===e.pointerId)panState=null;if(activeTouches.size<2){pinchActive=false;pinchStartDistance=0;}}
+$('notesArea').addEventListener('pointerup',finishTouch,true);$('notesArea').addEventListener('pointercancel',finishTouch,true);
+$('notesArea').addEventListener('contextmenu',e=>{e.preventDefault();showPasteMenu(e.clientX,e.clientY)});
+let pasteMenu=null,longPressTimer=null,longPressOrigin=null,longPressTriggered=false;
+function showPasteMenu(x,y){if(!copiedStrokes.length){toast('Copy handwriting with Lasso first');return}if(pasteMenu)pasteMenu.remove();pasteMenu=document.createElement('button');pasteMenu.type='button';pasteMenu.className='kuramaPasteMenu';pasteMenu.textContent='Paste';Object.assign(pasteMenu.style,{position:'fixed',left:Math.max(8,Math.min(x,innerWidth-100))+'px',top:Math.max(8,Math.min(y,innerHeight-55))+'px',zIndex:5000,padding:'11px 19px',borderRadius:'12px',border:'1px solid #c8d8eb',background:'#fff',color:'#174f8d',fontWeight:'800',boxShadow:'0 6px 22px #17202b30'});pasteMenu.onclick=()=>{const r=$('ink').getBoundingClientRect(),ox=(x-r.left)/notesZoom,oy=(y-r.top)/notesZoom;const all=copiedStrokes.flatMap(st=>st.points),minX=Math.min(...all.map(q=>q.x)),minY=Math.min(...all.map(q=>q.y));snapshot();const copies=copiedStrokes.map(st=>({...JSON.parse(JSON.stringify(st)),id:'s'+(++strokeId),points:st.points.map(q=>({...q,x:q.x-minX+ox,y:q.y-minY+oy}))}));strokes.push(...copies);selectedStrokeIds=new Set(copies.map(st=>st.id));redrawInk();pasteMenu?.remove();pasteMenu=null;toast('Handwriting pasted')};document.body.appendChild(pasteMenu);setTimeout(()=>{const close=ev=>{if(pasteMenu&&!pasteMenu.contains(ev.target)){pasteMenu.remove();pasteMenu=null;document.removeEventListener('pointerdown',close,true)}};document.addEventListener('pointerdown',close,true)},0)}
+$('notesArea').addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||e.pointerType==='pen'){longPressOrigin={x:e.clientX,y:e.clientY};longPressTriggered=false;clearTimeout(longPressTimer);longPressTimer=setTimeout(()=>{if(copiedStrokes.length){longPressTriggered=true;if(drawing){drawing=false;activeStroke=null;selectionDrag=null;drawPointer=null;redrawInk()}showPasteMenu(longPressOrigin.x,longPressOrigin.y)}},650)}},true);
+$('notesArea').addEventListener('pointermove',e=>{if(longPressOrigin&&Math.hypot(e.clientX-longPressOrigin.x,e.clientY-longPressOrigin.y)>12){clearTimeout(longPressTimer);longPressOrigin=null}},true);
+['pointerup','pointercancel'].forEach(ev=>$('notesArea').addEventListener(ev,()=>{clearTimeout(longPressTimer);longPressOrigin=null},true));
+
+// Adjustable split divider
+$('divider').addEventListener('pointerdown',e=>{dividerDrag=true;$('divider').setPointerCapture(e.pointerId)});$('divider').addEventListener('pointermove',e=>{if(!dividerDrag)return;let r=$('workspace').getBoundingClientRect(),pct=(e.clientX-r.left)/r.width*100;pct=Math.max(25,Math.min(75,pct));$('pdfPane').style.width=pct+'%'});$('divider').addEventListener('pointerup',()=>dividerDrag=false);$('divider').addEventListener('pointercancel',()=>dividerDrag=false);
+
+async function makeImagePdf(file){
+ const {jsPDF}=window.jspdf||{};if(!jsPDF)throw new Error('PDF converter unavailable');
+ const dataUrl=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)});
+ const img=await new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=dataUrl});
+ const doc=new jsPDF({orientation:img.width>=img.height?'landscape':'portrait',unit:'pt',format:[img.width,img.height],compress:true});
+ doc.addImage(dataUrl,file.type==='image/png'?'PNG':'JPEG',0,0,img.width,img.height);
+ return doc.output('arraybuffer');
+}
+async function loadPdf(file){
+ if(!file)return;
+ if(!window.pdfjsLib){toast('PDF reader could not load. Reload with internet access.');return}
+ try{
+  let bytes;
+  if(file.type==='application/pdf'||file.name.toLowerCase().endsWith('.pdf')){
+   bytes=await file.arrayBuffer();
+  }
+  else if(file.type.startsWith('image/')){toast('Converting image to PDF…');bytes=await makeImagePdf(file);window.kuramaImportedImageName=file.name;}
+  else{toast('Supported uploads: PDF, JPG, PNG and WebP. Other file types need conversion first.');return;}
+  pdf=await pdfjsLib.getDocument({data:bytes}).promise;page=1;
+  $('pdfEmpty').classList.add('hidden');await renderPage();toast('Imported '+file.name);
+ }catch(e){console.error(e);toast('Could not convert this file. Try PDF, JPG or PNG.')}
+}
+$('importPdfBtn').onclick=()=> $('pdfInput').click();$('choosePdfBtn').onclick=()=> $('pdfInput').click();$('pdfInput').onchange=e=>{loadPdf(e.target.files && e.target.files[0]);};
+let pdfPageObserver=null,pdfPageRecords=[];
+async function renderPdfRecord(record){
+ if(record.rendered||record.rendering)return;
+ record.rendering=true;
+ try{
+  const dpr=Math.max(1,Math.min(3,window.devicePixelRatio||1));
+  const canvas=record.canvas;
+  canvas.width=Math.ceil(record.viewport.width*dpr);
+  canvas.height=Math.ceil(record.viewport.height*dpr);
+  canvas.style.width=record.viewport.width+'px';
+  canvas.style.height=record.viewport.height+'px';
+  await record.pdfPage.render({canvasContext:canvas.getContext('2d',{alpha:false}),viewport:record.viewport,transform:dpr===1?null:[dpr,0,0,dpr,0,0],intent:'display'}).promise;
+  const textContent=await record.pdfPage.getTextContent();
+  const styles=textContent.styles||{};
+  textContent.items.forEach(item=>{
+   if(!item.str)return;
+   const tx=pdfjsLib.Util.transform(record.viewport.transform,item.transform);
+   const fontHeight=Math.max(5,Math.hypot(tx[2],tx[3]));
+   const angle=Math.atan2(tx[1],tx[0]);
+   const span=document.createElement('span');span.textContent=item.str;
+   span.style.left=tx[4]+'px';span.style.top=(tx[5]-fontHeight*.8)+'px';
+   span.style.fontSize=fontHeight+'px';
+   span.style.fontFamily=(styles[item.fontName]&&styles[item.fontName].fontFamily)||'sans-serif';
+   span.style.height=fontHeight+'px';span.dataset.pdfText='1';record.textLayer.appendChild(span);
+   const measured=span.getBoundingClientRect().width;
+   const targetWidth=Math.max(1,(item.width||0)*record.viewport.scale);
+   span.style.transform='rotate('+angle+'rad) scaleX('+(measured>0?targetWidth/measured:1)+')';
+  });
+  record.rendered=true;
+ }catch(err){console.error(err);record.wrapper.dataset.renderError='true';}
+ finally{record.rendering=false;}
+}
+function updateActivePdfPage(){
+ if(!pdfPageRecords.length)return;
+ const area=$('pdfScroll'),top=area.getBoundingClientRect().top+Math.min(80,area.clientHeight*.2);
+ let closest=pdfPageRecords[0],distance=Infinity;
+ for(const rec of pdfPageRecords){
+  const r=rec.wrapper.getBoundingClientRect();
+  const d=Math.abs(r.top-top);
+  if(d<distance){distance=d;closest=rec;}
+ }
+ if(closest){page=closest.number;$('pageLabel').textContent='Page '+page+' of '+pdf.numPages;}
+}
+function scrollToPdfPage(number,behavior='smooth'){
+ const rec=pdfPageRecords[number-1];if(!rec)return;
+ page=number;rec.wrapper.scrollIntoView({behavior,block:'start'});
+ $('pageLabel').textContent='Page '+page+' of '+pdf.numPages;
+ if(pdfPageObserver)pdfPageObserver.observe(rec.wrapper);
+ renderPdfRecord(rec);
+}
+async function renderPage(){
+ if(!pdf)return;
+ const preservePage=Math.max(1,Math.min(pdf.numPages,page||1));
+ const wrap=$('pdfPages'),area=$('pdfScroll');
+ wrap.innerHTML='';pdfPageRecords=[];savedPdfSelection=null;
+ if(pdfPageObserver){pdfPageObserver.disconnect();pdfPageObserver=null;}
+ const available=Math.max(180,area.clientWidth-36);
+ wrap.style.width='100%';wrap.style.display='flex';wrap.style.flexDirection='column';wrap.style.alignItems='center';
+ for(let n=1;n<=pdf.numPages;n++){
+  const pg=await pdf.getPage(n),base=pg.getViewport({scale:1});
+  const fit=Math.max(.05,Math.min(1,available/base.width));
+  const vp=pg.getViewport({scale:fit*scale});
+  const div=document.createElement('div');div.className='pdfPage';div.dataset.pageNumber=String(n);
+  div.style.width=vp.width+'px';div.style.height=vp.height+'px';
+  const c=document.createElement('canvas');c.style.width=vp.width+'px';c.style.height=vp.height+'px';div.appendChild(c);
+  const tl=document.createElement('div');tl.className='textLayer';tl.style.width=vp.width+'px';tl.style.height=vp.height+'px';div.appendChild(tl);
+  wrap.appendChild(div);pdfPageRecords.push({number:n,pdfPage:pg,viewport:vp,wrapper:div,canvas:c,textLayer:tl,rendered:false,rendering:false});
+ }
+ if('IntersectionObserver' in window){
+  pdfPageObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+   if(entry.isIntersecting){const rec=pdfPageRecords.find(r=>r.wrapper===entry.target);if(rec)renderPdfRecord(rec);}
+  }),{root:area,rootMargin:'700px 0px',threshold:0.01});
+  pdfPageRecords.forEach(rec=>pdfPageObserver.observe(rec.wrapper));
+ }else{for(const rec of pdfPageRecords)await renderPdfRecord(rec);}
+ $('pageLabel').textContent='Page '+preservePage+' of '+pdf.numPages;
+ $('pdfStatus').textContent='PDF pages scroll vertically. Use Crop image to select a diagram and add it to Notes.';
+ requestAnimationFrame(()=>scrollToPdfPage(preservePage,'auto'));
+}
+$('pdfScroll').addEventListener('scroll',updateActivePdfPage,{passive:true});
+$('prevPage').onclick=()=>{if(pdf&&page>1)scrollToPdfPage(page-1)};
+$('nextPage').onclick=()=>{if(pdf&&page<pdf.numPages)scrollToPdfPage(page+1)};
+$('zoomIn').onclick=()=>{if(pdf){scale=Math.min(2.4,scale+.15);renderPage()}};
+$('zoomOut').onclick=()=>{if(pdf){scale=Math.max(.6,scale-.15);renderPage()}};
+// Keep a snapshot of the selection before the toolbar takes focus. This is important
+// on iPad/Android, where tapping a toolbar button can collapse the browser selection.
+let savedPdfSelection=null;
+function elementFromNode(node){return node?(node.nodeType===1?node:node.parentElement):null}
+function capturePdfSelection(){
+  const selection=window.getSelection();
+  if(!selection||selection.isCollapsed||!selection.rangeCount)return null;
+  const anchorEl=elementFromNode(selection.anchorNode),focusEl=elementFromNode(selection.focusNode);
+  const pageEl=anchorEl&&anchorEl.closest('.pdfPage');
+  if(!pageEl||!anchorEl.closest('.textLayer')||!focusEl||!focusEl.closest('.textLayer')||!pageEl.contains(focusEl))return null;
+  const text=selection.toString().replace(/\s+/g,' ').trim();
+  if(!text)return null;
+  const pageRect=pageEl.getBoundingClientRect();
+  const rects=[...selection.getRangeAt(0).getClientRects()].map(r=>{
+    const left=Math.max(r.left,pageRect.left),top=Math.max(r.top,pageRect.top);
+    const right=Math.min(r.right,pageRect.right),bottom=Math.min(r.bottom,pageRect.bottom);
+    if(right-left<1||bottom-top<1)return null;
+    return {x:(left-pageRect.left)/pageRect.width,y:(top-pageRect.top)/pageRect.height,
+      w:(right-left)/pageRect.width,h:(bottom-top)/pageRect.height};
+  }).filter(Boolean);
+  if(!rects.length)return null;
+  savedPdfSelection={text,pageNumber:Number(pageEl.dataset.pageNumber)||page,rects};
+  return savedPdfSelection;
+}
+function getPdfSelection(){
+  const live=capturePdfSelection();
+  if(live)return live;
+  if(savedPdfSelection&&savedPdfSelection.pageNumber===page&&$('pdfPages').querySelector('.pdfPage'))return savedPdfSelection;
+  return null;
+}
+function clearPdfSelection(){savedPdfSelection=null;const selection=window.getSelection();if(selection)selection.removeAllRanges();}
+// PDF crop: capture the pointer on the page, keep coordinates in screen space,
+// then map the selection to the rendered PDF canvas (including device-pixel ratio).
+function setPdfCropMode(enabled){
+  cropMode=!!enabled;
+  $('pdfPages').classList.toggle('pdfPages-cropping',cropMode);
+  $('pdfPages').style.touchAction=cropMode?'none':'';
+  $('cropBtn').classList.toggle('active',cropMode);
+  $('cropBtn').setAttribute('aria-pressed',String(cropMode));
+  $('pdfStatus').textContent=cropMode?'Crop mode ON · drag around diagrams. Tap Crop image again to turn it off.':'PDF crop mode off.';
+}
+function updatePdfCropBox(){
+  if(!cropStart||!cropRect)return;
+  const pageRect=cropStart.pageEl.getBoundingClientRect();
+  const a=cropStart.start,b=cropStart.last;
+  const left=Math.min(a.x,b.x),top=Math.min(a.y,b.y),right=Math.max(a.x,b.x),bottom=Math.max(a.y,b.y);
+  const sx=cropStart.pageEl.offsetWidth/Math.max(1,pageRect.width),sy=cropStart.pageEl.offsetHeight/Math.max(1,pageRect.height);
+  Object.assign(cropRect.style,{left:((left-pageRect.left)*sx)+'px',top:((top-pageRect.top)*sy)+'px',width:((right-left)*sx)+'px',height:((bottom-top)*sy)+'px'});
+}
+async function finishPdfCrop(cancelled=false){
+  if(!cropStart)return;
+  const state=cropStart;cropStart=null;
+  const box=cropRect;cropRect=null;
+  if(box)box.remove();
+  if(cancelled)return;
+  const displayCanvas=state.pageEl.querySelector('canvas');
+  const record=pdfPageRecords.find(r=>r.wrapper===state.pageEl);
+  if(!displayCanvas||!record){toast('Could not locate this PDF page.');return;}
+  const cr=displayCanvas.getBoundingClientRect();
+  const left=Math.max(cr.left,Math.min(state.start.x,state.last.x));
+  const top=Math.max(cr.top,Math.min(state.start.y,state.last.y));
+  const right=Math.min(cr.right,Math.max(state.start.x,state.last.x));
+  const bottom=Math.min(cr.bottom,Math.max(state.start.y,state.last.y));
+  if(right-left<8||bottom-top<8){toast('Crop area is too small. Drag a larger rectangle.');return;}
+  const x=Math.max(0,(left-cr.left)*record.viewport.width/Math.max(1,cr.width));
+  const y=Math.max(0,(top-cr.top)*record.viewport.height/Math.max(1,cr.height));
+  const w=Math.min(record.viewport.width-x,(right-left)*record.viewport.width/Math.max(1,cr.width));
+  const h=Math.min(record.viewport.height-y,(bottom-top)*record.viewport.height/Math.max(1,cr.height));
+  if(w<2||h<2){toast('Could not map that crop area. Please try again.');return;}
+  // Render only the selected PDF region directly from its PDF page at high resolution.
+  // A 24 MP/8192 px cap protects iPad memory while allowing up to 12x output scaling.
+  const maxOutputPixels=24000000,maxOutputSide=8192,maxQuality=12;
+  const quality=Math.max(1,Math.min(maxQuality,
+    Math.sqrt(maxOutputPixels/Math.max(1,w*h)),
+    maxOutputSide/Math.max(1,w),
+    maxOutputSide/Math.max(1,h)
+  ));
+  const outCanvas=document.createElement('canvas');
+  outCanvas.width=Math.max(1,Math.ceil(w*quality));
+  outCanvas.height=Math.max(1,Math.ceil(h*quality));
+  const ctx=outCanvas.getContext('2d',{alpha:false});
+  if(!ctx){toast('Could not create the high-resolution crop.');return;}
+  try{
+    $('pdfStatus').textContent='Rendering a high-resolution crop…';
+    await record.pdfPage.render({
+      canvasContext:ctx,
+      viewport:record.viewport,
+      transform:[quality,0,0,quality,-x*quality,-y*quality],
+      intent:'display'
+    }).promise;
+    addImageCard(outCanvas.toDataURL('image/png'),'PDF crop · page '+state.pageNumber);
+    $('pdfStatus').textContent='High-resolution diagram added to Notes · PDF Crop mode remains ON.';
+    toast('High-resolution crop added to Notes');
+  }catch(err){
+    console.error('High-resolution PDF crop failed; using the page preview as fallback.',err);
+    try{
+      const sx=displayCanvas.width/cr.width,sy=displayCanvas.height/cr.height;
+      const sx0=Math.max(0,Math.floor((left-cr.left)*sx));
+      const sy0=Math.max(0,Math.floor((top-cr.top)*sy));
+      const sw=Math.min(displayCanvas.width-sx0,Math.ceil((right-left)*sx));
+      const sh=Math.min(displayCanvas.height-sy0,Math.ceil((bottom-top)*sy));
+      const fallback=document.createElement('canvas');fallback.width=sw;fallback.height=sh;
+      fallback.getContext('2d').drawImage(displayCanvas,sx0,sy0,sw,sh,0,0,sw,sh);
+      addImageCard(fallback.toDataURL('image/png'),'PDF crop · page '+state.pageNumber);
+      $('pdfStatus').textContent='Diagram added using preview quality. For best clarity, reduce crop size and try again.';
+      toast('Crop added · preview quality fallback used');
+    }catch(fallbackErr){console.error(fallbackErr);toast('Could not crop this PDF region. Try a smaller area.')}
+  }finally{
+    ctx.clearRect(0,0,outCanvas.width,outCanvas.height);
+    outCanvas.width=0;outCanvas.height=0;
+  }
+}
+$('cropBtn').onclick=()=>{
+  if(!pdf){toast('Import a PDF first');return;}
+  setPdfCropMode(!cropMode);
+  if(cropMode)toast('Crop mode on · drag around a diagram');
+};
+$('pdfPages').addEventListener('pointerdown',e=>{
+  if(!cropMode)return;
+  const pageEl=e.target.closest('.pdfPage');if(!pageEl)return;
+  if(e.button!==undefined&&e.button!==0)return;
+  e.preventDefault();e.stopPropagation();
+  cropStart={pointerId:e.pointerId,pageEl,pageNumber:Number(pageEl.dataset.pageNumber)||page,start:{x:e.clientX,y:e.clientY},last:{x:e.clientX,y:e.clientY}};
+  cropRect=document.createElement('div');cropRect.className='cropBox';pageEl.appendChild(cropRect);updatePdfCropBox();
+  try{$('pdfPages').setPointerCapture(e.pointerId)}catch(_){try{pageEl.setPointerCapture(e.pointerId)}catch(__){ }}
+});
+document.addEventListener('pointermove',e=>{
+  if(!cropStart||e.pointerId!==cropStart.pointerId)return;
+  e.preventDefault();cropStart.last={x:e.clientX,y:e.clientY};updatePdfCropBox();
+},{passive:false});
+document.addEventListener('pointerup',e=>{
+  if(!cropStart||e.pointerId!==cropStart.pointerId)return;
+  cropStart.last={x:e.clientX,y:e.clientY};updatePdfCropBox();finishPdfCrop(false);
+});
+document.addEventListener('pointercancel',e=>{if(cropStart&&e.pointerId===cropStart.pointerId)finishPdfCrop(true)});
+let imageClipboard=null;
+function addImageCard(src,label){const obj=document.createElement('div');obj.className='imageObject';obj.dataset.label=label||'Image';obj.dataset.screenWidth='260';obj.style.left='28px';obj.style.top='28px';obj.style.width=(260/Math.max(.5,notesZoom))+'px';const img=document.createElement('img');img.src=src;img.alt=label||'Inserted image';obj.appendChild(img);const bar=document.createElement('div');bar.className='objectToolbar';[['Crop','crop','Freehand lasso crop'],['↻','rotate','Rotate image 90°'],['Cut','cut','Cut image'],['Copy','copy','Duplicate image'],['Lock','lock','Lock image'],['Del','delete','Delete image']].forEach(([t,a,label])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.title=label;b.setAttribute('aria-label',label);b.dataset.action=a;bar.appendChild(b)});obj.appendChild(bar);['nw','ne','sw','se'].forEach(pos=>{const h=document.createElement('span');h.className='resizeHandle '+pos;h.dataset.handle=pos;obj.appendChild(h)});const overlay=document.createElement('div');overlay.className='cropOverlay';obj.appendChild(overlay);$('noteItems').appendChild(obj);bindImageObject(obj);selectImageObject(obj);return obj}
+function applyImageUiScale(obj){
+  if(obj.dataset.zoomSized!=='1'){
+   const logicalWidth=Math.max(45,Number(obj.dataset.screenWidth)||parseFloat(obj.style.width)||260);
+   obj.style.width=logicalWidth+'px';
+   obj.dataset.logicalWidth=String(logicalWidth);
+   obj.dataset.zoomSized='1';
+   delete obj.dataset.screenWidth;
+  }
+  const inverse=String(1/Math.max(.5,notesZoom));
+  obj.style.setProperty('--object-ui-scale',inverse);
+  obj.style.setProperty('--inverse-zoom',inverse);
+ }
+function selectImageObject(obj){document.querySelectorAll('.imageObject.selected').forEach(x=>x.classList.remove('selected'));obj.classList.add('selected');if(!obj.dataset.transferAccepted)obj.classList.add('transferFresh');applyImageUiScale(obj)}
+function bindSavedImageObjects(){document.querySelectorAll('#noteItems .imageObject').forEach(bindImageObject)}
+function bindImageObject(obj){
+ if(obj.dataset.bound==='1')return;obj.dataset.bound='1';
+ const img=obj.querySelector('img');applyImageUiScale(obj);let drag=null,resize=null,crop=null,locked=obj.classList.contains('locked');
+ const localPoint=(clientX,clientY)=>{const r=obj.getBoundingClientRect();return{x:(clientX-r.left)*(obj.offsetWidth/Math.max(1,r.width)),y:(clientY-r.top)*(obj.offsetHeight/Math.max(1,r.height))}};
+ const beginImageCrop=e=>{
+  if(locked)return;e.preventDefault();e.stopPropagation();selectImageObject(obj);obj.classList.add('cropping');
+  const p=localPoint(e.clientX,e.clientY),box=document.createElement('div');box.className='imageCropSelect';
+  Object.assign(box.style,{left:p.x+'px',top:p.y+'px',width:'1px',height:'1px'});obj.appendChild(box);
+  crop={id:e.pointerId,x:p.x,y:p.y,points:[p],box};
+  try{obj.setPointerCapture(e.pointerId)}catch(_){ }
+ };
+ obj.addEventListener('pointerdown',e=>{
+  if(obj.classList.contains('transferFresh')){obj.classList.remove('transferFresh');obj.dataset.transferAccepted='1'}
+  if(e.target.closest('.objectToolbar')||e.target.classList.contains('resizeHandle')||e.target.classList.contains('cropOverlay'))return;
+  if(!arrangeImageMode&&!imageCropPickMode)return;
+  if(imageCropPickMode){selectImageObject(obj);obj.classList.add('cropping');setStatus('Image selected · draw a freehand lasso over the part to keep.');toast('Image selected · draw your lasso');return;}
+  selectImageObject(obj);if(locked||obj.classList.contains('cropping'))return;
+  e.preventDefault();e.stopPropagation();
+  const r=obj.getBoundingClientRect(),paper=$('paper').getBoundingClientRect();
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:parseFloat(obj.style.left)||((r.left-paper.left)/notesZoom),top:parseFloat(obj.style.top)||((r.top-paper.top)/notesZoom)};
+  try{obj.setPointerCapture(e.pointerId)}catch(_){ }
+ });
+ obj.addEventListener('pointermove',e=>{
+  if(drag&&drag.id===e.pointerId){obj.style.left=(drag.left+(e.clientX-drag.x)/notesZoom)+'px';obj.style.top=(drag.top+(e.clientY-drag.y)/notesZoom)+'px';e.preventDefault();}
+  if(resize&&resize.id===e.pointerId){const dx=(e.clientX-resize.x)/notesZoom;const nextW=Math.max(45,resize.width+(resize.dir.includes('e')?dx:-dx));obj.style.width=nextW+'px';applyImageUiScale(obj);if(resize.dir.includes('w'))obj.style.left=(resize.left-dx)+'px';e.preventDefault();}
+  if(crop&&crop.id===e.pointerId){
+   const p=localPoint(e.clientX,e.clientY);crop.points.push(p);
+   const pts=crop.points, minX=Math.min(...pts.map(q=>q.x)),minY=Math.min(...pts.map(q=>q.y));
+   const maxX=Math.max(...pts.map(q=>q.x)),maxY=Math.max(...pts.map(q=>q.y));
+   Object.assign(crop.box.style,{left:minX+'px',top:minY+'px',width:Math.max(1,maxX-minX)+'px',height:Math.max(1,maxY-minY)+'px'});
+   crop.box.style.clipPath='polygon('+pts.map(q=>((q.x-minX)/Math.max(1,maxX-minX)*100)+'% '+((q.y-minY)/Math.max(1,maxY-minY)*100)+'%').join(',')+')';
+   e.preventDefault();
+  }
+ });
+ const finish=e=>{
+  if(drag&&drag.id===e.pointerId)drag=null;
+  if(resize&&resize.id===e.pointerId)resize=null;
+  if(crop&&crop.id===e.pointerId){
+   const ir=img.getBoundingClientRect(),or=obj.getBoundingClientRect(),pts=crop.points;
+   if(pts.length>=3&&img.complete&&img.naturalWidth>0&&img.naturalHeight>0){
+    // Convert each lasso point from the image-object's local CSS coordinates
+    // into the source image's pixel coordinates. This avoids border/zoom offsets.
+    const scaleX=img.naturalWidth/Math.max(1,img.offsetWidth),scaleY=img.naturalHeight/Math.max(1,img.offsetHeight);
+    const offsetX=(ir.left-or.left)*(obj.offsetWidth/Math.max(1,or.width));
+    const offsetY=(ir.top-or.top)*(obj.offsetHeight/Math.max(1,or.height));
+    const srcPts=pts.map(p=>({x:(p.x-offsetX)*scaleX,y:(p.y-offsetY)*scaleY}));
+    const minX=Math.max(0,Math.floor(Math.min(...srcPts.map(p=>p.x)))),minY=Math.max(0,Math.floor(Math.min(...srcPts.map(p=>p.y))));
+    const maxX=Math.min(img.naturalWidth,Math.ceil(Math.max(...srcPts.map(p=>p.x)))),maxY=Math.min(img.naturalHeight,Math.ceil(Math.max(...srcPts.map(p=>p.y))));
+    const sw=maxX-minX,sh=maxY-minY;
+    if(sw>1&&sh>1){
+     const cv=document.createElement('canvas');cv.width=sw;cv.height=sh;
+     try{
+      const ctx=cv.getContext('2d');ctx.beginPath();
+      srcPts.forEach((p,i)=>{const x=p.x-minX,y=p.y-minY;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});
+      ctx.closePath();ctx.clip();ctx.drawImage(img,minX,minY,sw,sh,0,0,sw,sh);
+      img.src=cv.toDataURL('image/png');toast('Freeform image crop applied');
+     }catch(err){console.error(err);toast('Could not crop this image. Try again.')}
+    }else toast('Crop area is too small. Draw a larger shape.');
+   }else toast('Draw a closed shape around the area to keep.');
+   crop.box.remove();crop=null;obj.classList.remove('cropping');
+  }
+ };
+ obj.addEventListener('pointerup',finish);obj.addEventListener('pointercancel',finish);
+ obj.querySelectorAll('.resizeHandle').forEach(h=>h.addEventListener('pointerdown',e=>{
+  if(locked||obj.classList.contains('cropping'))return;e.preventDefault();e.stopPropagation();selectImageObject(obj);
+  const r=obj.getBoundingClientRect();resize={id:e.pointerId,x:e.clientX,y:e.clientY,width:obj.offsetWidth,left:parseFloat(obj.style.left)||0,dir:h.dataset.handle};
+  try{h.setPointerCapture(e.pointerId)}catch(_){ }
+ }));
+ obj.querySelector('.cropOverlay').addEventListener('pointerdown',e=>beginImageCrop(e));
+ obj.querySelector('.objectToolbar').addEventListener('click',e=>{
+  const a=e.target.dataset.action;if(!a)return;e.stopPropagation();
+  if(a==='crop'){
+   const on=!obj.classList.contains('cropping');obj.classList.toggle('cropping',on);
+   obj.querySelector('.cropOverlay').style.display=on?'block':'none';
+   if(on)toast('Draw a freehand lasso around the part of the image you want to keep.');
+  }
+  if(a==='rotate'){if(!img.complete||!img.naturalWidth){toast('Image is still loading');return;}const cv=document.createElement('canvas');cv.width=img.naturalHeight;cv.height=img.naturalWidth;const cx=cv.getContext('2d');cx.translate(cv.width,0);cx.rotate(Math.PI/2);cx.drawImage(img,0,0);img.src=cv.toDataURL('image/png');toast('Image rotated 90°');}
+  if(a==='cut'){imageClipboard=img.src;obj.remove();toast('Image cut');}
+  if(a==='copy'){imageClipboard=img.src;const clone=addImageCard(imageClipboard,'Copied image');clone.style.left=((parseFloat(obj.style.left)||28)+24)+'px';clone.style.top=((parseFloat(obj.style.top)||28)+24)+'px';toast('Image copied');}
+  if(a==='lock'){locked=!locked;obj.classList.toggle('locked',locked);obj.querySelector('[data-action="lock"]').textContent=locked?'Unlock':'Lock';toast(locked?'Image locked':'Image unlocked');}
+  if(a==='delete'){obj.remove();toast('Image deleted');}
+ });
+}
+$('helpBtn').onclick=()=>$('helpModal').classList.remove('hidden');$('closeHelp').onclick=()=>$('helpModal').classList.add('hidden');
+// KURAMA Library: subject folders and study items are stored separately from the editor.
+const defaultFolders=['Microbiology','Medicine','ENT','Ophthalmology','Dermatology','Gynaecology','Surgery','Paediatrics','Orthopaedics','Community Medicine'];
+let libraryData;try{libraryData=JSON.parse(localStorage.getItem('kurama_library_v09')||'null')}catch(e){}
+if(!libraryData)libraryData={folders:defaultFolders.map((name,i)=>({id:'f'+i,name})),items:[],trash:[]};
+if(!Array.isArray(libraryData.trash))libraryData.trash=[];
+let activeFolder='all',activeFilter='all';
+const saveLibrary=()=>localStorage.setItem('kurama_library_v09',JSON.stringify(libraryData));
+let libraryTheme=localStorage.getItem('kurama_library_theme_v23')||'#2868b2';
+function hexSoft(hex){const h=hex.replace('#','');const n=parseInt(h,16);const r=(n>>16)&255,g=(n>>8)&255,b=n&255;const mix=c=>Math.round(c*.12+255*.88);return `rgb(${mix(r)}, ${mix(g)}, ${mix(b)})`;}
+function applyLibraryTheme(color){libraryTheme=color;document.documentElement.style.setProperty('--library-word',color);document.documentElement.style.setProperty('--library-soft',hexSoft(color));localStorage.setItem('kurama_library_theme_v23',color);document.querySelectorAll('.librarySwatches [data-library-theme]').forEach(b=>b.classList.toggle('active',b.dataset.libraryTheme===color));}
+applyLibraryTheme(libraryTheme);
+$('libraryPaletteBtn').onclick=()=>$('libraryPalettePanel').classList.toggle('hidden');$('closeLibraryPalette').onclick=()=>$('libraryPalettePanel').classList.add('hidden');
+document.querySelectorAll('.librarySwatches [data-library-theme]').forEach(b=>b.addEventListener('click',()=>{applyLibraryTheme(b.dataset.libraryTheme);toast('Library colour updated');}));
+let pendingAction=null;
+function renderLibrary(){
+ const folders=$('folderList');folders.innerHTML='';
+ $('trashCount').textContent=libraryData.trash.length;
+ libraryData.folders.forEach(f=>{
+  const row=document.createElement('div');row.className='folderRow';
+  const b=document.createElement('button');b.className='folderItem'+(activeFolder===f.id?' active':'');
+  b.innerHTML='<span>▰</span><span></span><span class="count"></span>';b.children[1].textContent=f.name;b.children[2].textContent=libraryData.items.filter(x=>x.folderId===f.id).length;
+  b.onclick=()=>{activeFolder=f.id;$('libraryTitle').textContent=f.name;renderLibrary()};
+  attachLongPress(b,{kind:'folder',id:f.id,name:f.name});
+  row.append(b);folders.appendChild(row);
+ });
+ document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.filter===activeFilter));
+ let items=activeFolder==='trash'?libraryData.trash.map(entry=>({id:entry.id,name:entry.kind==='folder'?entry.folder.name:entry.item.name,type:entry.kind==='folder'?'folder':entry.item.type,_trash:true,_entry:entry})):libraryData.items.filter(x=>(activeFolder==='all'||x.folderId===activeFolder)&&(activeFilter==='all'||x.type===activeFilter));
+ $('libraryGrid').innerHTML='';$('libraryEmpty').classList.toggle('hidden',items.length>0);
+ items.forEach(item=>{
+  let wrap=document.createElement('div');wrap.className='cardWrap';let b=document.createElement('button');b.className='libraryCard';
+  let thumb=document.createElement('div');thumb.className='cardThumb '+(item.type==='whiteboard'?'whiteboard':'');thumb.textContent=item.type==='folder'?'📁':item.type==='pdf'?'📄':item.type==='whiteboard'?'▦':item.type==='quick'?'📝':'✦';
+  let name=document.createElement('div');name.className='cardName';name.textContent=item.name;let meta=document.createElement('div');meta.className='cardMeta';meta.textContent=item.type==='pdf'?'PDF document':item.type==='whiteboard'?'Whiteboard':item.type==='quick'?'Quick note':'Notebook';b.append(thumb,name,meta);b.onclick=()=>{if(item._trash){showItemActions({kind:'trash',id:item.id,name:item.name,entry:item._entry})}else openLibraryItem(item)};
+  attachLongPress(b,item._trash?{kind:'trash',id:item.id,name:item.name,entry:item._entry}:{kind:'item',id:item.id,name:item.name});wrap.append(b);$('libraryGrid').appendChild(wrap);
+ });
+}
+function attachLongPress(element,target){let timer=null,startX=0,startY=0,fired=false;const clear=()=>{if(timer){clearTimeout(timer);timer=null}};element.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;startX=e.clientX;startY=e.clientY;fired=false;clear();timer=setTimeout(()=>{fired=true;showItemActions(target);},550)});element.addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-startX,e.clientY-startY)>12)clear()});['pointerup','pointercancel','pointerleave'].forEach(ev=>element.addEventListener(ev,clear));element.addEventListener('contextmenu',e=>{e.preventDefault();clear();fired=true;showItemActions(target)});element.addEventListener('click',e=>{if(fired){e.preventDefault();e.stopImmediatePropagation();fired=false}},true)}
+function showItemActions(target){pendingAction=target;$('actionTitle').textContent=target.name;$('actionRename').classList.toggle('hidden',target.kind==='trash');$('actionRestore').classList.toggle('hidden',target.kind!=='trash');$('actionDelete').textContent=target.kind==='trash'?'Delete permanently':'Move to Trash';$('itemActionShade').classList.remove('hidden')}
+$('actionCancel').onclick=()=>{$('itemActionShade').classList.add('hidden');pendingAction=null};
+$('actionRestore').onclick=()=>{if(!pendingAction||pendingAction.kind!=='trash')return;const e=pendingAction.entry;if(e.kind==='folder'){libraryData.folders.push(e.folder);libraryData.items.push(...e.items)}else libraryData.items.push(e.item);libraryData.trash=libraryData.trash.filter(x=>x.id!==e.id);saveLibrary();$('itemActionShade').classList.add('hidden');activeFolder='all';$('libraryTitle').textContent='My Library';renderLibrary();toast('Restored')};
+$('actionRename').onclick=async()=>{if(!pendingAction)return;const target=pendingAction;$('itemActionShade').classList.add('hidden');const name=await askCreateName('Rename','Enter a new name for this '+(target.kind==='folder'?'folder':'item')+'.','New name',target.name);if(name){const list=target.kind==='folder'?libraryData.folders:libraryData.items;const obj=list.find(x=>x.id===target.id);if(obj){obj.name=name;saveLibrary();$('libraryTitle').textContent=activeFolder==='all'?'My Library':(libraryData.folders.find(x=>x.id===activeFolder)?.name||'My Library');renderLibrary();toast('Renamed')}}pendingAction=null};
+$('actionDelete').onclick=()=>{if(!pendingAction)return;const target=pendingAction;$('itemActionShade').classList.add('hidden');$('confirmDeleteTitle').textContent=target.kind==='trash'?'Delete '+target.name+' permanently?':'Move '+target.name+' to Trash?';$('confirmDeleteHint').textContent=target.kind==='trash'?'This cannot be undone.':'You can restore it or permanently delete it from Trash.';deleteTarget=target;$('deleteConfirmYes').textContent=target.kind==='trash'?'Delete permanently':'Move to Trash';$('deleteConfirmShade').classList.remove('hidden')};
+let deleteTarget=null;
+
+let createDialogResolve=null;
+function askCreateName(title,hint,placeholder,initial=''){
+ return new Promise(resolve=>{
+  createDialogResolve=resolve;
+  $('createDialogTitle').textContent=title;$('createDialogHint').textContent=hint;
+  $('createDialogInput').placeholder=placeholder;$('createDialogInput').value=initial;
+  $('createDialogShade').classList.remove('hidden');
+  setTimeout(()=>{$('createDialogInput').focus();$('createDialogInput').select()},60);
+ });
+}
+function closeCreateDialog(value){$('createDialogShade').classList.add('hidden');if(createDialogResolve){createDialogResolve(value);createDialogResolve=null}}
+$('createDialogCancel').onclick=()=>closeCreateDialog(null);
+$('createDialogConfirm').onclick=()=>{let v=$('createDialogInput').value.trim();if(!v){$('createDialogInput').focus();return}closeCreateDialog(v)};
+$('createDialogInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('createDialogConfirm').click();if(e.key==='Escape')closeCreateDialog(null)});
+$('createDialogShade').addEventListener('click',e=>{if(e.target===$('createDialogShade'))closeCreateDialog(null)});
+async function createItem(type){
+ $('createMenu').classList.add('hidden');
+ if(type==='pdf'){$('libraryPdfInput').click();return}
+ if(type==='folder'){
+  let name=await askCreateName('New Folder','Create a subject or study folder.','e.g. Pharmacology');if(!name)return;
+  let f={id:'f'+Date.now(),name};libraryData.folders.push(f);activeFolder=f.id;$('libraryTitle').textContent=f.name;activeFilter='all';saveLibrary();renderLibrary();toast('Folder created');return;
+ }
+ let title=type==='whiteboard'?'New Whiteboard':type==='quick'?'QuickNote':'New Notebook';
+ let name=await askCreateName(title,'Choose a name for this study space.','Enter a name',title);if(!name)return;
+ let item={id:'i'+Date.now(),name,type,folderId:activeFolder==='all'?null:activeFolder,created:Date.now()};libraryData.items.push(item);saveLibrary();renderLibrary();openLibraryItem(item);toast(title+' created');
+}
+function saveCurrentNotebook(){if(!activeLibraryItem)return;try{let data={vectorInk:true,strokes:strokes.map(st=>JSON.parse(JSON.stringify(st))),items:$('noteItems').innerHTML,style:$('paperStyle').value,coverDismissed:$('notebookCover').classList.contains('hidden')};localStorage.setItem('kurama_notebook_'+activeLibraryItem.id,JSON.stringify(data))}catch(e){toast('Could not save this notebook') }}
+function setupNotebookCover(item,dismissed=false){const cover=$('notebookCover');cover.innerHTML='<div class="coverMark">✦</div><div class="coverEyebrow">KURAMA · MEDICAL NOTES</div><div class="coverTitle"></div><div class="coverRule"></div><div class="coverSub">Study • Understand • Remember</div><button class="coverOpen" type="button">Open notebook →</button>';cover.querySelector('.coverTitle').textContent=item?.name||'My Notebook';cover.classList.toggle('hidden',!!dismissed);cover.querySelector('.coverOpen').onclick=()=>{cover.classList.add('hidden');saveCurrentNotebook();$('notesArea').scrollTo({top:0,behavior:'smooth'});toast('Notebook opened · writing starts on page 2')};}
+function loadNotebook(item){let data=null;try{data=JSON.parse(localStorage.getItem('kurama_notebook_'+item.id)||'null')}catch(e){};let c=$('ink'),ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);legacyInkImage=null;strokes=(data?.vectorInk&&Array.isArray(data.strokes))?data.strokes:[];selectedStrokeIds.clear();activeStroke=null;strokeId=strokes.reduce((n,st)=>Math.max(n,parseInt(String(st.id||'').replace('s',''),10)||0),0);$('noteItems').innerHTML='';$('paperStyle').value=data?.style||'plain';$('paper').className='paper '+$('paperStyle').value;setupNotebookCover(item,data?.coverDismissed===true);$('notesArea').scrollTop=0;if(data){$('noteItems').innerHTML=data.items||'';}requestAnimationFrame(()=>{fitCanvas();redrawInk();});}
+function openLibraryItem(item){if(item.type==='folder'){activeFolder=item.id;$('libraryTitle').textContent=item.name;renderLibrary();return}saveCurrentNotebook();activeLibraryItem=item;loadNotebook(item);$('libraryScreen').classList.add('hidden');$('libraryScreen').style.display='none';document.querySelector('.app').classList.remove('hidden');document.querySelector('.app').style.display='flex';document.querySelector('.brand').textContent='KURAMA · '+item.name;$('noteStatus').textContent='Workspace · '+item.name;setTimeout(()=>{layoutPaper();setNotesZoom(1)},80);}
+$('saveBtn').onclick=()=>{saveCurrentNotebook();toast('Notebook saved on this device')};
+let activeLibraryItem=null;
+$('libraryBtn').onclick=()=>{try{$('saveBtn').click()}catch(e){}document.querySelector('.app').classList.add('hidden');$('libraryScreen').style.display='flex';$('libraryScreen').classList.remove('hidden');document.querySelector('.brand').textContent='KURAMA';$('libraryTitle').textContent=activeFolder==='all'?'My Library':(libraryData.folders.find(f=>f.id===activeFolder)?.name||'My Library');renderLibrary()};
+$('createMenuBtn').onclick=()=>{$('createMenu').classList.toggle('hidden')};$('emptyCreate').onclick=()=>{$('createMenu').classList.toggle('hidden')};$('sideAddFolder').onclick=()=>createItem('folder');
+$('createMenu').addEventListener('click',e=>{let b=e.target.closest('[data-create]');if(b)createItem(b.dataset.create)});
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{activeFilter=t.dataset.filter;renderLibrary()});
+$('libraryPdfInput').onchange=e=>{let f=e.target.files&&e.target.files[0];if(!f)return;let item={id:'i'+Date.now(),name:f.name,type:'pdf',folderId:activeFolder==='all'?null:activeFolder,created:Date.now()};libraryData.items.push(item);saveLibrary();renderLibrary();openLibraryItem({id:item.id,name:item.name,type:'notebook'});loadPdf(f);e.target.value=''};
+$('searchLibrary').onclick=()=>{let q=prompt('Search your library');if(q===null)return;let matches=libraryData.items.filter(x=>x.name.toLowerCase().includes(q.toLowerCase()));$('libraryGrid').innerHTML='';matches.forEach(item=>{let b=document.createElement('button');b.className='libraryCard';b.innerHTML='<div class="cardThumb">▤</div>';let n=document.createElement('div');n.className='cardName';n.textContent=item.name;b.appendChild(n);b.onclick=()=>openLibraryItem(item);$('libraryGrid').appendChild(b)});$('libraryEmpty').classList.toggle('hidden',matches.length>0)};
+
+$('trashNav').onclick=()=>{activeFolder='trash';activeFilter='all';$('libraryTitle').textContent='Trash';renderLibrary()};
+$('settingsBtn').onclick=()=>{$('settingsStatus').textContent='Folders: '+libraryData.folders.length+' · Study items: '+libraryData.items.length+' · Trash: '+libraryData.trash.length+'. Stored locally in this browser.';$('settingsShade').classList.remove('hidden')};
+$('settingsClose').onclick=()=> $('settingsShade').classList.add('hidden');
+$('settingsSave').onclick=()=>{saveLibrary();if(activeLibraryItem)saveCurrentNotebook();$('settingsStatus').textContent='Library and current notebook saved on this device.';toast('Saved')};
+$('settingsExport').onclick=()=>{const payload={app:'KURAMA',version:'4.3',library:libraryData,libraryTheme,notebooks:{}};libraryData.items.forEach(it=>{const v=localStorage.getItem('kurama_notebook_'+it.id);if(v)payload.notebooks[it.id]=JSON.parse(v)});const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='KURAMA_backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('settingsStatus').textContent='Backup exported. Keep the JSON file somewhere safe.'};
+$('settingsImport').onclick=()=> $('settingsImportFile').click();
+$('settingsImportFile').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{const data=JSON.parse(await f.text());const lib=data.library||data;if(!Array.isArray(lib.folders)||!Array.isArray(lib.items))throw new Error('Invalid backup');libraryData=lib;saveLibrary();if(data.notebooks)Object.entries(data.notebooks).forEach(([id,v])=>localStorage.setItem('kurama_notebook_'+id,JSON.stringify(v)));if(data.libraryTheme)applyLibraryTheme(data.libraryTheme);activeFolder='all';activeFilter='all';$('libraryTitle').textContent='My Library';renderLibrary();$('settingsStatus').textContent='Backup imported successfully.';toast('Backup imported')}catch(err){$('settingsStatus').textContent='Could not import: choose a KURAMA JSON backup.'}e.target.value=''};
+$('deleteConfirmNo').onclick=()=>{$('deleteConfirmShade').classList.add('hidden');deleteTarget=null};
+$('deleteConfirmYes').onclick=()=>{if(!deleteTarget)return;const t=deleteTarget;if(t.kind==='trash'){const e=t.entry;if(e.kind==='folder')e.items.forEach(it=>localStorage.removeItem('kurama_notebook_'+it.id));else if(e.kind==='item')localStorage.removeItem('kurama_notebook_'+e.item.id);libraryData.trash=libraryData.trash.filter(x=>x.id!==e.id);toast('Permanently deleted')}else if(t.kind==='folder'){const folder=libraryData.folders.find(f=>f.id===t.id);const childItems=libraryData.items.filter(it=>it.folderId===t.id);libraryData.trash.push({id:'t'+Date.now(),kind:'folder',folder:{...folder},items:childItems.map(it=>({...it})),deletedAt:Date.now()});libraryData.items=libraryData.items.filter(it=>it.folderId!==t.id);libraryData.folders=libraryData.folders.filter(f=>f.id!==t.id);if(activeFolder===t.id)activeFolder='all';toast('Moved to Trash')}else{const item=libraryData.items.find(it=>it.id===t.id);if(item){libraryData.trash.push({id:'t'+Date.now(),kind:'item',item:{...item},deletedAt:Date.now()});libraryData.items=libraryData.items.filter(it=>it.id!==t.id)}toast('Moved to Trash')}saveLibrary();$('deleteConfirmShade').classList.add('hidden');deleteTarget=null;$('libraryTitle').textContent=activeFolder==='trash'?'Trash':activeFolder==='all'?'My Library':(libraryData.folders.find(f=>f.id===activeFolder)?.name||'My Library');renderLibrary()};
+$('settingsShade').addEventListener('click',e=>{if(e.target===$('settingsShade'))$('settingsShade').classList.add('hidden')});
+$('itemActionShade').addEventListener('click',e=>{if(e.target===$('itemActionShade'))$('actionCancel').click()});
+$('deleteConfirmShade').addEventListener('click',e=>{if(e.target===$('deleteConfirmShade'))$('deleteConfirmNo').click()});
+
+/* Always-visible two-axis workspace position controls */
+function updateWorkspaceScrollbars(){
+ const area=$('notesArea'),pane=$('notesPane'),vt=$('notesVerticalTrack'),ht=$('notesHorizontalTrack');
+ if(!area||!pane||!vt||!ht)return;
+ const ar=area.getBoundingClientRect(),pr=pane.getBoundingClientRect();
+ const vLen=Math.max(36,area.clientHeight-28),hLen=Math.max(36,area.clientWidth-28);
+ Object.assign(vt.style,{top:(ar.top-pr.top+6)+'px',right:'5px',height:vLen+'px'});
+ Object.assign(ht.style,{left:(ar.left-pr.left+6)+'px',top:(ar.top-pr.top+area.clientHeight-13)+'px',width:hLen+'px'});
+ const vMax=Math.max(0,area.scrollHeight-area.clientHeight),hMax=Math.max(0,area.scrollWidth-area.clientWidth);
+ const vThumb=Math.max(42,Math.min(vLen,vLen*area.clientHeight/Math.max(area.clientHeight,area.scrollHeight)));
+ const hThumb=Math.max(42,Math.min(hLen,hLen*area.clientWidth/Math.max(area.clientWidth,area.scrollWidth)));
+ const vTravel=Math.max(0,vLen-vThumb),hTravel=Math.max(0,hLen-hThumb);
+ Object.assign($('notesVerticalThumb').style,{left:'3px',width:'4px',height:vThumb+'px',top:(vMax?area.scrollTop/vMax*vTravel:0)+'px'});
+ Object.assign($('notesHorizontalThumb').style,{top:'3px',height:'4px',width:hThumb+'px',left:(hMax?area.scrollLeft/hMax*hTravel:0)+'px'});
+}
+function bindWorkspaceScrollAxis(trackId,thumbId,axis){
+ const track=$(trackId),thumb=$(thumbId),area=$('notesArea');let drag=null;
+ const getMetrics=()=>axis==='y'?{scroll:area.scrollTop,max:Math.max(0,area.scrollHeight-area.clientHeight),track:track.clientHeight,thumb:thumb.offsetHeight}:{scroll:area.scrollLeft,max:Math.max(0,area.scrollWidth-area.clientWidth),track:track.clientWidth,thumb:thumb.offsetWidth};
+ thumb.addEventListener('pointerdown',e=>{const m=getMetrics();drag={id:e.pointerId,start:axis==='y'?e.clientY:e.clientX,scroll:m.scroll,metrics:m};e.preventDefault();e.stopPropagation();try{thumb.setPointerCapture(e.pointerId)}catch(_){}});
+ thumb.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const delta=(axis==='y'?e.clientY:e.clientX)-drag.start;const travel=Math.max(1,drag.metrics.track-drag.metrics.thumb);const next=drag.scroll+delta/travel*drag.metrics.max;if(axis==='y')area.scrollTop=next;else area.scrollLeft=next;e.preventDefault();});
+ const end=e=>{if(drag&&drag.id===e.pointerId)drag=null};thumb.addEventListener('pointerup',end);thumb.addEventListener('pointercancel',end);
+ track.addEventListener('pointerdown',e=>{if(e.target===thumb)return;const r=track.getBoundingClientRect(),m=getMetrics(),pos=axis==='y'?e.clientY-r.top:e.clientX-r.left,ratio=Math.max(0,Math.min(1,pos/Math.max(1,axis==='y'?r.height:r.width)));if(axis==='y')area.scrollTop=ratio*m.max;else area.scrollLeft=ratio*m.max;e.preventDefault();});
+}
+bindWorkspaceScrollAxis('notesVerticalTrack','notesVerticalThumb','y');
+bindWorkspaceScrollAxis('notesHorizontalTrack','notesHorizontalThumb','x');
+$('notesArea').addEventListener('scroll',updateWorkspaceScrollbars,{passive:true});
+window.addEventListener('resize',()=>{layoutPaper();updateWorkspaceScrollbars()});
+setTimeout(updateWorkspaceScrollbars,180);
+
+renderLibrary();
+
+renderLibrary();
+// KURAMA modes: focus is for creating; study is for reading.
+const modeClasses=['focus-pdf','focus-notes','study-pdf','study-notes','focus-mode','study-mode'];
+function enterKuramaMode(kind){
+  document.body.classList.remove(...modeClasses);
+  const target=window.confirm(kind==='focus'?'Focus Mode: choose OK for Notes, Cancel for PDF.':'Study Mode: choose OK for Notes, Cancel for PDF.');
+  document.body.classList.add(kind+'-'+(target?'notes':'pdf'),kind+'-mode');
+  $('focusModeBtn').classList.toggle('mode-active',kind==='focus');
+  $('studyModeBtn').classList.toggle('mode-active',kind==='study');
+  if(kind==='focus') $('tools').style.display='';
+  if(kind==='study') $('tools').style.display='none';
+}
+function exitKuramaMode(){
+  document.body.classList.remove(...modeClasses);
+  $('focusModeBtn').classList.remove('mode-active');$('studyModeBtn').classList.remove('mode-active');
+  $('tools').style.display='';
+}
+$('focusModeBtn').addEventListener('click',()=>enterKuramaMode('focus'));
+$('studyModeBtn').addEventListener('click',()=>enterKuramaMode('study'));
+$('exitKuramaMode').addEventListener('click',exitKuramaMode);
+$('lockKuramaScreen').addEventListener('click',()=>$('kuramaLockShade').classList.add('visible'));
+$('unlockKuramaScreen').addEventListener('click',()=>$('kuramaLockShade').classList.remove('visible'));
+// Drag the floating toolbox by holding its quick-tools strip.
+(()=>{const dock=$('tools'),handle=dock.querySelector('.penQuick');let hold=null,moved=false;
+handle.addEventListener('pointerdown',e=>{if(!document.body.classList.contains('focus-mode')||e.target.closest('button'))return;hold={x:e.clientX,y:e.clientY,left:dock.getBoundingClientRect().left,top:dock.getBoundingClientRect().top,id:e.pointerId};moved=false;handle.setPointerCapture(e.pointerId)});
+handle.addEventListener('pointermove',e=>{if(!hold||e.pointerId!==hold.id)return;const dx=e.clientX-hold.x,dy=e.clientY-hold.y;if(Math.abs(dx)+Math.abs(dy)>5)moved=true;if(moved){dock.style.left=Math.max(4,Math.min(innerWidth-dock.offsetWidth-4,hold.left+dx))+'px';dock.style.top=Math.max(58,Math.min(innerHeight-dock.offsetHeight-4,hold.top+dy))+'px'}});
+const end=()=>{hold=null};handle.addEventListener('pointerup',end);handle.addEventListener('pointercancel',end);
+})();
+})();
+</script>
+<script>
+(()=> {
+ const bar=document.getElementById('tools'),grip=document.getElementById('toolboxGrip');
+ if(!bar||!grip)return;
+ let active=false,pointer=null,dx=0,dy=0;
+ const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+ grip.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='mouse'&&e.button!==0)return;
+  const r=bar.getBoundingClientRect();
+  active=true;pointer=e.pointerId;dx=e.clientX-r.left;dy=e.clientY-r.top;
+  bar.style.transform='none';bar.style.left=r.left+'px';bar.style.top=r.top+'px';
+  try{grip.setPointerCapture(pointer)}catch(_){}
+  e.preventDefault();
+ });
+ grip.addEventListener('pointermove',e=>{
+  if(!active||e.pointerId!==pointer)return;
+  const r=bar.getBoundingClientRect();
+  const x=clamp(e.clientX-dx,4,window.innerWidth-r.width-4);
+  const y=clamp(e.clientY-dy,4,window.innerHeight-r.height-4);
+  bar.style.left=x+'px';bar.style.top=y+'px';
+ });
+ const stop=e=>{if(active&&(e.pointerId===undefined||e.pointerId===pointer)){active=false;pointer=null;}};
+ grip.addEventListener('pointerup',stop);grip.addEventListener('pointercancel',stop);
+ window.addEventListener('resize',()=>{
+  const r=bar.getBoundingClientRect();
+  bar.style.left=clamp(r.left,4,window.innerWidth-r.width-4)+'px';
+  bar.style.top=clamp(r.top,4,window.innerHeight-r.height-4)+'px';
+ });
+})();
+</script>
+<script>
+document.getElementById('arrangeImageBtn')?.addEventListener('click',()=>{
+ document.getElementById('noteItems')?.classList.toggle('arranging-images',document.getElementById('arrangeImageBtn').getAttribute('aria-pressed')==='true');
+});
+</script>
+</body></html>
