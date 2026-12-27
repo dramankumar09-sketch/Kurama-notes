@@ -414,6 +414,28 @@ body{background:#fff8f3}
 </style>
 <link rel="icon" type="image/png" sizes="180x180" href="./apple-touch-icon.png?v=7">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=7">
+<script>
+(function(){
+ function report(message,detail){
+  const show=function(){
+   let box=document.getElementById('kuramaRuntimeDiagnostic');
+   if(!box){
+    box=document.createElement('div');box.id='kuramaRuntimeDiagnostic';
+    box.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#fff4e5;color:#603b00;border:1px solid #edc47d;border-radius:12px;padding:11px 14px;font:13px -apple-system,BlinkMacSystemFont,sans-serif;box-shadow:0 4px 20px #0002;max-height:28vh;overflow:auto';
+    document.body.appendChild(box);
+   }
+   box.innerHTML='';
+   const title=document.createElement('strong');title.textContent='KURAMA startup warning';box.appendChild(title);
+   const line=document.createElement('div');line.style.marginTop='5px';line.textContent='A feature failed to start. Your saved notebooks have not been deleted.';box.appendChild(line);
+   const info=document.createElement('code');info.style.cssText='display:block;margin-top:6px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px';info.textContent=String(message||'Unknown error')+(detail?' · '+detail:'');box.appendChild(info);
+  };
+  if(document.body)show();else document.addEventListener('DOMContentLoaded',show,{once:true});
+ }
+ window.addEventListener('error',function(event){report(event.message||event.error,event.filename?event.filename+':'+event.lineno+':'+event.colno:'')});
+ window.addEventListener('unhandledrejection',function(event){report(event.reason&&event.reason.message||event.reason,'Unhandled promise')});
+ window.__KURAMA_REPORT_STARTUP_ERROR=report;
+})();
+</script>
 </head>
 <body>
 <div id="libraryScreen" class="libraryScreen">
@@ -1336,6 +1358,8 @@ $('settingsShade').addEventListener('click',e=>{if(e.target===$('settingsShade')
 $('itemActionShade').addEventListener('click',e=>{if(e.target===$('itemActionShade'))$('actionCancel').click()});
 $('deleteConfirmShade').addEventListener('click',e=>{if(e.target===$('deleteConfirmShade'))$('deleteConfirmNo').click()});
 
+const __kuramaBaseRenderLibrary=renderLibrary;
+try{
 // ===== KURAMA 1.9 library selection and notebook designer =====
 let librarySelectionMode=false;
 const selectedLibraryItems=new Set();
@@ -1874,14 +1898,15 @@ loadNotebook=function(item){beforeFocusLoad(item);$('paper').style.backgroundCol
 updatePenRack();updateFocusZoomUI();updateFocusPageIndicator();
 
 renderLibrary();
+}catch(__kuramaStartupError){
+ console.error('KURAMA optional editor tools failed to initialise',__kuramaStartupError);
+ window.__KURAMA_REPORT_STARTUP_ERROR?.(__kuramaStartupError&&__kuramaStartupError.stack||__kuramaStartupError,'Optional tools; basic library recovery is active');
+ try{__kuramaBaseRenderLibrary()}catch(__kuramaBaseError){console.error('KURAMA base library failed',__kuramaBaseError);window.__KURAMA_REPORT_STARTUP_ERROR?.(__kuramaBaseError&&__kuramaBaseError.stack||__kuramaBaseError,'Base library')}
+ }
 })();
 </script>
 
-<script type="module">
-import { getStroke } from "https://cdn.jsdelivr.net/npm/perfect-freehand@1.2.3/+esm";
-window.kuramaGetStroke = getStroke;
-window.dispatchEvent(new Event("kurama-freehand-ready"));
-</script>
+<!-- Optional remote freehand renderer disabled during startup recovery; SVG pen paths remain available. -->
 
 <script>
 /* KURAMA offline app: register the service worker on the app page. */
