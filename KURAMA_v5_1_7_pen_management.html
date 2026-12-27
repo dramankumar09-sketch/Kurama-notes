@@ -1950,20 +1950,7 @@ document.getElementById('nsCreate').onclick=()=>{const name=document.getElementB
  rail.addEventListener('pointerup',()=>{if(!active)return;clear();save()},true);
  rail.addEventListener('pointercancel',clear,true);
  rail.addEventListener('contextmenu',e=>{if(e.target.closest('.quickPen'))e.preventDefault()});
- // Make add-menu choices unlimited; remove an earlier hidden instance if re-added.
- const panel=document.getElementById('kuramaPenAddPanel');
- if(panel)panel.addEventListener('click',e=>{
-   const choice=e.target.closest('[data-add-pen]');if(!choice)return;
-   const type=choice.dataset.addPen;
-   const candidates=[...rail.querySelectorAll('.quickPen')].filter(b=>b.dataset.quickPen===type);
-   const id='custom_'+Date.now()+'_'+Math.random().toString(36).slice(2,8);
-   hidden=hidden.filter(k=>!k.startsWith('builtin:'+type));
-   const b=document.createElement('button');b.type='button';b.className='quickPen customPenQuick';b.dataset.quickPen=type;b.dataset.customPenId=id;b.title=type+' '+(candidates.length+1);b.setAttribute('aria-label',b.title);b.style.setProperty('--pen-color','#2868b2');
-   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','nib-art');svg.setAttribute('viewBox','0 0 40 86');svg.setAttribute('aria-hidden','true');
-   const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d','M20 2 L30 20 L29 68 Q20 73 11 68 L10 20 Z');path.setAttribute('fill','url(#none)');path.setAttribute('stroke','#9aa7b6');path.setAttribute('stroke-width','1');svg.appendChild(path);b.appendChild(svg);rail.appendChild(b);addDelete(b);
-   try{const arr=read('kurama_custom_pens_v51',[]);arr.push({id,type,name:type+' '+(arr.length+1)});localStorage.setItem('kurama_custom_pens_v51',JSON.stringify(arr))}catch(_){}
-   save();panel.classList.add('hidden');window.__kuramaChooseTool?.(type,id);
- });
+
  sortRail();
 })();
 </script>
