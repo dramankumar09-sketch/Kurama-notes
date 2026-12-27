@@ -1628,6 +1628,7 @@ document.getElementById('nsCreate').onclick=()=>{const name=document.getElementB
    el('path',{d:'M'+(left+4)+' 27 L'+(left+4)+' 60',stroke:'#ffffff','stroke-width':'1.5','stroke-linecap':'round','opacity':'.58'},svg);
    if(type==='highlighter')el('path',{d:'M'+(left-1)+' 19 L'+(right+1)+' 19 L'+(right+1)+' 28 L'+(left-1)+' 28 Z',fill:color,opacity:'.92'},svg);
   }
+  if(!['eraser','lasso','laser','pencil'].includes(type))el('path',{d:'M9 49 L31 49 L31 53 L9 53 Z',fill:color},svg);
   button.insertBefore(svg,button.firstChild);
  }
  function paintAll(){rail.querySelectorAll('.quickPen').forEach(renderNib)}
