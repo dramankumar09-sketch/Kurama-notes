@@ -114,7 +114,7 @@ body.study-mode .top{display:none}
 
 /* KURAMA 3.1: real two-axis scrolling, stable zoom geometry and accessible scroll handles */
 .notesPane{position:relative}
-#notesArea{position:relative;overflow:auto!important;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#8b9db2 #edf1f6}
+#notesArea{position:relative;overflow:auto!important;touch-action:pan-y pinch-zoom;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#8b9db2 #edf1f6}
 #paperStage{transform:none!important;transform-origin:top left;position:relative;overflow:visible}
 #paper{transform-origin:top left;will-change:transform}
 .workspaceScrollbars{position:absolute;inset:0;pointer-events:none;z-index:42}
@@ -336,7 +336,21 @@ body.study-mode .top{display:none}
 @media(max-width:700px){.penSettingsPanel{right:4px;bottom:calc(100% + 8px);width:min(360px,calc(100vw - 18px));padding:12px;border-radius:20px}}
 
 </style>
-</head>
+<style>
+.notebookSetupShade{position:fixed;inset:0;z-index:1200;background:#10182766;display:flex;align-items:center;justify-content:center;padding:14px}
+.notebookSetup{width:min(850px,100%);max-height:94vh;overflow:auto;background:#fff;border-radius:30px;padding:18px 20px 24px;box-shadow:0 22px 70px #0003;color:#171a20}
+.nsTop{display:flex;align-items:center;justify-content:space-between;gap:12px}.nsTop h2{font-size:21px;margin:0;font-weight:850}.nsTop button{border:1px solid #dce2ea;border-radius:28px;padding:11px 18px;background:#fff;font-weight:800}.nsTop .nsCreate{background:#2868b2;color:#fff;border-color:#2868b2}
+.nsConfig{display:grid;grid-template-columns:190px 1fr;gap:22px;padding:18px 0;border-bottom:1px solid #e7ebf0}
+.nsPreview{background:#f1f3f5;border-radius:22px;padding:15px;display:flex;flex-direction:column;align-items:center;gap:10px;font-weight:750}
+.nsCoverPreview{width:126px;height:178px;border-radius:14px;box-shadow:0 4px 14px #0002;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:20px 9px;text-align:center;background:linear-gradient(135deg,#ff9b18 0 25%,#ff806e 25% 50%,#b7dff7 50% 72%,#efc8cb 72%);color:#24466c}
+.nsCoverPreview small{font-size:8px;letter-spacing:1px}.nsCoverPreview b{font-size:15px}
+.nsSettings{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}.nsSettings label{border-radius:18px;background:#f7f8fa;padding:12px;font-weight:750;display:flex;align-items:center;justify-content:space-between;gap:10px}.nsSettings input,.nsSettings select{min-width:0;max-width:62%;border:0;background:transparent;font-size:15px;font-weight:650;color:#555}.nsSettings label:first-child{grid-column:1/-1}
+.nsChoices{padding:14px 0 4px}.nsChoices h3{font-size:17px;margin:0 0 12px}.nsCoverChoices,.nsTemplateChoices{display:flex;gap:16px;overflow-x:auto;padding:2px 3px 12px;scrollbar-width:thin}
+.nsChoice{flex:0 0 132px;border:2px solid transparent;background:transparent;border-radius:14px;padding:7px;color:#333;font-weight:700}.nsChoice.active{border-color:#2868b2;background:#eef5ff}.nsChoice .sample{height:150px;border-radius:10px;display:block;box-shadow:0 2px 8px #0002;margin-bottom:8px}
+.nsTemplateChoices .nsChoice{flex-basis:145px}.nsTemplateChoices .sample{height:180px;background-color:#fff;border:1px solid #ddd}.sample.rule{background-image:repeating-linear-gradient(to bottom,transparent 0 11px,#cbd0d5 12px)}.sample.grid{background-image:linear-gradient(#d6d6d6 1px,transparent 1px),linear-gradient(90deg,#d6d6d6 1px,transparent 1px);background-size:9px 9px}.sample.dot{background-image:radial-gradient(#c6cbd0 1px,transparent 1px);background-size:9px 9px}
+.nsColors{display:flex;align-items:center;gap:13px;padding-top:12px;font-weight:700}.nsColors button{width:27px;height:27px;border-radius:50%;border:1px solid #ccd3dc}
+@media(max-width:600px){.notebookSetup{padding:14px;border-radius:22px}.nsConfig{grid-template-columns:115px 1fr;gap:10px}.nsCoverPreview{width:92px;height:132px}.nsSettings{grid-template-columns:1fr}.nsSettings label:first-child{grid-column:auto}.nsChoice{flex-basis:105px}.nsChoice .sample{height:125px}}
+</style></head>
 <body>
 <div id="libraryScreen" class="libraryScreen">
   <aside class="librarySidebar">
@@ -357,6 +371,18 @@ body.study-mode .top{display:none}
     <button data-create="quick">▤　QuickNote</button><button data-create="notebook">▱　New Notebook</button><button data-create="whiteboard">▦　New Whiteboard</button><button data-create="folder">▣　New Folder</button><div class="menuRule"></div><button data-create="pdf">⇩　Import PDF</button>
   </div>
   <input id="libraryPdfInput" type="file" accept="application/pdf,.pdf" hidden>
+<div id="notebookSetupShade" class="notebookSetupShade hidden" role="dialog" aria-modal="true" aria-labelledby="notebookSetupTitle">
+ <div class="notebookSetup">
+  <div class="nsTop"><button id="nsCancel" type="button">Cancel</button><h2 id="notebookSetupTitle">New Notebook</h2><button id="nsCreate" class="nsCreate" type="button">Create</button></div>
+  <div class="nsConfig">
+   <div class="nsPreview"><div id="nsCoverPreview" class="nsCoverPreview"><b id="nsPreviewTitle">MY NOTEBOOK</b><small>KURAMA · MEDICAL NOTES</small></div><span id="nsCoverLabel">Simple 5 · Cover</span></div>
+   <div class="nsSettings"><label>Title<input id="nsTitle" maxlength="70" placeholder="Untitled Notebook"></label><label class="nsToggle">Cover <input id="nsCoverOn" type="checkbox" checked></label><label>Direction<select id="nsDirection"><option>Vertical</option><option>Horizontal</option></select></label><label>Size<select id="nsSize"><option>A4</option><option>A5</option><option>Letter</option></select></label></div>
+  </div>
+  <div class="nsChoices"><h3>Cover designs</h3><div class="nsCoverChoices" id="nsCoverChoices"></div></div>
+  <div class="nsChoices nsPaperChoices"><h3>Paper template</h3><div class="nsTemplateChoices" id="nsTemplateChoices"></div></div>
+  <div class="nsColors"><span>Paper Color</span><button data-paper="#ffffff" style="background:#fff" aria-label="White"></button><button data-paper="#fffdf0" style="background:#fffdf0" aria-label="Cream"></button><button data-paper="#222222" style="background:#222" aria-label="Black"></button><button data-paper="#dff1ff" style="background:#dff1ff" aria-label="Blue"></button><button data-paper="#fce7f3" style="background:#fce7f3" aria-label="Pink"></button></div>
+ </div>
+</div>
   <div id="createDialogShade" class="createDialogShade hidden" role="dialog" aria-modal="true" aria-labelledby="createDialogTitle">
     <div class="createDialog"><h2 id="createDialogTitle">Create</h2><p id="createDialogHint">Give your item a name.</p>
       <input id="createDialogInput" type="text" autocomplete="off" maxlength="80" placeholder="Enter a name">
@@ -1222,12 +1248,15 @@ async function createItem(type){
   let f={id:'f'+Date.now(),name};libraryData.folders.push(f);activeFolder=f.id;$('libraryTitle').textContent=f.name;activeFilter='all';saveLibrary();renderLibrary();toast('Folder created');return;
  }
  let title=type==='whiteboard'?'New Whiteboard':type==='quick'?'QuickNote':'New Notebook';
- let name=await askCreateName(title,'Choose a name for this study space.','Enter a name',title);if(!name)return;
- let item={id:'i'+Date.now(),name,type,folderId:activeFolder==='all'?null:activeFolder,created:Date.now()};libraryData.items.push(item);saveLibrary();renderLibrary();openLibraryItem(item);toast(title+' created');
+ let settings={};
+ if(type==='notebook'){settings=await openNotebookSetup();if(!settings)return;}
+ else {let name=await askCreateName(title,'Choose a name for this study space.','Enter a name',title);if(!name)return;settings.name=name;}
+ let item={id:'i'+Date.now(),name:settings.name||title,type,folderId:activeFolder==='all'?null:activeFolder,created:Date.now(),...settings};
+ libraryData.items.push(item);saveLibrary();renderLibrary();openLibraryItem(item);toast(title+' created');
 }
-function saveCurrentNotebook(){if(!activeLibraryItem)return;try{let data={vectorInk:true,strokes:strokes.map(st=>JSON.parse(JSON.stringify(st))),items:$('noteItems').innerHTML,style:$('paperStyle').value,coverDismissed:$('notebookCover').classList.contains('hidden'),pageCount:notebookPageCount};localStorage.setItem('kurama_notebook_'+activeLibraryItem.id,JSON.stringify(data))}catch(e){toast('Could not save this notebook') }}
-function setupNotebookCover(item,dismissed=false){const cover=$('notebookCover');cover.innerHTML='<div class="coverMark">✦</div><div class="coverEyebrow">KURAMA · MEDICAL NOTES</div><div class="coverTitle"></div><div class="coverRule"></div><div class="coverSub">Study • Understand • Remember</div><div class="coverSub coverNotebookName">'+(item?.name||'My Notebook')+'</div>';cover.querySelector('.coverTitle').textContent=item?.name||'My Notebook';cover.classList.remove('hidden');cover.setAttribute('aria-label','Notebook cover page');}
-function loadNotebook(item){let data=null;try{data=JSON.parse(localStorage.getItem('kurama_notebook_'+item.id)||'null')}catch(e){};notebookPageCount=Math.max(2,Number(data?.pageCount)||2);let c=$('ink'),ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);legacyInkImage=null;strokes=(data?.vectorInk&&Array.isArray(data.strokes))?data.strokes:[];selectedStrokeIds.clear();activeStroke=null;strokeId=strokes.reduce((n,st)=>Math.max(n,parseInt(String(st.id||'').replace('s',''),10)||0),0);$('noteItems').innerHTML='';$('paperStyle').value=data?.style||'plain';$('paper').className='paper '+$('paperStyle').value;setupNotebookCover(item,data?.coverDismissed===true);$('notesArea').scrollTop=0;if(data){$('noteItems').innerHTML=data.items||'';}requestAnimationFrame(()=>{fitCanvas();redrawInk();});}
+function saveCurrentNotebook(){if(!activeLibraryItem)return;try{let data={vectorInk:true,strokes:strokes.map(st=>JSON.parse(JSON.stringify(st))),items:$('noteItems').innerHTML,style:$('paperStyle').value,paperColor:activeLibraryItem.paperColor||'#ffffff',coverDismissed:$('notebookCover').classList.contains('hidden'),pageCount:notebookPageCount};localStorage.setItem('kurama_notebook_'+activeLibraryItem.id,JSON.stringify(data))}catch(e){toast('Could not save this notebook') }}
+function setupNotebookCover(item,dismissed=false){const cover=$('notebookCover');cover.innerHTML='<div class="coverMark">✦</div><div class="coverEyebrow">KURAMA · MEDICAL NOTES</div><div class="coverTitle"></div><div class="coverRule"></div><div class="coverSub">Study • Understand • Remember</div><div class="coverSub coverNotebookName">'+(item?.name||'My Notebook')+'</div>';cover.querySelector('.coverTitle').textContent=item?.name||'My Notebook';cover.classList.remove('hidden');cover.setAttribute('aria-label','Notebook cover page');if(item?.coverEnabled===false)cover.classList.add('hidden');else cover.classList.remove('hidden');if(item?.coverTemplate!==undefined){const palettes=['linear-gradient(135deg,#b8a087,#b8a087)','linear-gradient(90deg,#ffc7b4 0 88%,#eaa58e 88%)','linear-gradient(135deg,#d99b82,#ffc8b5)','radial-gradient(#d85b75 1px,transparent 2px),#ffd0c0','linear-gradient(135deg,#ff9b18 0 25%,#ff806e 25% 50%,#b7dff7 50% 72%,#efc8cb 72%)','linear-gradient(135deg,#ffd1bf,#f6a98f)','linear-gradient(135deg,#f8c6b6 25%,#ee526b 25% 40%,#263f60 60%,#f8c6b6 72%)','linear-gradient(180deg,#f2f2f2 0 30%,#f5a78b 30%)'];cover.style.background=palettes[item.coverTemplate]||palettes[4];}}
+function loadNotebook(item){let data=null;try{data=JSON.parse(localStorage.getItem('kurama_notebook_'+item.id)||'null')}catch(e){};notebookPageCount=Math.max(2,Number(data?.pageCount)||2);let c=$('ink'),ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);legacyInkImage=null;strokes=(data?.vectorInk&&Array.isArray(data.strokes))?data.strokes:[];selectedStrokeIds.clear();activeStroke=null;strokeId=strokes.reduce((n,st)=>Math.max(n,parseInt(String(st.id||'').replace('s',''),10)||0),0);$('noteItems').innerHTML='';$('paperStyle').value=data?.style||'plain';$('paper').className='paper '+$('paperStyle').value;setupNotebookCover(item,data?.coverDismissed===true);$('paper').style.background=item.paperColor||'#ffffff';$('notesArea').scrollTop=0;if(data){$('noteItems').innerHTML=data.items||'';}requestAnimationFrame(()=>{fitCanvas();redrawInk();});}
 function openLibraryItem(item){if(item.type==='folder'){activeFolder=item.id;$('libraryTitle').textContent=item.name;renderLibrary();return}saveCurrentNotebook();activeLibraryItem=item;loadNotebook(item);$('libraryScreen').classList.add('hidden');$('libraryScreen').style.display='none';document.querySelector('.app').classList.remove('hidden');document.querySelector('.app').style.display='flex';document.querySelector('.brand').textContent='KURAMA · '+item.name;$('noteStatus').textContent='Workspace · '+item.name;setTimeout(()=>{layoutPaper();setNotesZoom(1,0,0);$('notesArea').scrollTop=0},80);}
 $('saveBtn').onclick=()=>{saveCurrentNotebook();toast('Notebook saved on this device')};
 let activeLibraryItem=null;
@@ -1347,4 +1376,23 @@ document.getElementById('arrangeImageBtn')?.addEventListener('click',()=>{
  document.getElementById('noteItems')?.classList.toggle('arranging-images',document.getElementById('arrangeImageBtn').getAttribute('aria-pressed')==='true');
 });
 </script>
-</body></html>
+<script>
+(function(){
+const covers=[
+ ['Simple 1','linear-gradient(135deg,#b8a087 0 100%)'],['Simple 2','linear-gradient(90deg,#ffc7b4 0 88%,#eaa58e 88%)'],['Simple 3','radial-gradient(ellipse at 25% 25%,#d99b82 0 22%,transparent 23%),radial-gradient(ellipse at 75% 70%,#d99b82 0 20%,transparent 21%),#ffc8b5'],['Simple 4','radial-gradient(#d85b75 1px,transparent 2px),#ffd0c0'],['Simple 5','linear-gradient(135deg,#ff9b18 0 25%,#ff806e 25% 50%,#b7dff7 50% 72%,#efc8cb 72%)'],['Simple 6','linear-gradient(135deg,#ffd1bf,#f6a98f)'],['Simple 7','linear-gradient(135deg,#f8c6b6 25%,#ee526b 25% 40%,#f8c6b6 40% 60%,#263f60 60% 72%,#f8c6b6 72%)'],['Simple 8','linear-gradient(180deg,#f2f2f2 0 30%,#f5a78b 30%)']];
+let selectedCover=4,selectedTemplate='plain',paperColor='#ffffff',resolveSetup=null;
+function renderChoices(){
+ const cc=document.getElementById('nsCoverChoices'),tc=document.getElementById('nsTemplateChoices');if(!cc||!tc)return;
+ cc.innerHTML=covers.map((c,i)=>'<button type="button" class="nsChoice '+(i===selectedCover?'active':'')+'" data-cover="'+i+'"><span class="sample" style="background:'+c[1]+'"></span>'+c[0]+'</button>').join('');
+ const templates=[['plain','Plain'],['rule','Rule'],['grid','Grid'],['dot','Dot']];
+ tc.innerHTML=templates.map(t=>'<button type="button" class="nsChoice '+(t[0]===selectedTemplate?'active':'')+'" data-template="'+t[0]+'"><span class="sample '+t[0]+'"></span>'+t[1]+'</button>').join('');
+ const p=document.getElementById('nsCoverPreview');p.style.background=covers[selectedCover][1];document.getElementById('nsCoverLabel').textContent=covers[selectedCover][0]+' · Cover';document.getElementById('nsPreviewTitle').textContent=(document.getElementById('nsTitle').value||'MY NOTEBOOK').toUpperCase();
+}
+window.openNotebookSetup=function(){return new Promise(resolve=>{resolveSetup=resolve;selectedCover=4;selectedTemplate='plain';paperColor='#ffffff';document.getElementById('nsTitle').value='';document.getElementById('nsCoverOn').checked=true;document.getElementById('nsDirection').value='Vertical';document.getElementById('nsSize').value='A4';renderChoices();document.getElementById('notebookSetupShade').classList.remove('hidden');});};
+function finish(value){document.getElementById('notebookSetupShade').classList.add('hidden');if(resolveSetup){resolveSetup(value);resolveSetup=null;}}
+document.addEventListener('click',e=>{let c=e.target.closest('[data-cover]');if(c){selectedCover=+c.dataset.cover;renderChoices()}let t=e.target.closest('[data-template]');if(t){selectedTemplate=t.dataset.template;renderChoices()}let p=e.target.closest('[data-paper]');if(p){paperColor=p.dataset.paper;document.querySelectorAll('[data-paper]').forEach(b=>b.style.outline=b===p?'3px solid #2868b2':'none')}});
+document.getElementById('nsTitle').addEventListener('input',renderChoices);
+document.getElementById('nsCancel').onclick=()=>finish(null);
+document.getElementById('nsCreate').onclick=()=>{const name=document.getElementById('nsTitle').value.trim()||'Untitled Notebook';finish({name,coverEnabled:document.getElementById('nsCoverOn').checked,coverTemplate:selectedCover,paperTemplate:selectedTemplate,paperColor,direction:document.getElementById('nsDirection').value,pageSize:document.getElementById('nsSize').value});};
+})();
+</script></body></html>
