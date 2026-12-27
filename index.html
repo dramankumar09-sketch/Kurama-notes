@@ -1163,7 +1163,7 @@ let librarySelectionMode=false;
 const selectedLibraryItems=new Set();
 let librarySearchQuery='';
 let bulkDeleteIds=null;
-let notebookDesignerState={coverTheme:'simple5',paperColor:'#ffffff'};
+let notebookDesignerState={coverTheme:'simple5',paperColor:'#ffffff',template:'cover'};
 function selectionKey(target){return (target.kind==='trash'?'trash:':'item:')+target.id}
 function clearSelection(){librarySelectionMode=false;selectedLibraryItems.clear();bulkDeleteIds=null}
 function toggleSelection(target){librarySelectionMode=true;const key=selectionKey(target);if(selectedLibraryItems.has(key))selectedLibraryItems.delete(key);else selectedLibraryItems.add(key);renderLibrary()}
@@ -1310,7 +1310,8 @@ function updateNotebookDesigner(){
  const theme=enabled?notebookDesignerState.coverTheme:'plain';
  $('designerCoverPreviewArt').className='designerCoverArt cover-'+theme;
  $('designerCoverPreview').classList.toggle('is-disabled',!enabled);
- $('designerCoverPreview').classList.toggle('is-selected',enabled);
+ $('designerCoverPreview').classList.toggle('is-selected',notebookDesignerState.template==='cover');
+ $('designerPlainPreview').classList.toggle('is-selected',notebookDesignerState.template==='plain');
  $('designerCoverPreviewName').textContent=enabled?notebookDesignerState.coverTheme.replace('waveform','Waveform ').replace('simple','Simple ').replace(/^./,c=>c.toUpperCase()):'No Cover';
  $('designerPlainPreviewArt').style.backgroundColor=notebookDesignerState.paperColor;
  document.querySelectorAll('[data-cover-theme]').forEach(button=>{
@@ -1320,7 +1321,7 @@ function updateNotebookDesigner(){
  document.querySelectorAll('[data-paper-color]').forEach(button=>button.classList.toggle('selected',button.dataset.paperColor===notebookDesignerState.paperColor));
 }
 function openNotebookDesigner(){
- notebookDesignerState={coverTheme:'simple5',paperColor:'#ffffff'};
+ notebookDesignerState={coverTheme:'simple5',paperColor:'#ffffff',template:'cover'};
  $('notebookTitleInput').value='Untitled Notebook';
  $('notebookDirection').value='vertical';
  $('notebookPageSize').value='A4';
@@ -1338,13 +1339,8 @@ document.querySelectorAll('[data-paper-color]').forEach(button=>{
  button.addEventListener('click',()=>{notebookDesignerState.paperColor=button.dataset.paperColor;updateNotebookDesigner()});
 });
 $('notebookCoverToggle').onchange=updateNotebookDesigner;
-$('designerCoverPreview').onclick=()=>{
- $('notebookCoverToggle').checked=!$('notebookCoverToggle').checked;
- updateNotebookDesigner();
-};
-$('designerPlainPreview').onclick=()=>{
- $('designerPlainPreview').classList.toggle('is-selected');
-};
+$('designerCoverPreview').onclick=()=>{notebookDesignerState.template='cover';updateNotebookDesigner()};
+$('designerPlainPreview').onclick=()=>{notebookDesignerState.template='plain';updateNotebookDesigner()};
 $('notebookDesignerCancel').onclick=closeNotebookDesigner;
 $('notebookDesignerShade').addEventListener('click',event=>{
  if(event.target===$('notebookDesignerShade'))closeNotebookDesigner();
@@ -1356,7 +1352,10 @@ $('notebookTitleInput').addEventListener('keydown',event=>{
 const originalCreateItem=createItem;
 createItem=async function(type){
  $('createMenu').classList.add('hidden');
- if(type==='notebook'){openNotebookDesigner();return}
+ if(type==='notebook'){
+  if(activeFolder==='trash'){clearSelection();activeFolder='all';activeFilter='all';librarySearchQuery='';$('libraryTitle').textContent='My Library'}
+  openNotebookDesigner();return;
+ }
  if(activeFolder==='trash'){clearSelection();activeFolder='all';$('libraryTitle').textContent='My Library'}
  return originalCreateItem(type);
 };
@@ -1372,7 +1371,7 @@ $('notebookDesignerCreate').onclick=()=>{
   id:'i'+Date.now(),name,type:'notebook',
   folderId:activeFolder==='all'||activeFolder==='trash'?null:activeFolder,
   created:Date.now(),coverEnabled:hasCover,coverTheme:hasCover?notebookDesignerState.coverTheme:'plain',
-  paperColor:notebookDesignerState.paperColor,direction,pageSize:size,pageWidth:dimensions[0],pageHeight:dimensions[1],template:'plain'
+  paperColor:notebookDesignerState.paperColor,direction,pageSize:size,pageWidth:dimensions[0],pageHeight:dimensions[1],template:notebookDesignerState.template
  };
  libraryData.items.push(item);
  saveLibrary();closeNotebookDesigner();clearSelection();renderLibrary();openLibraryItem(item);toast('Notebook created with your selected cover');
