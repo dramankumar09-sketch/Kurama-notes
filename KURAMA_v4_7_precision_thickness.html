@@ -476,6 +476,7 @@ document.querySelectorAll('.penTypeMenu button').forEach(b=>b.addEventListener('
 $('penTypeButton').addEventListener('click',()=> $('penTypeMenu').classList.toggle('hidden'));
 $('toolboxExpandBtn').addEventListener('click',()=>setPenSettingsOpen(!$('tools').classList.contains('tools-expanded')));
 ['width','stability','concentration','color'].forEach(id=>$(id).addEventListener('input',e=>{
+ if(id==='width'){$('widthNumber').value=Number(e.target.value).toFixed(1);$('widthOut').textContent=Number(e.target.value).toFixed(1)}
  if(id==='stability')$('stabilityOut').textContent=e.target.value+'%';
  if(id==='concentration')$('concentrationOut').textContent=e.target.value+'%';
  saveCurrentPenProfile();
