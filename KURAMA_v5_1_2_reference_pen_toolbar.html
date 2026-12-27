@@ -447,7 +447,7 @@ body.study-mode .top{display:none}
 <div class="penRail" id="penRail" aria-label="Scrollable pen collection">
 <button class="quickPen" data-quick-pen="eraser" title="Eraser" aria-label="Eraser"><span class="nib-band"></span></button>
 <button class="quickPen" data-quick-pen="pencil" title="Pencil" style="--pen-color:#8c98a6" aria-label="Pencil"><span class="nib-band"></span></button>
-<button class="quickPen" data-quick-pen="pen" title="Pen" style="--pen-color:#202b3a" aria-label="Pen"><span class="nib-band"></span></button>
+<button class="quickPen active" data-quick-pen="pen" title="Pen" style="--pen-color:#202b3a" aria-label="Pen"><span class="nib-band"></span></button>
 <button class="quickPen" data-quick-pen="technical" title="Technical Pen" style="--pen-color:#171d27" aria-label="Technical Pen"><span class="nib-band"></span></button>
 <button class="quickPen" data-quick-pen="ballpoint" data-custom-pen-id="rail_blue" title="Blue Ballpoint" style="--pen-color:#2475ce" aria-label="Blue Ballpoint"><span class="nib-band"></span></button>
 <button class="quickPen" data-quick-pen="ballpoint" data-custom-pen-id="rail_red" title="Red Ballpoint" style="--pen-color:#e53945" aria-label="Red Ballpoint"><span class="nib-band"></span></button>
@@ -833,6 +833,7 @@ $('undo').onclick=()=>{if(undoStack.length){redoStack.push(JSON.stringify(stroke
 function addTextCard(text,x=24,y=24){let d=document.createElement('div');d.className='noteCard importedTransfer';d.contentEditable='true';d.style.left=Math.max(4,x)+'px';d.style.top=Math.max(4,y)+'px';d.innerHTML='<div class="tag">Extracted / typed note <button class="remove" title="Remove">×</button></div><div class="body"></div>';d.querySelector('.body').textContent=text;d.querySelector('.remove').onclick=()=>d.remove();$('noteItems').appendChild(d);d.addEventListener('pointerdown',()=>{d.style.zIndex=10;d.classList.add('transferAccepted')},{once:true});
 d.addEventListener('focusin',()=>d.classList.add('transferAccepted'),{once:true});
 setStatus('Text added · tap to edit');}
+window.__kuramaAddText=(...args)=>addTextCard(...args);
 $('addFlow').onclick=()=>{let d=document.createElement('div');d.className='flowBox';d.contentEditable='true';d.textContent='New concept';d.title='Drag this box to move · tap to edit';$('noteItems').appendChild(d);let ox=0,oy=0;d.addEventListener('pointerdown',e=>{if(e.target!==d)return;ox=e.clientX-d.offsetLeft;oy=e.clientY-d.offsetTop;d.setPointerCapture(e.pointerId);d.onpointermove=ev=>{d.style.left=(ev.clientX-ox)+'px';d.style.top=(ev.clientY-oy)+'px'};d.onpointerup=()=>d.onpointermove=null});toast('Flowchart box added. Edit its text and move it.')};
 $('paperStyle').onchange=e=>{$('paper').className='paper '+e.target.value};
 $('saveBtn').onclick=()=>{saveCurrentNotebook();toast('Vector notes saved on this device')};
@@ -1529,11 +1530,11 @@ document.getElementById('nsCreate').onclick=()=>{const name=document.getElementB
 <script>
 (()=>{
  const presets=[['rail_blue','#2475ce'],['rail_red','#e53945'],['rail_magenta','#c51bd1'],['rail_yellow','#e8b432'],['rail_orange','#eb762b'],['rail_green','#158447'],['rail_navy','#173f8d']];
- presets.forEach(([id,color])=>{const key='kurama_pen_profiles_v46';let profiles={};try{profiles=JSON.parse(localStorage.getItem(key)||'{}')}catch(_){}if(!profiles[id]){profiles[id]={color,width:'2',stability:'25',concentration:'100'};try{localStorage.setItem(key,JSON.stringify(profiles))}catch(_){}}});
+ presets.forEach(([id,color])=>{const key='kurama_pen_profiles_v46';let profiles={};try{profiles=JSON.parse(localStorage.getItem(key)||'{}')}catch(_){}if(!profiles[id]){profiles[id]={color,width:'2',stability:'25',concentration:'100'};try{localStorage.setItem(key,JSON.stringify(profiles))}catch(_){}}if(window.__kuramaSetPenProfile)window.__kuramaSetPenProfile(id,profiles[id]);});
  const $=id=>document.getElementById(id),rail=$('penRail');
  function decoratePen(b){if(!b.querySelector('.nib-band')){const band=document.createElement('span');band.className='nib-band';b.appendChild(band)}let profiles={};try{profiles=JSON.parse(localStorage.getItem('kurama_pen_profiles_v46')||'{}')}catch(_){}const id=b.dataset.customPenId,profile=(id&&profiles[id])||profiles[b.dataset.quickPen]||{};if(profile.color)b.style.setProperty('--pen-color',profile.color)}
  rail.querySelectorAll('.quickPen').forEach(decoratePen);
- $('toolbarTextBtn').addEventListener('click',()=>{if(typeof addTextCard==='function'){addTextCard('');const cards=document.querySelectorAll('#noteItems .noteCard');const last=cards[cards.length-1];if(last){last.focus();const body=last.querySelector('.body');if(body)body.focus()}}});
+ $('toolbarTextBtn').addEventListener('click',()=>{if(window.__kuramaAddText){window.__kuramaAddText('');const cards=document.querySelectorAll('#noteItems .noteCard');const last=cards[cards.length-1];if(last){last.focus();const body=last.querySelector('.body');if(body)body.focus()}}});
  $('toolbarBookBtn').addEventListener('click',()=>$('libraryBtn').click());
  $('toolbarMagicBtn').addEventListener('click',()=>window.__kuramaChooseTool?.('art',null));
  const undo=$('undo'),redo=$('redoInk'),head=document.querySelector('#notesPane .paneHead .actions');
