@@ -1806,12 +1806,6 @@ document.getElementById('nsCreate').onclick=()=>{const name=document.getElementB
  function saveOrder(){try{localStorage.setItem(orderKey,JSON.stringify([...rail.querySelectorAll('.quickPen')].map(keyOf)))}catch(_){}}
  function restoreOrder(){let order=[];try{order=JSON.parse(localStorage.getItem(orderKey)||'[]')}catch(_){}if(!order.length)return;const rank=new Map(order.map((k,i)=>[k,i]));[...rail.querySelectorAll('.quickPen')].sort((a,b)=>(rank.get(keyOf(a))??9999)-(rank.get(keyOf(b))??9999)).forEach(b=>rail.appendChild(b))}
  restoreOrder();
- let current=null,holdTimer=null,dragging=false,suppress=null;
- rail.addEventListener('pointerdown',e=>{const b=e.target.closest('.quickPen');if(!b||e.target.closest('.customPenRemove'))return;if(e.pointerType==='mouse'&&e.button!==0)return;current={button:b,x:e.clientX,y:e.clientY,id:e.pointerId};dragging=false;clearTimeout(holdTimer);holdTimer=setTimeout(()=>{if(!current)return;dragging=true;suppress=b;b.classList.add('nib-dragging');try{rail.setPointerCapture(e.pointerId)}catch(_){}},460)});
- document.addEventListener('pointermove',e=>{if(!current||e.pointerId!==current.id)return;if(!dragging){if(Math.hypot(e.clientX-current.x,e.clientY-current.y)>12){clearTimeout(holdTimer);current=null}return}const target=document.elementFromPoint(e.clientX,e.clientY)?.closest?.('#penRail .quickPen');if(target&&target!==current.button){const r=target.getBoundingClientRect();rail.insertBefore(current.button,e.clientX>r.left+r.width/2?target.nextSibling:target)}e.preventDefault()},{capture:true,passive:false});
- function finish(e){if(!current||(e.pointerId!==undefined&&e.pointerId!==current.id))return;clearTimeout(holdTimer);if(dragging){current.button.classList.remove('nib-dragging');saveOrder();suppress=current.button;setTimeout(()=>{suppress=null},300)}current=null;dragging=false}
- document.addEventListener('pointerup',finish,true);document.addEventListener('pointercancel',finish,true);rail.addEventListener('contextmenu',e=>{if(e.target.closest('.quickPen'))e.preventDefault()});
- rail.addEventListener('click',e=>{if(suppress&&e.target.closest('.quickPen')===suppress){e.preventDefault();e.stopImmediatePropagation();suppress=null}});
  const row=$('penQuickRow');new MutationObserver(records=>records.forEach(rec=>rec.addedNodes.forEach(node=>{if(node.nodeType===1&&node.classList.contains('customPenQuick')&&node.parentElement!==rail){decoratePen(node);rail.appendChild(node)}}))).observe(row,{childList:true});
 })();
 </script>
@@ -1869,30 +1863,7 @@ document.getElementById('nsCreate').onclick=()=>{const name=document.getElementB
  }
  function paintAll(){rail.querySelectorAll('.quickPen').forEach(renderNib)}
  paintAll();
- // Hold a pen briefly, then drag it to reorder the rail. The + tool stays fixed.
- (function enablePenReordering(){
-  let candidate=null,timer=null,dragging=false,pointerId=null;
-  function clear(){clearTimeout(timer);if(candidate)candidate.classList.remove('nib-dragging');candidate=null;dragging=false;pointerId=null}
-  rail.addEventListener('pointerdown',e=>{
-   const b=e.target.closest('.quickPen');if(!b||e.button!==0)return;
-   candidate=b;pointerId=e.pointerId;
-   timer=setTimeout(()=>{if(!candidate)return;dragging=true;candidate.classList.add('nib-dragging');try{candidate.setPointerCapture(pointerId)}catch(_){}},380);
-  });
-  rail.addEventListener('pointermove',e=>{
-   if(!candidate||e.pointerId!==pointerId)return;
-   if(!dragging){if(Math.hypot(e.movementX||0,e.movementY||0)>12)clear();return}
-   e.preventDefault();
-   const peers=[...rail.querySelectorAll('.quickPen')].filter(x=>x!==candidate);
-   let placed=false;
-   for(const peer of peers){const r=peer.getBoundingClientRect();if(e.clientX<r.left+r.width/2){rail.insertBefore(candidate,peer);placed=true;break}}
-   if(!placed)rail.appendChild(candidate);
-  },{passive:false});
-  function end(e){if(!candidate||e.pointerId!==pointerId)return;if(dragging){e.preventDefault();e.stopPropagation();try{candidate.releasePointerCapture(pointerId)}catch(_){} }clear()}
-  rail.addEventListener('pointerup',end,true);rail.addEventListener('pointercancel',end,true);
-  rail.addEventListener('contextmenu',e=>{if(e.target.closest('.quickPen'))e.preventDefault()});
- })();
-
- const observer=new MutationObserver(records=>records.forEach(rec=>rec.addedNodes.forEach(node=>{
+  const observer=new MutationObserver(records=>records.forEach(rec=>rec.addedNodes.forEach(node=>{
   if(node.nodeType===1){if(node.matches('.quickPen'))renderNib(node);node.querySelectorAll?.('.quickPen').forEach(renderNib)}
  })));
  observer.observe(rail,{childList:true,subtree:true});
