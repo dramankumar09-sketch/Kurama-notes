@@ -1060,6 +1060,9 @@ function redrawInk(){
    });
   }
  }
+ if(tool==='eraser'&&eraserCursorPoint){
+  vector.appendChild(svgNode('circle',{cx:eraserCursorPoint.x,cy:eraserCursorPoint.y,r:eraserRadius/notesZoom,fill:'rgba(239,142,154,.12)',stroke:'#d66b78','stroke-width':1.5/notesZoom,'pointer-events':'none'}));
+ }
  $('selectionActions').classList.toggle('hidden',!selectedStrokeIds.size);
  $('selectionCount').textContent=selectedStrokeIds.size+' stroke'+(selectedStrokeIds.size===1?'':'s')+' selected';
 }
