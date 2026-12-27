@@ -1402,7 +1402,7 @@ document.getElementById('nsCreate').onclick=()=>{const name=document.getElementB
 })();
 </script>
 <style>
-#kuramaPenAddPanel{position:absolute;right:8px;top:52px;width:min(330px,calc(100vw - 24px));max-height:68vh;overflow:auto;background:#fff;border:1px solid #d9e2ed;border-radius:18px;padding:13px;box-shadow:0 14px 40px #14243a35;z-index:10020}
+#kuramaPenAddPanel{position:fixed;right:12px;top:120px;width:min(330px,calc(100vw - 24px));max-height:68vh;overflow:auto;background:#fff;border:1px solid #d9e2ed;border-radius:18px;padding:13px;box-shadow:0 14px 40px #14243a35;z-index:10020}
 #kuramaPenAddPanel.hidden{display:none}
 #kuramaPenAddPanel h3{margin:2px 0 9px;font-size:15px}
 #kuramaPenAddPanel .penTypeGrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
@@ -1436,7 +1436,7 @@ document.getElementById('nsCreate').onclick=()=>{const name=document.getElementB
  }
  function renderPens(){dock.querySelectorAll('.customPenQuick').forEach(x=>x.remove());customPens.forEach(p=>addPen(p.type,p.id,p.name));}
  renderPens();
- typeButton.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();panel.classList.toggle('hidden');document.getElementById('penTypeMenu')?.classList.add('hidden')},true);
+ typeButton.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();panel.classList.toggle('hidden');const r=typeButton.getBoundingClientRect();panel.style.top=Math.min(window.innerHeight-120,Math.max(8,r.bottom+8))+'px';panel.style.right=Math.max(8,window.innerWidth-r.right)+'px';document.getElementById('penTypeMenu')?.classList.add('hidden')},true);
  panel.addEventListener('click',e=>{
    const close=e.target.closest('#kuramaPenPanelClose');if(close){panel.classList.add('hidden');return;}
    const choice=e.target.closest('[data-add-pen]');if(!choice)return;
