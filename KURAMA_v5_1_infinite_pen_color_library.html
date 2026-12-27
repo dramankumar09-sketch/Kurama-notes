@@ -481,6 +481,7 @@ function chooseTool(next,customId=null){
  setPenSettingsOpen(!closeInbox);
  setStatus(closeInbox?'Pen settings closed · writing remains ON':next.charAt(0).toUpperCase()+next.slice(1)+' selected · individual settings ready');
 }
+ window.__kuramaChooseTool=(next,id)=>chooseTool(next,id);
 document.querySelectorAll('.quickPen').forEach(b=>b.addEventListener('click',()=>chooseTool(b.dataset.quickPen)));
 $('arrangeImageBtn').addEventListener('click',()=>{
  arrangeImageMode=!arrangeImageMode;
@@ -1444,12 +1445,12 @@ document.getElementById('nsCreate').onclick=()=>{const name=document.getElementB
    const name=typeNames[type]+' '+(customPens.filter(p=>p.type===type).length+1);
    customPens.push({id,type,name});try{localStorage.setItem('kurama_custom_pens_v51',JSON.stringify(customPens))}catch(_){}
    addPen(type,id,name);panel.classList.add('hidden');
-   if(typeof chooseTool==='function')chooseTool(type,id);
+   if(window.__kuramaChooseTool)window.__kuramaChooseTool(type,id);
  });
  dock.addEventListener('click',e=>{
    const remove=e.target.closest('.customPenRemove');if(remove){e.stopPropagation();const b=remove.closest('.customPenQuick'),id=b.dataset.customPenId;customPens=customPens.filter(p=>p.id!==id);try{localStorage.setItem('kurama_custom_pens_v51',JSON.stringify(customPens))}catch(_){}b.remove();return;}
    const b=e.target.closest('.customPenQuick');if(!b)return;e.stopPropagation();
-   if(typeof chooseTool==='function')chooseTool(b.dataset.quickPen,b.dataset.customPenId);
+   if(window.__kuramaChooseTool)window.__kuramaChooseTool(b.dataset.quickPen,b.dataset.customPenId);
  });
  function renderColors(){
    const area=document.querySelector('#tools .penTips');if(!area)return;
