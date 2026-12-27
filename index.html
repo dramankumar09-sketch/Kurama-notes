@@ -320,14 +320,15 @@ body{background:#fff8f3}
 .pencilBody:before{left:2px;top:-12px;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:13px solid var(--pencil-tip)}
 .pencilBody:after{left:2px;bottom:-4px;width:10px;height:5px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,#d8dce3,var(--pencil-color),#d8dce3)}
 .eraserBody{width:17px;height:49px;border-radius:6px 6px 4px 4px;background:linear-gradient(90deg,#d6dbe2,#fff 36%,#d8dee7 70%,#aab4c0);box-shadow:0 4px 9px #17202b28}
-.notesFocusToolbar.is-floating{width:68px!important;height:68px!important;min-width:68px!important;padding:7px!important;border-radius:50%!important;justify-content:center!important;gap:0!important;transform:none!important;background:rgba(255,224,231,.97)}
+.notesFocusToolbar.is-floating{width:74px!important;height:74px!important;min-width:74px!important;padding:8px!important;border-radius:50%!important;justify-content:center!important;gap:0!important;transform:none!important;background:rgba(255,224,231,.98);border:1px solid #efbdca;box-shadow:0 9px 26px #6b485033}
 .notesFocusToolbar.is-floating .focusToolbarGroup,
 .notesFocusToolbar.is-floating .focusPencilRack>button:not(.active),
-.notesFocusToolbar.is-floating .focusLockBtn{display:none!important}
-.notesFocusToolbar.is-floating .focusPencilRack{flex:none!important;width:52px!important;height:52px!important;overflow:visible!important}
-.notesFocusToolbar.is-floating .focusPen.active{display:flex!important;width:52px!important;height:52px!important;min-width:52px!important;border:0!important;background:transparent!important}
-.notesFocusToolbar.is-floating .pencilBody{height:42px;width:13px}
-.notesFocusToolbar.is-floating .eraserBody{height:38px}
+.notesFocusToolbar.is-floating .focusLockBtn,
+.notesFocusToolbar.is-floating #focusMorePens{display:none!important}
+.notesFocusToolbar.is-floating .focusPencilRack{display:flex!important;flex:none!important;width:56px!important;height:56px!important;overflow:visible!important;justify-content:center!important}
+.notesFocusToolbar.is-floating .focusPen.active{display:flex!important;align-items:center!important;justify-content:center!important;width:56px!important;height:56px!important;min-width:56px!important;border:0!important;background:transparent!important;box-shadow:none!important}
+.notesFocusToolbar.is-floating .pencilBody{height:48px;width:15px}
+.notesFocusToolbar.is-floating .eraserBody{height:44px;width:17px}
 .notesFocusToolbar.is-floating .focusMorePens{display:none!important}
 .notesFocusToolbar.is-dragging{transition:none!important;opacity:.98;box-shadow:0 12px 34px #17202b35}
 @media(max-width:700px){.notesFocusToolbar{width:calc(100vw - 24px);height:72px;padding:6px 9px;gap:5px}.focusPencilRack{gap:5px}.focusPen{min-width:30px;width:34px}.focusToolbarGroup button:not(.focusDragHandle){width:28px}.focusDragHandle{width:46px!important;height:46px!important;flex-basis:46px!important}}
@@ -658,17 +659,11 @@ function addNotesPagePairs(){
  setStatus('New page added · keep writing');
 }
 function extendNotesPagesForY(y){
- if(!Number.isFinite(y))return;
- const triggerAt=basePaperHeight-Math.max(120,notePageHeight*.2);
- if(y>=triggerAt)addNotesPagePairs();
+ // Only an actual ink stroke reaching the physical end of the final page creates another page.
+ // Scrolling to the bottom edge alone never creates a page.
+ if(!Number.isFinite(y)||y<basePaperHeight-3)return;
+ addNotesPagePairs();
 }
-function extendNotesPages(){
- const area=$('notesArea');
- const visibleBottom=(area.scrollTop+area.clientHeight)/notesZoom;
- const triggerAt=basePaperHeight-Math.max(180,(area.clientHeight/notesZoom)*.45);
- if(visibleBottom>=triggerAt)addNotesPagePairs();
-}
-$('notesArea').addEventListener('scroll',extendNotesPages,{passive:true});
 const areaObserver=new ResizeObserver(()=>{layoutPaper()});areaObserver.observe($('notesArea'));setTimeout(layoutPaper,120);
 let shapeHoldTimer=null;
 let legacyInkImage=null,strokes=[],selectedStrokeIds=new Set(),lassoPath=[],activeStroke=null,strokeId=0,selectionDrag=null;
@@ -1649,12 +1644,12 @@ function persistPenSettings(){try{localStorage.setItem('kurama_pen_settings_v1',
  const bar=$('notesFocusToolbar'),grip=$('focusDragHandle');if(!bar||!grip)return;
  let press=null,timer=null,dragging=false,suppressClick=false;
  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
- function placeAt(cx,cy,collapsed){const w=collapsed?72:bar.offsetWidth,h=collapsed?72:bar.offsetHeight;bar.style.left=clamp(cx-w/2,4,innerWidth-w-4)+'px';bar.style.top=clamp(cy-h/2,4,innerHeight-h-4)+'px';bar.style.right='auto';bar.style.bottom='auto';bar.style.transform='none'}
+ function placeAt(cx,cy,collapsed){const w=collapsed?74:bar.offsetWidth,h=collapsed?74:bar.offsetHeight;bar.style.left=clamp(cx-w/2,4,innerWidth-w-4)+'px';bar.style.top=clamp(cy-h/2,4,innerHeight-h-4)+'px';bar.style.right='auto';bar.style.bottom='auto';bar.style.transform='none'}
  function save(){try{const r=bar.getBoundingClientRect();localStorage.setItem('kurama_focus_toolbar_position',JSON.stringify({x:r.left,y:r.top}))}catch(_){}}
  try{const p=JSON.parse(localStorage.getItem('kurama_focus_toolbar_position')||'null');if(p&&Number.isFinite(p.x)&&Number.isFinite(p.y)){bar.style.left=clamp(p.x,4,innerWidth-bar.offsetWidth-4)+'px';bar.style.top=clamp(p.y,4,innerHeight-bar.offsetHeight-4)+'px';bar.style.right='auto';bar.style.bottom='auto';bar.style.transform='none'}}catch(_){}
- function begin(e){if(e.pointerType==='mouse'&&e.button!==0)return;if(e.target.closest('button')&&!e.target.closest('.focusDragHandle,.focusPen.active'))return;press={id:e.pointerId,x:e.clientX,y:e.clientY};dragging=false;try{e.currentTarget.setPointerCapture(e.pointerId)}catch(_){}timer=setTimeout(()=>{if(!press)return;dragging=true;suppressClick=true;bar.classList.add('is-floating','is-dragging');placeAt(press.x,press.y,true)},430);if(e.target.closest('.focusDragHandle'))e.preventDefault()}
- function move(e){if(!press||press.id!==e.pointerId)return;if(dragging){placeAt(e.clientX,e.clientY,true);e.preventDefault()}else if(Math.hypot(e.clientX-press.x,e.clientY-press.y)>12){clearTimeout(timer);timer=null}}
- function finish(e){if(!press||press.id!==e.pointerId)return;clearTimeout(timer);timer=null;if(dragging){placeAt(e.clientX,e.clientY,false);bar.classList.remove('is-floating','is-dragging');requestAnimationFrame(()=>{const r=bar.getBoundingClientRect();bar.style.left=clamp(r.left,4,innerWidth-r.width-4)+'px';bar.style.top=clamp(r.top,4,innerHeight-r.height-4)+'px';save()});setTimeout(()=>{suppressClick=false},350)}press=null;dragging=false}
+ function begin(e){if(e.pointerType==='mouse'&&e.button!==0)return;if(e.target.closest('button')&&!e.target.closest('.focusDragHandle,.focusPen.active'))return;press={id:e.pointerId,x:e.clientX,y:e.clientY};dragging=false;try{e.currentTarget.setPointerCapture(e.pointerId)}catch(_){}timer=setTimeout(()=>{if(!press)return;dragging=true;suppressClick=true;bar.classList.add('is-floating','is-dragging');placeAt(press.x,press.y,true)},480);if(e.target.closest('.focusDragHandle'))e.preventDefault()}
+ function move(e){if(!press||press.id!==e.pointerId)return;if(dragging){placeAt(e.clientX,e.clientY,true);e.preventDefault()}else if(Math.hypot(e.clientX-press.x,e.clientY-press.y)>10){clearTimeout(timer);timer=null}}
+ function finish(e){if(!press||press.id!==e.pointerId)return;clearTimeout(timer);timer=null;if(dragging){placeAt(e.clientX,e.clientY,false);bar.classList.remove('is-floating','is-dragging');requestAnimationFrame(()=>{const r=bar.getBoundingClientRect();bar.style.left=clamp(r.left,4,innerWidth-r.width-4)+'px';bar.style.top=clamp(r.top,4,innerHeight-r.height-4)+'px';save()});setTimeout(()=>{suppressClick=false},420)}press=null;dragging=false}
  [grip,...bar.querySelectorAll('.focusPen.active')].forEach(el=>{el.addEventListener('pointerdown',begin);el.addEventListener('pointermove',move);el.addEventListener('pointerup',finish);el.addEventListener('pointercancel',finish)});
  bar.addEventListener('click',e=>{if(suppressClick){e.preventDefault();e.stopImmediatePropagation();suppressClick=false}},true);
  bar.addEventListener('pointerdown',e=>{if(e.target===bar||e.target.classList.contains('focusPencilRack'))begin(e)});
