@@ -1,14 +1,15 @@
-const CACHE_NAME='kurama-offline-v8';
+const CACHE_NAME='kurama-offline-v9';
 const APP_SHELL=['./','./index.html','./manifest.webmanifest','./icon.svg?v=5','./apple-touch-icon.png?v=7'];
 const PDFJS='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
 const PDFJS_WORKER='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+const FREEHAND_ENGINE='https://cdn.jsdelivr.net/npm/perfect-freehand@1.2.3/+esm';
 
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{
   const cache=await caches.open(CACHE_NAME);
   await cache.addAll(APP_SHELL);
   // Cache the PDF engine during installation so opening the reader works offline.
-  for(const asset of [PDFJS,PDFJS_WORKER]){
+  for(const asset of [PDFJS,PDFJS_WORKER,FREEHAND_ENGINE]){
    try{
     const response=await fetch(asset,{mode:'cors'});
     if(response.ok)await cache.put(asset,response);
@@ -34,8 +35,9 @@ self.addEventListener('fetch',event=>{
  if(request.method!=='GET')return;
  const url=new URL(request.url);
  const isPdfEngine=url.href===PDFJS||url.href===PDFJS_WORKER;
+ const isFreehandEngine=url.href===FREEHAND_ENGINE;
  const sameOrigin=url.origin===self.location.origin;
- if(!sameOrigin&&!isPdfEngine)return;
+ if(!sameOrigin&&!isPdfEngine&&!isFreehandEngine)return;
  event.respondWith((async()=>{
   const cache=await caches.open(CACHE_NAME);
   const cached=await cache.match(request);
