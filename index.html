@@ -1280,7 +1280,25 @@ function exportNotebookReadable(){
  const style=data.style==='grid'?'background-image:linear-gradient(#e9edf2 1px,transparent 1px),linear-gradient(90deg,#e9edf2 1px,transparent 1px);background-size:24px 24px;':data.style==='ruled'?'background-image:linear-gradient(transparent 31px,#e8edf3 32px);background-size:100% 32px;':data.style==='dot'?'background-image:radial-gradient(#cbd3de 1px,transparent 1px);background-size:18px 18px;':'';
  const title=htmlEscape(item.name);
  const html='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+' · KURAMA Notes</title><style>'+
- '*{box-sizing:border-box}body{margin:0;padding:18px;background:#eef1f5;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#17202b}.heading{max-width:'+width+'px;margin:0 auto 14px;font-weight:800}.paper{position:relative;width:'+width+'px;height:'+height+'px;margin:0 auto;background:#fff;'+style+'box-shadow:0 2px 14px #0002}.pageLines{position:absolute;inset:0;pointer-events:none;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent '+(pageH-1)+'px,#e4e9f0 '+(pageH-1)+'px,#e4e9f0 '+pageH+'px)}.ink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}.noteItems{position:absolute;inset:0;z-index:2;pointer-events:none}.noteCard{position:absolute;left:24px;top:24px;max-width:75%;padding:10px 12px;background:#fffef4;border:1px solid #e8dca8;border-radius:8px;box-shadow:0 2px 7px #0001;white-space:pre-wrap;pointer-events:auto}.tag{font-size:10px;color:#8b7840;margin-bottom:5px;text-transform:uppercase}.remove,.imageActions,.imageResizeHandle{display:none!important}.imageObject{position:absolute;display:block;margin:0;padding:0;border:0;background:transparent;box-shadow:none;pointer-events:auto}.imageObject img{display:block;width:100%;height:100%;object-fit:fill}.flowBox{position:absolute;padding:12px 18px;border:2px solid #2868b2;border-radius:8px;background:#eff6ff;min-width:130px;text-align:center;pointer-events:auto}.imageObjectCropSelection{display:none}@media print{body{padding:0;background:white}.heading{display:none}.paper{margin:0;box-shadow:none;break-after:page}}</style></head><body><div class="heading">'+title+' · KURAMA Notes</div><div class="paper" style="width:'+width+'px;height:'+height+'px"><div class="pageLines"></div><svg class="ink" viewBox="0 0 '+width+' '+height+'" xmlns="http://www.w3.org/2000/svg">'+paths+'</svg><div class="noteItems">'+String(data.items||'')+'</div></div></body></html>';
+ '*{box-sizing:border-box}body{margin:0;padding:18px;background:#eef1f5;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#17202b}.heading{max-width:'+width+'px;margin:0 auto 14px;font-weight:800}.paper{position:relative;width:'+width+'px;height:'+height+'px;margin:0 auto;background:#fff;'+style+'box-shadow:0 2px 14px #0002}.pageLines{position:absolute;inset:0;pointer-events:none;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent '+(pageH-1)+'px,#e4e9f0 '+(pageH-1)+'px,#e4e9f0 '+pageH+'px)}.ink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}.noteItems{position:absolute;inset:0;z-index:2;pointer-events:none}.noteCard{position:absolute;left:24px;top:24px;max-width:75%;padding:10px 12px;background:#fffef4;border:1px solid #e8dca8;border-radius:8px;box-shadow:0 2px 7px #0001;white-space:pre-wrap;pointer-events:auto}.tag{font-size:10px;color:#8b7840;margin-bottom:5px;text-transform:uppercase}.remove,.imageActions,.imageResizeHandle{display:none!important}.imageObject{position:absolute;display:block;margin:0;padding:0;border:0;background:transparent;box-shadow:none;pointer-events:auto}.imageObject img{display:block;width:100%;height:100%;object-fit:fill}.flowBox{position:absolute;padding:12px 18px;border:2px solid #2868b2;border-radius:8px;background:#eff6ff;min-width:130px;text-align:center;pointer-events:auto}.imageObjectCropSelection{display:none}@media print{body{padding:0;background:white}.heading{display:none}.paper{margin:0;box-shadow:none;break-after:page}}
+/* KURAMA focus dock: compact pastel stationery tray matching the supplied reference. */
+.app.studyView .notesFocusToolbar{height:90px;min-height:90px;width:min(960px,calc(100vw - 48px));padding:7px 18px;gap:14px;background:rgba(255,224,231,.94);border:1px solid #efc2ce;border-radius:48px;box-shadow:0 8px 26px #7c536022}
+.app.studyView .focusToolbarGroup{gap:5px}
+.app.studyView .focusDragHandle{width:58px!important;height:58px!important;flex:0 0 58px!important;border-radius:50%!important;background:#e7d8f5!important;color:#2868b2!important}
+.app.studyView .focusPencilRack{gap:12px;justify-content:space-evenly;overflow:visible}
+.app.studyView .focusPen{height:76px;width:48px;min-width:42px;border-radius:18px}
+.app.studyView .pencilBody{width:13px;height:57px;border-radius:4px 4px 2px 2px;background:linear-gradient(90deg,#aeb7c3 0%,#fff 18%,var(--pencil-color) 30% 70%,#fff 84%,#aeb7c3 100%);box-shadow:0 4px 9px #17202b28}
+.app.studyView .pencilBody:before{left:2px;top:-12px;border-left:4.5px solid transparent;border-right:4.5px solid transparent;border-bottom:13px solid var(--pencil-tip)}
+.app.studyView .pencilBody:after{left:4px;bottom:-5px;width:5px;height:6px;background:linear-gradient(90deg,#26384e,#111827)}
+.app.studyView .eraserBody{width:17px;height:48px;border-radius:6px 6px 4px 4px}
+.app.studyView .focusMorePens{width:48px;min-width:48px;height:48px;border-radius:50%;background:#fff;border:1px solid #efc2ce}
+.app.studyView .focusLockBtn{width:48px;height:48px;background:transparent}
+.app.studyView .notesFocusToolbar.is-floating{width:72px!important;height:72px!important;min-width:72px!important;min-height:72px!important;padding:7px!important;border-radius:50%!important;background:rgba(255,224,231,.98)!important;box-shadow:0 8px 24px #7c536044!important}
+.app.studyView .notesFocusToolbar.is-floating .focusPencilRack{width:56px!important;height:56px!important}
+.app.studyView .notesFocusToolbar.is-floating .focusPen.active{width:56px!important;height:56px!important;min-width:56px!important}
+.app.studyView .notesFocusToolbar.is-floating .pencilBody{height:44px;width:13px}
+@media(max-width:700px){.app.studyView .notesFocusToolbar{width:calc(100vw - 20px);height:78px;min-height:78px;padding:5px 8px;gap:5px}.app.studyView .focusPencilRack{gap:4px}.app.studyView .focusPen{height:66px;min-width:29px;width:34px}.app.studyView .pencilBody{height:49px;width:11px}.app.studyView .focusDragHandle{width:44px!important;height:44px!important;flex-basis:44px!important}}
+</style></head><body><div class="heading">'+title+' · KURAMA Notes</div><div class="paper" style="width:'+width+'px;height:'+height+'px"><div class="pageLines"></div><svg class="ink" viewBox="0 0 '+width+' '+height+'" xmlns="http://www.w3.org/2000/svg">'+paths+'</svg><div class="noteItems">'+String(data.items||'')+'</div></div></body></html>';
  const blob=new Blob([html],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
  a.href=url;a.download=safeExportName(item.name)+'.kurama-notes.html';document.body.appendChild(a);a.click();a.remove();
  setTimeout(()=>URL.revokeObjectURL(url),2500);$('itemActionShade').classList.add('hidden');pendingAction=null;
@@ -1629,38 +1647,18 @@ function persistPenSettings(){try{localStorage.setItem('kurama_pen_settings_v1',
 
 (function(){
  const bar=$('notesFocusToolbar'),grip=$('focusDragHandle');if(!bar||!grip)return;
- let press=null,timer=null,dragging=false;
+ let press=null,timer=null,dragging=false,suppressClick=false;
  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
- function placeAt(cx,cy,collapsed){
-  const w=collapsed?68:bar.offsetWidth,h=collapsed?68:bar.offsetHeight;
-  const x=clamp(cx-w/2,4,innerWidth-w-4),y=clamp(cy-h/2,4,innerHeight-h-4);
-  bar.style.left=x+'px';bar.style.top=y+'px';bar.style.right='auto';bar.style.bottom='auto';bar.style.transform='none';
- }
+ function placeAt(cx,cy,collapsed){const w=collapsed?72:bar.offsetWidth,h=collapsed?72:bar.offsetHeight;bar.style.left=clamp(cx-w/2,4,innerWidth-w-4)+'px';bar.style.top=clamp(cy-h/2,4,innerHeight-h-4)+'px';bar.style.right='auto';bar.style.bottom='auto';bar.style.transform='none'}
  function save(){try{const r=bar.getBoundingClientRect();localStorage.setItem('kurama_focus_toolbar_position',JSON.stringify({x:r.left,y:r.top}))}catch(_){}}
  try{const p=JSON.parse(localStorage.getItem('kurama_focus_toolbar_position')||'null');if(p&&Number.isFinite(p.x)&&Number.isFinite(p.y)){bar.style.left=clamp(p.x,4,innerWidth-bar.offsetWidth-4)+'px';bar.style.top=clamp(p.y,4,innerHeight-bar.offsetHeight-4)+'px';bar.style.right='auto';bar.style.bottom='auto';bar.style.transform='none'}}catch(_){}
- grip.addEventListener('pointerdown',e=>{
-  if(e.pointerType==='mouse'&&e.button!==0)return;
-  press={id:e.pointerId,x:e.clientX,y:e.clientY};dragging=false;
-  try{grip.setPointerCapture(e.pointerId)}catch(_){}
-  timer=setTimeout(()=>{if(!press)return;dragging=true;bar.classList.add('is-floating','is-dragging');placeAt(press.x,press.y,true)},420);
-  e.preventDefault();
- });
- grip.addEventListener('pointermove',e=>{
-  if(!press||press.id!==e.pointerId)return;
-  if(dragging){placeAt(e.clientX,e.clientY,true);e.preventDefault()}
-  else if(Math.hypot(e.clientX-press.x,e.clientY-press.y)>12){clearTimeout(timer);timer=null}
- });
- const finish=e=>{
-  if(!press||press.id!==e.pointerId)return;
-  clearTimeout(timer);timer=null;
-  if(dragging){
-   placeAt(e.clientX,e.clientY,false);
-   bar.classList.remove('is-floating','is-dragging');
-   requestAnimationFrame(()=>{const r=bar.getBoundingClientRect();bar.style.left=clamp(r.left,4,innerWidth-r.width-4)+'px';bar.style.top=clamp(r.top,4,innerHeight-r.height-4)+'px';save()});
-  }
-  press=null;dragging=false;
- };
- grip.addEventListener('pointerup',finish);grip.addEventListener('pointercancel',finish);
+ function begin(e){if(e.pointerType==='mouse'&&e.button!==0)return;if(e.target.closest('button')&&!e.target.closest('.focusDragHandle,.focusPen.active'))return;press={id:e.pointerId,x:e.clientX,y:e.clientY};dragging=false;try{e.currentTarget.setPointerCapture(e.pointerId)}catch(_){}timer=setTimeout(()=>{if(!press)return;dragging=true;suppressClick=true;bar.classList.add('is-floating','is-dragging');placeAt(press.x,press.y,true)},430);if(e.target.closest('.focusDragHandle'))e.preventDefault()}
+ function move(e){if(!press||press.id!==e.pointerId)return;if(dragging){placeAt(e.clientX,e.clientY,true);e.preventDefault()}else if(Math.hypot(e.clientX-press.x,e.clientY-press.y)>12){clearTimeout(timer);timer=null}}
+ function finish(e){if(!press||press.id!==e.pointerId)return;clearTimeout(timer);timer=null;if(dragging){placeAt(e.clientX,e.clientY,false);bar.classList.remove('is-floating','is-dragging');requestAnimationFrame(()=>{const r=bar.getBoundingClientRect();bar.style.left=clamp(r.left,4,innerWidth-r.width-4)+'px';bar.style.top=clamp(r.top,4,innerHeight-r.height-4)+'px';save()});setTimeout(()=>{suppressClick=false},350)}press=null;dragging=false}
+ [grip,...bar.querySelectorAll('.focusPen.active')].forEach(el=>{el.addEventListener('pointerdown',begin);el.addEventListener('pointermove',move);el.addEventListener('pointerup',finish);el.addEventListener('pointercancel',finish)});
+ bar.addEventListener('click',e=>{if(suppressClick){e.preventDefault();e.stopImmediatePropagation();suppressClick=false}},true);
+ bar.addEventListener('pointerdown',e=>{if(e.target===bar||e.target.classList.contains('focusPencilRack'))begin(e)});
+ bar.addEventListener('pointermove',move);bar.addEventListener('pointerup',finish);bar.addEventListener('pointercancel',finish);
  window.addEventListener('resize',()=>{if(bar.style.left){const r=bar.getBoundingClientRect();bar.style.left=clamp(r.left,4,innerWidth-r.width-4)+'px';bar.style.top=clamp(r.top,4,innerHeight-r.height-4)+'px'}});
 })();
 function updatePenSetting(name,key,value){
