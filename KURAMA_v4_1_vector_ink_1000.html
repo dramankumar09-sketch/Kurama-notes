@@ -290,6 +290,12 @@ body.study-mode .top{display:none}
 .penDock .quickPen.active{transform:translateY(-7px)!important;background:linear-gradient(180deg,#e6f2ff,#fff)!important;box-shadow:0 5px 12px #245fa833!important}
 .penDock .quickPen.active:before{box-shadow:0 4px 8px #245fa844}
 .penDock .penSettings{gap:10px;align-items:center}
+
+#penModeBtn svg{display:block;width:26px;height:26px}
+#penModeBtn.active{background:linear-gradient(145deg,#e4f1ff,#fff);box-shadow:0 0 0 1.5px #8bb8e8,0 4px 11px #2868b233}
+.penDock .quickPen{transition:transform .16s ease,box-shadow .16s ease,background .16s ease}
+.penDock .quickPen.active{transform:translateY(-7px)!important;background:linear-gradient(180deg,#eaf4ff,#fff)!important;box-shadow:0 5px 13px #2868b23b!important}
+.penDock .quickPen.active:before{filter:drop-shadow(0 2px 3px #2868b23b)}
 </style>
 </head>
 <body>
@@ -331,7 +337,7 @@ body.study-mode .top{display:none}
 <section class="pane notesPane" id="notesPane"><div class="paneHead"><span class="paneTitle">✍️ MY NOTES</span><div class="actions"><select id="paperStyle" aria-label="Paper style"><option value="plain">Plain</option><option value="ruled">Ruled</option><option value="grid">Grid</option><option value="dot">Dot</option></select><button id="addFlow">＋ Flowchart box</button></div></div><div class="penDock" id="tools">
 <div class="penQuick">
 <button class="toolboxGrip" id="toolboxGrip" type="button" aria-label="Move toolbar" title="Drag to move toolbar">⠿</button>
-<button class="dockIcon penModeToggle active" id="penModeBtn" type="button" title="Pen mode · tap to write; tap again to scroll" aria-pressed="true">✒</button>
+<button class="dockIcon penModeToggle active" id="penModeBtn" type="button" title="Writing ON · tap to scroll" aria-pressed="true"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 31 27 7q2-2 4 0l3 3q2 2 0 4L14 35 6 37z" fill="#fff" stroke="#2868b2" stroke-width="2.5" stroke-linejoin="round"/><path d="m7 31 7 4-8 2z" fill="#2868b2"/><path d="m25 10 6 6" stroke="#91bce8" stroke-width="2"/></svg></button>
 <button class="dockIcon arrangeImageToggle" id="arrangeImageBtn" type="button" title="Arrange pictures · tap, then select and move/resize an inserted image" aria-pressed="false">▧</button>
 <span class="dockDivider"></span>
 <button class="quickPen active" data-quick-pen="pen" title="Pen" style="--pen-color:#2868b2">Pen</button><button class="quickPen" data-quick-pen="pencil" title="Pencil" style="--pen-color:#9aa5b3">Pencil</button><button class="quickPen" data-quick-pen="highlighter" title="Highlighter" style="--pen-color:#e6b63f">Highlighter</button><button class="quickPen" data-quick-pen="ballpoint" title="Ballpoint" style="--pen-color:#2868b2">Ballpoint</button><button class="quickPen" data-quick-pen="technical" title="Technical pen" style="--pen-color:#202b3a">Technical</button><button class="quickPen" data-quick-pen="eraser" title="Eraser">Eraser</button><button class="quickPen" data-quick-pen="lasso" title="Lasso" style="--pen-color:#8b5cf6">Lasso</button>
@@ -363,7 +369,21 @@ function setImageCropPickMode(on){
 }
 $('imageCropModeBtn').addEventListener('click',()=>setImageCropPickMode(!imageCropPickMode));
 let copiedStrokes=[];
-function chooseTool(next){tool=next;penModeActive=true;$('penModeBtn').classList.add('active');$('penModeBtn').setAttribute('aria-pressed','true');document.querySelectorAll('.quickPen').forEach(b=>b.classList.toggle('active',b.dataset.quickPen===next));document.querySelectorAll('.penTypeMenu button').forEach(b=>b.classList.toggle('active',b.dataset.pen===next));$('penTypeMenu').classList.add('hidden');setStatus(next.charAt(0).toUpperCase()+next.slice(1)+' selected');}
+function setPenSettingsOpen(open){
+ $('tools').classList.toggle('tools-expanded',!!open);
+ $('toolboxExpandBtn').classList.toggle('active',!!open);
+ $('toolboxExpandBtn').title=open?'Hide pen settings':'Show pen settings';
+}
+function chooseTool(next){
+ tool=next;penModeActive=true;
+ $('penModeBtn').classList.add('active');$('penModeBtn').setAttribute('aria-pressed','true');
+ $('penModeBtn').title='Writing ON · tap to scroll';
+ document.querySelectorAll('.quickPen').forEach(b=>b.classList.toggle('active',b.dataset.quickPen===next));
+ document.querySelectorAll('.penTypeMenu button').forEach(b=>b.classList.toggle('active',b.dataset.pen===next));
+ $('penTypeMenu').classList.add('hidden');
+ setPenSettingsOpen(true);
+ setStatus(next.charAt(0).toUpperCase()+next.slice(1)+' selected · pen settings are open');
+}
 document.querySelectorAll('.quickPen').forEach(b=>b.addEventListener('click',()=>chooseTool(b.dataset.quickPen)));
 $('arrangeImageBtn').addEventListener('click',()=>{
  arrangeImageMode=!arrangeImageMode;
@@ -379,10 +399,18 @@ $('arrangeImageBtn').addEventListener('click',()=>{
   toast('Arrange Pictures OFF');
  }
 });
-$('penModeBtn').addEventListener('click',()=>{penModeActive=!penModeActive;$('penModeBtn').classList.toggle('active',penModeActive);$('penModeBtn').setAttribute('aria-pressed',String(penModeActive));setStatus(penModeActive?'Writing mode ON · use your stylus or finger to write.':'Writing mode OFF · swipe with one finger to move the notebook.');toast(penModeActive?'Writing mode ON':'Move mode ON · swipe to navigate');});
+$('penModeBtn').addEventListener('click',()=>{
+ penModeActive=!penModeActive;
+ $('penModeBtn').classList.toggle('active',penModeActive);
+ $('penModeBtn').setAttribute('aria-pressed',String(penModeActive));
+ $('penModeBtn').title=penModeActive?'Writing ON · tap to scroll':'Writing OFF · swipe to scroll';
+ setPenSettingsOpen(penModeActive);
+ setStatus(penModeActive?'Writing ON · colour, thickness, stability and concentration are available.':'Writing OFF · swipe with one finger to move the notebook.');
+ toast(penModeActive?'Writing mode ON':'Scroll mode ON');
+});
 document.querySelectorAll('.penTypeMenu button').forEach(b=>b.addEventListener('click',()=>chooseTool(b.dataset.pen)));
 $('penTypeButton').addEventListener('click',()=> $('penTypeMenu').classList.toggle('hidden'));
-$('toolboxExpandBtn').addEventListener('click',()=>{const expanded=$('tools').classList.toggle('tools-expanded');$('toolboxExpandBtn').classList.toggle('active',expanded);$('toolboxExpandBtn').title=expanded?'Hide pen settings':'Show pen settings';});$('stability').addEventListener('input',e=>$('stabilityOut').textContent=e.target.value+'%');$('concentration').addEventListener('input',e=>$('concentrationOut').textContent=e.target.value+'%');
+$('toolboxExpandBtn').addEventListener('click',()=>setPenSettingsOpen(!$('tools').classList.contains('tools-expanded')));$('stability').addEventListener('input',e=>$('stabilityOut').textContent=e.target.value+'%');$('concentration').addEventListener('input',e=>$('concentrationOut').textContent=e.target.value+'%');
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#penTypeButton')&&!e.target.closest('#penTypeMenu'))$('penTypeMenu').classList.add('hidden')});
 document.querySelectorAll('.penTip').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.penTip').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('color').value=b.dataset.color}));
 let basePaperWidth=0;
