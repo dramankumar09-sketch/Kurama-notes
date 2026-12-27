@@ -726,7 +726,7 @@ body.focus-mode #tools.penDock{
 <button class="dockIcon toolboxExpandBtn hidden" id="toolboxExpandBtn" type="button" title="Open selected pen settings" aria-label="Pen settings">⚙</button>
 <button class="dockIcon hidden" id="clearNotes" title="Clear handwriting">▤</button>
 <div class="penSettingsPanel" id="penSettingsPanel"><div class="penSettingsHeader"><strong id="penSettingsTitle">Pen Settings</strong><button type="button" id="resetPenSettings">Reset</button><button type="button" id="advancedPenSettings" aria-expanded="true">Advanced</button></div><div class="penTips" aria-label="Pen colours"><button class="penTip active" data-color="#202b3a" title="Black"><i style="--tip:#202b3a"></i></button><button class="penTip" data-color="#2868b2" title="Blue"><i style="--tip:#2868b2"></i></button><button class="penTip" data-color="#e53935" title="Red"><i style="--tip:#e53935"></i></button><button class="penTip" data-color="#c026d3" title="Purple"><i style="--tip:#c026d3"></i></button><button class="penTip" data-color="#f59e0b" title="Orange"><i style="--tip:#f59e0b"></i></button><button class="penTip" data-color="#16834a" title="Green"><i style="--tip:#16834a"></i></button><input type="color" id="color" value="#202b3a" title="Custom colour"></div>
-<div class="penSettings"><label class="penControl" style="gap:6px">Eraser mode <select id="eraserMode" title="Choose how the eraser behaves"><option value="partial">Circle · erase only inside</option><option value="stroke">Stroke · erase whole line</option></select></label><label class="penControl">Thickness <select id="width" title="Pen thickness"><option value="1">Fine</option><option value="2" selected>Medium</option><option value="4">Thick</option><option value="7">Very thick</option><option value="11">Extra thick</option></select></label><label class="penControl">Stability <input id="stability" type="range" min="0" max="90" step="5" value="35"><output id="stabilityOut">35%</output></label><label class="penControl">Concentration <input id="concentration" type="range" min="20" max="100" step="5" value="100"><output id="concentrationOut">100%</output></label><button class="tool" data-tool="text">T Text</button><span class="small">Pinch with two fingers · Use your stylus to write · Hold briefly at the end of a line, circle or star to auto-correct</span><span class="selectionActions hidden" id="selectionActions"><span class="lassoHint" id="selectionCount">Selected</span><button type="button" id="copySelection">Copy</button><button type="button" id="cutSelection">Cut</button><button type="button" id="deleteSelection" class="deleteSelection">Delete</button><button type="button" id="deselectInk">Deselect</button></span></div></div>
+<div class="penSettings"><label class="penControl" style="gap:6px">Eraser mode <select id="eraserMode" title="Choose how the eraser behaves"><option value="partial">Circle · erase only inside</option><option value="stroke">Stroke · erase whole line</option></select></label><label class="penControl">Thickness <select id="width" title="Pen thickness"><option value="1">Fine</option><option value="2" selected>Medium</option><option value="4">Thick</option><option value="7">Very thick</option><option value="11">Extra thick</option></select></label><label class="penControl">Stability <input id="stability" type="range" min="0" max="90" step="5" value="35"><output id="stabilityOut">35%</output></label><label class="penControl">Concentration <input id="concentration" type="range" min="20" max="100" step="5" value="100"><output id="concentrationOut">100%</output></label><button class="tool" data-tool="text">T Text</button><span class="small">Pinch with two fingers · Use your stylus to write · Hold briefly at the end of a line, circle or star to auto-correct</span><span class="selectionActions hidden" id="selectionActions"><span class="lassoHint" id="selectionCount">Selected</span><button type="button" id="copySelection">Copy</button><button type="button" id="cutSelection">Cut</button><button type="button" id="pasteSelection" class="hidden">Paste</button><button type="button" id="deleteSelection" class="deleteSelection">Delete</button><button type="button" id="deselectInk">Deselect</button></span></div></div>
 </div><div class="notesZoomBar"><span class="small">Workspace zoom</span><button id="notesZoomOut" type="button">−</button><span class="zoomLabel" id="notesZoomLabel">100%</span><button id="notesZoomIn" type="button">＋</button><button id="notesZoomReset" type="button">100%</button><button id="imageCropModeBtn" type="button" aria-pressed="false" title="Tap this, then draw a lasso on the image you want to crop">✂ Image Crop</button><span class="small">Max 1000%</span></div><div class="notesArea" id="notesArea"><section id="notebookCover" class="hidden"></section><div id="paperStage"><div class="paper" id="paper"><canvas class="ink" id="ink"></canvas><svg class="inkVector" id="inkVector" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg><div class="noteItems" id="noteItems"></div></div></div></div><div class="workspaceScrollbars" aria-label="Workspace position controls"><div class="notesScrollTrack vertical" id="notesVerticalTrack"><button class="notesScrollThumb" id="notesVerticalThumb" type="button" aria-label="Drag to move vertically"></button></div><div class="notesScrollTrack horizontal" id="notesHorizontalTrack"><button class="notesScrollThumb" id="notesHorizontalThumb" type="button" aria-label="Drag to move horizontally"></button></div></div><div class="status"><span id="noteStatus">Ready · Draw with finger or stylus</span><span>Autosave in this browser</span></div></section>
 </main></div>
 <div id="kuramaModeBar"><button id="exitKuramaMode" type="button">↙ Exit mode</button><button id="lockKuramaScreen" type="button">🔒 Lock screen</button></div><div id="kuramaLockShade"><div><div style="font-size:42px">🔒</div><h2>Screen locked</h2><p>Touch is disabled to prevent accidental changes.</p><button id="unlockKuramaScreen" type="button">Unlock</button></div></div>
@@ -1225,10 +1225,11 @@ function deleteCurrentLassoSelection(){
  clearLassoSelection();
  redrawInk();
 }
-$('copySelection').onclick=()=>{if(copyCurrentLassoSelection())toast('Selected items copied · long-press to paste')};
+$('copySelection').onclick=()=>{if(copyCurrentLassoSelection()){$('pasteSelection').classList.remove('hidden');toast('Selected items copied · tap Paste or long-press elsewhere')}};
 $('cutSelection').onclick=()=>{if(copyCurrentLassoSelection()){deleteCurrentLassoSelection();toast('Selected items cut · long-press to paste')}};
 $('deleteSelection').onclick=()=>{deleteCurrentLassoSelection();toast('Selected items deleted')};
 $('deselectInk').onclick=()=>{clearLassoSelection();redrawInk()};
+$('pasteSelection').onclick=()=>{const b=getCurrentSelectionBounds();if(!b){toast('Select items first');return;}pasteCopiedItemsAt(b.left+24,b.top+24);};
 
 if($('undo'))$('undo').onclick=()=>{if(undoStack.length){redoStack.push(JSON.stringify(strokes));redrawUndo(undoStack.pop())}else toast('Nothing to undo')};if($('redoInk'))$('redoInk').onclick=()=>{if(redoStack.length){undoStack.push(JSON.stringify(strokes));redrawUndo(redoStack.pop())}else toast('Nothing to redo')};$('clearNotes').onclick=()=>{if(confirm('Clear all handwriting on this page?')){snapshot();strokes=[];selectedStrokeIds.clear();redrawInk();toast('Ink cleared')}};
 function addTextCard(text,x=24,y=24){let d=document.createElement('div');d.className='noteCard importedTransfer';d.contentEditable='true';d.style.left=Math.max(4,x)+'px';d.style.top=Math.max(4,y)+'px';d.innerHTML='<div class="tag">Extracted / typed note <button class="remove" title="Remove">×</button></div><div class="body"></div>';d.querySelector('.body').textContent=text;d.querySelector('.remove').onclick=()=>d.remove();$('noteItems').appendChild(d);d.addEventListener('pointerdown',()=>{d.style.zIndex=10;d.classList.add('transferAccepted')},{once:true});
@@ -1297,39 +1298,39 @@ function finishTouch(e){activeTouches.delete(e.pointerId);if(panState&&panState.
 $('notesArea').addEventListener('pointerup',finishTouch,true);$('notesArea').addEventListener('pointercancel',finishTouch,true);
 $('notesArea').addEventListener('contextmenu',e=>{e.preventDefault();e.stopPropagation();});
 let pasteMenu=null,longPressTimer=null,longPressOrigin=null,longPressTriggered=false;
+function pasteCopiedItemsAt(ox,oy){
+ if(!copiedStrokes.length&&!copiedImages.length){toast('Copy handwriting or images with Lasso first');return;}
+ const xs=copiedStrokes.flatMap(st=>(st.points||[]).map(q=>q.x)).concat(copiedImages.map(im=>im.left));
+ const ys=copiedStrokes.flatMap(st=>(st.points||[]).map(q=>q.y)).concat(copiedImages.map(im=>im.top));
+ const minX=xs.length?Math.min(...xs):0,minY=ys.length?Math.min(...ys):0;
+ snapshot();clearLassoSelection();
+ const copies=copiedStrokes.map(st=>({...JSON.parse(JSON.stringify(st)),id:'s'+(++strokeId),points:st.points.map(q=>({...q,x:q.x-minX+ox,y:q.y-minY+oy}))}));
+ strokes.push(...copies);copies.forEach(st=>selectedStrokeIds.add(st.id));
+ copiedImages.forEach(im=>{
+  const clone=addImageCard(im.src,im.label);
+  clone.classList.remove('selected');
+  clone.style.width=im.width+'px';
+  clone.style.left=(ox+im.left-minX)+'px';
+  clone.style.top=(oy+im.top-minY)+'px';
+  clone.dataset.transferAccepted='1';
+  clone.classList.add('lasso-selected');selectedImages.add(clone);
+ });
+ redrawInk();toast('Selected items pasted');
+}
 function showPasteMenu(x,y){
  if(!copiedStrokes.length&&!copiedImages.length){toast('Copy handwriting or images with Lasso first');return;}
  if(pasteMenu)pasteMenu.remove();
  pasteMenu=document.createElement('button');pasteMenu.type='button';pasteMenu.className='kuramaPasteMenu';pasteMenu.textContent='Paste';
  Object.assign(pasteMenu.style,{position:'fixed',left:Math.max(8,Math.min(x,innerWidth-100))+'px',top:Math.max(8,Math.min(y,innerHeight-55))+'px',zIndex:5000,padding:'11px 19px',borderRadius:'12px',border:'1px solid #c8d8eb',background:'#fff',color:'#174f8d',fontWeight:'800',boxShadow:'0 6px 22px #17202b30'});
  pasteMenu.onclick=()=>{
-  const r=$('ink').getBoundingClientRect(),ox=(x-r.left)/notesZoom,oy=(y-r.top)/notesZoom;
-  const xs=copiedStrokes.flatMap(st=>(st.points||[]).map(q=>q.x)).concat(copiedImages.map(im=>im.left));
-  const ys=copiedStrokes.flatMap(st=>(st.points||[]).map(q=>q.y)).concat(copiedImages.map(im=>im.top));
-  const minX=xs.length?Math.min(...xs):0,minY=ys.length?Math.min(...ys):0;
-  snapshot();
-  const copies=copiedStrokes.map(st=>({...JSON.parse(JSON.stringify(st)),id:'s'+(++strokeId),points:st.points.map(q=>({...q,x:q.x-minX+ox,y:q.y-minY+oy}))}));
-  strokes.push(...copies);selectedStrokeIds=new Set(copies.map(st=>st.id));
-  clearLassoImageSelectionOnly();
-  copiedImages.forEach(im=>{
-   const clone=addImageCard(im.src,im.label);
-   clone.classList.remove('selected');
-   clone.style.width=im.width+'px';
-   clone.style.left=(ox+im.left-minX)+'px';
-   clone.style.top=(oy+im.top-minY)+'px';
-   clone.dataset.transferAccepted='1';
-   clone.classList.add('lasso-selected');selectedImages.add(clone);
-  });
-  redrawInk();pasteMenu?.remove();pasteMenu=null;toast('Selected items pasted');
+  const r=$('ink').getBoundingClientRect();
+  pasteCopiedItemsAt((x-r.left)/notesZoom,(y-r.top)/notesZoom);
+  pasteMenu?.remove();pasteMenu=null;
  };
  document.body.appendChild(pasteMenu);
  setTimeout(()=>{const close=ev=>{if(pasteMenu&&!pasteMenu.contains(ev.target)){pasteMenu.remove();pasteMenu=null;document.removeEventListener('pointerdown',close,true)}};document.addEventListener('pointerdown',close,true)},0);
 }
-function clearLassoImageSelectionOnly(){
- selectedImages.forEach(obj=>obj.classList.remove('lasso-selected'));selectedImages.clear();
-}
-
-$('notesArea').addEventListener('pointerdown',e=>{if(tool==='lasso')return;if(e.pointerType==='touch'||e.pointerType==='pen'){longPressOrigin={x:e.clientX,y:e.clientY};longPressTriggered=false;clearTimeout(longPressTimer);longPressTimer=setTimeout(()=>{if(copiedStrokes.length){longPressTriggered=true;if(drawing){drawing=false;activeStroke=null;selectionDrag=null;drawPointer=null;redrawInk()}showPasteMenu(longPressOrigin.x,longPressOrigin.y)}},650)}},true);
+$('notesArea').addEventListener('pointerdown',e=>{if(tool==='lasso')return;if(e.pointerType==='touch'||e.pointerType==='pen'){longPressOrigin={x:e.clientX,y:e.clientY};longPressTriggered=false;clearTimeout(longPressTimer);longPressTimer=setTimeout(()=>{if(copiedStrokes.length||copiedImages.length){longPressTriggered=true;if(drawing){drawing=false;activeStroke=null;selectionDrag=null;drawPointer=null;redrawInk()}showPasteMenu(longPressOrigin.x,longPressOrigin.y)}},650)}},true);
 $('notesArea').addEventListener('pointermove',e=>{if(longPressOrigin&&Math.hypot(e.clientX-longPressOrigin.x,e.clientY-longPressOrigin.y)>12){clearTimeout(longPressTimer);longPressOrigin=null}},true);
 ['pointerup','pointercancel'].forEach(ev=>$('notesArea').addEventListener(ev,()=>{clearTimeout(longPressTimer);longPressOrigin=null},true));
 
