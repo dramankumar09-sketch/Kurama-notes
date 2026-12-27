@@ -293,6 +293,95 @@ body{background:#fff8f3}
  .bulkActions button{font-size:12px;padding:8px 10px}
 }
 
+
+/* KURAMA 2.0 — focus workspace, vector ink and pencil settings */
+.app.studyView .top,
+.app.studyView #notesPane>.paneHead,
+.app.studyView #tools,
+.app.studyView .notesZoomBar,
+.app.studyView #notesPane>.status{display:none!important}
+.app.studyView .workspace{flex:1;min-height:0}
+.app.studyView #notesPane{display:flex;width:100%!important;flex:1 1 100%;min-height:0;background:#fff}
+.app.studyView #notesArea{flex:1;min-height:0;padding:76px 0 20px;background:#fff;touch-action:none}
+.app.studyView #paper{background-color:#fff!important;will-change:transform}
+.app.studyView #pdfBubble,.app.studyView #studyFloatBar{display:none!important}
+.notesFocusToolbar{display:none;position:fixed;left:18px;right:18px;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:1320;height:54px;align-items:center;justify-content:space-between;gap:12px;padding:5px 12px;background:rgba(255,255,255,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid #dce4ee;border-radius:28px;box-shadow:0 4px 20px #17202b16}
+.app.studyView #notesFocusToolbar{display:flex}
+.focusToolbarGroup{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.focusToolbarGroup button,.focusLockBtn,.focusMorePens{width:38px;height:38px;border:0;border-radius:13px;background:transparent;color:#2868b2;font-size:22px;font-weight:800;padding:0;touch-action:manipulation}
+.focusToolbarGroup button:first-child{font-size:28px}
+.focusPencilRack{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;flex:1;overflow-x:auto;overflow-y:visible;scrollbar-width:none}
+.focusPencilRack::-webkit-scrollbar{display:none}
+.focusPen{position:relative;display:flex;align-items:center;justify-content:center;width:39px;height:44px;min-width:34px;border:1px solid transparent;border-radius:13px;background:transparent;padding:2px;touch-action:manipulation}
+.focusPen.active{background:#eaf2fc;border-color:#bdd3ec}
+.pencilBody{position:relative;display:block;width:10px;height:35px;border-radius:4px 4px 2px 2px;background:linear-gradient(90deg,#d7dbe0,#fff 36%,var(--pencil-color) 37% 65%,#d6dbe1 66%);box-shadow:0 2px 4px #17202b20;transform:rotate(2deg)}
+.pencilBody:before{content:"";position:absolute;left:1px;top:-7px;border-left:4px solid transparent;border-right:4px solid transparent;border-bottom:8px solid var(--pencil-tip)}
+.pencilBody:after{content:"";position:absolute;left:0;bottom:-3px;width:10px;height:4px;border-radius:0 0 4px 4px;background:var(--pencil-color)}
+.pencil-blue{--pencil-color:#2868b2;--pencil-tip:#d8c6aa}
+.pencil-brown{--pencil-color:#a85a3c;--pencil-tip:#e3c5a7}
+.pencil-yellow{--pencil-color:#e9b321;--pencil-tip:#e4c7a4}
+.pencil-pink{--pencil-color:#ff49b2;--pencil-tip:#f4c1b1}
+.pencil-green{--pencil-color:#168b37;--pencil-tip:#c8ae91}
+.pencil-black{--pencil-color:#26384e;--pencil-tip:#d9c7a7}
+.eraserBody{display:block;width:13px;height:33px;border-radius:6px 6px 3px 3px;background:linear-gradient(90deg,#c6ccd4,#fff,#aeb8c4);box-shadow:0 2px 5px #17202b20;transform:rotate(2deg)}
+.focusMorePens{font-size:24px;border-radius:50%;border:1px solid #e1e7ee;background:#fff;min-width:34px}
+.focusLockBtn{width:42px;height:42px;border-radius:50%;background:#eef5fc;font-size:19px}
+.focusLockBtn.active{background:#172b43;color:#fff}
+.notesFocusHud{display:none;position:fixed;left:18px;right:18px;top:calc(env(safe-area-inset-top,0px) + 70px);z-index:1310;align-items:flex-start;justify-content:space-between;pointer-events:none}
+.app.studyView #notesFocusHud{display:flex}
+.focusZoomPill,.focusPagePill{display:flex;align-items:center;gap:7px;height:34px;padding:3px 9px;border-radius:19px;background:rgba(83,88,95,.78);color:#fff;box-shadow:0 2px 8px #17202b16;pointer-events:auto}
+.focusZoomPill button,.focusPagePill button{border:0;background:transparent;color:#fff;font-size:18px;font-weight:800;padding:0 4px;min-width:20px;touch-action:manipulation}
+.focusZoomPill button#focusZoomReadout{font-size:14px;min-width:52px}
+.focusPagePill strong{font-size:14px;font-weight:750;min-width:30px;text-align:center}
+.focusZoomSliderWrap{position:absolute;left:0;top:42px;display:flex;align-items:center;gap:8px;width:230px;padding:10px 12px;background:#fff;border:1px solid #dce4ee;border-radius:15px;box-shadow:0 6px 24px #17202b20;pointer-events:auto}
+.focusZoomSliderWrap input{width:165px;accent-color:#2868b2}
+.focusZoomSliderWrap span{font-size:12px;font-weight:800;color:#425065;min-width:38px}
+.focusHiddenPens{position:fixed;top:calc(env(safe-area-inset-top,0px) + 66px);right:70px;z-index:1350;display:flex;flex-direction:column;gap:4px;min-width:150px;padding:9px;background:#fff;border:1px solid #dce4ee;border-radius:15px;box-shadow:0 8px 28px #17202b24}
+.focusHiddenPens button{border:0;background:transparent;text-align:left;padding:9px 10px;border-radius:9px;font-weight:700;color:#34445a}
+.focusHiddenPens button:active{background:#edf4fb}
+.focusHiddenPensTitle{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:#8792a0;padding:4px 9px;font-weight:800}
+.penSettingsPopover{position:fixed;right:24px;top:calc(env(safe-area-inset-top,0px) + 72px);z-index:1360;width:min(390px,calc(100vw - 28px));max-height:calc(100dvh - 110px);overflow:auto;padding:13px 15px 12px;background:rgba(255,255,255,.96);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid #dce2ea;border-radius:24px;box-shadow:0 12px 38px #17202b2b;color:#17202b}
+.penSettingsHeader{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:9px;margin-bottom:12px}
+.penSettingsHeader strong{text-align:center;font-size:15px;font-weight:850}
+.penSettingsHeader button{border:1px solid #e2e7ee;border-radius:20px;background:#fff;color:#2868b2;padding:8px 11px;font-size:12px;font-weight:800}
+.penSettingRow{margin:13px 2px 15px}
+.penSettingRow label{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:7px;font-size:14px;font-weight:650;color:#27313d}
+.penSettingRow label span{display:flex;align-items:center;gap:6px;font-size:13px;font-variant-numeric:tabular-nums}
+.penSettingRow label span button{border:0;background:transparent;color:#2868b2;font-size:18px;padding:0 2px}
+.penSettingRow label span b{min-width:27px;text-align:center}
+.penSettingRow input[type=range]{width:100%;accent-color:#2868b2;touch-action:pan-y}
+.penStrokeStyles{display:flex;gap:9px;border-bottom:1px solid #e7ebf0;padding:0 0 13px;margin:0 0 12px}
+.penStrokeStyles button{flex:1;border:0;border-radius:18px;background:#f1f2f4;padding:8px;color:#17202b;font-size:18px;font-weight:800}
+.penStrokeStyles button.selected{background:#dceaf8;box-shadow:inset 0 0 0 1px #91b4dd;color:#2868b2}
+.penColorHeading{display:flex;justify-content:space-between;align-items:center;margin:4px 2px 8px;font-size:14px;font-weight:750}
+.penColorHeading button{border:0;background:transparent;color:#2868b2;font-size:20px}
+.penColorHeading input{width:1px;height:1px;opacity:0;position:absolute;pointer-events:none}
+.penColorGrid{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;padding:3px 3px 10px}
+.penColorGrid button{width:30px;height:30px;justify-self:center;border-radius:50%;border:2px solid #fff;background:var(--swatch);box-shadow:0 0 0 1px #d9dfe7}
+.penColorGrid button.selected{outline:2px solid #2868b2;outline-offset:2px}
+.penAdvancedOptions{display:flex;flex-direction:column;gap:11px;padding:10px 3px;border-top:1px solid #e7ebf0;font-size:12px;color:#596577}
+.penAdvancedOptions label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.penAdvancedOptions input[type=range]{accent-color:#2868b2}
+.penAdvancedOptions p{margin:0;color:#8992a0}
+.penRemoveFromRack{display:block;margin:8px auto 0;border:0;background:transparent;color:#e53935;font-size:13px;font-weight:850;padding:8px 14px}
+.inkLiveVector{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2.6}
+.inkVector{will-change:contents}
+#paperStage{contain:layout style}
+#paper{will-change:transform}
+@media(max-width:650px){
+ .notesFocusToolbar{left:7px;right:7px;top:calc(env(safe-area-inset-top,0px) + 5px);height:48px;padding:4px 6px;gap:5px}
+ .focusToolbarGroup{gap:1px}
+ .focusToolbarGroup button{width:31px;height:34px;font-size:19px}
+ .focusPen{width:31px;min-width:28px;height:38px}
+ .pencilBody{height:29px}
+ .focusLockBtn{width:34px;height:34px}
+ .focusPencilRack{gap:3px}
+ .notesFocusHud{left:9px;right:9px;top:calc(env(safe-area-inset-top,0px) + 61px)}
+ .penSettingsPopover{right:8px;top:calc(env(safe-area-inset-top,0px) + 62px);width:min(360px,calc(100vw - 16px));padding:11px 12px}
+ .penColorGrid button{width:26px;height:26px}
+ .app.studyView #notesArea{padding-top:68px}
+}
+
 </style>
 <link rel="icon" type="image/png" sizes="180x180" href="./apple-touch-icon.png?v=7">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=7">
@@ -393,7 +482,7 @@ body{background:#fff8f3}
   <div id="deleteConfirmShade" class="actionShade hidden" role="dialog" aria-modal="true"><div class="actionPanel"><h2 id="confirmDeleteTitle">Delete item?</h2><p class="settingsInfo" id="confirmDeleteHint"></p><button id="deleteConfirmYes" class="danger">Delete permanently</button><button id="deleteConfirmNo" class="closeAction">Cancel</button></div></div>
 </div>
 <div class="app hidden">
-<header class="top"><div><div class="brand">KURAMA</div><div class="sub">MEDICAL NOTES STUDIO · PROTOTYPE 1.9</div></div><div class="actions"><button id="libraryBtn" type="button">⌂ Library</button><button id="saveBtn" title="Save notes on this device">Save</button><button id="helpBtn">How to use</button></div></header>
+<header class="top"><div><div class="brand">KURAMA</div><div class="sub">MEDICAL NOTES STUDIO · PROTOTYPE 2.0</div></div><div class="actions"><button id="libraryBtn" type="button">⌂ Library</button><button id="saveBtn" title="Save notes on this device">Save</button><button id="helpBtn">How to use</button></div></header>
 <main class="workspace" id="workspace">
 <section class="pane pdfPane" id="pdfPane" style="width:50%"><div class="paneHead"><span class="paneTitle">📄 PDF READER</span><div class="actions"><button id="pdfFocusBtn" type="button" title="Read and annotate PDF full screen">⛶ Focus PDF</button><button id="pdfStudyViewBtn" type="button" title="Hide PDF controls for full-screen study">⛶ Study Screen</button><button class="btn primary" id="importPdfBtn" type="button">＋ Import PDF</button></div></div><div class="toolbar"><button class="tool" id="prevPage">‹</button><span class="small" id="pageLabel">No PDF loaded</span><button class="tool" id="nextPage">›</button><button class="tool" id="zoomOut">−</button><button class="tool" id="zoomIn">＋</button><button class="tool" id="addText">Add selected text →</button><button class="tool" id="cropBtn">Crop image</button><button class="tool" id="pdfAnnotateBtn">✎ Annotate PDF</button><select class="tool" id="pdfPenType" aria-label="PDF pen type"><option value="pen">Pen</option><option value="highlighter">Highlighter</option><option value="pencil">Pencil</option><option value="eraser">Eraser</option></select><input class="tool" id="pdfPenColor" type="color" value="#202b3a" title="PDF ink colour" style="width:42px;padding:3px"><label class="tool" style="font-size:11px">Size <input id="pdfPenWidth" type="range" min="1" max="24" step="0.5" value="2" style="width:72px;vertical-align:middle"></label><button class="tool" id="pdfUndoBtn">↶ Undo PDF</button></div><div class="pdfScroll" id="pdfScroll"><div class="empty" id="pdfEmpty"><div class="big">📚</div><b>Bring your textbook into KURAMA</b><span>Import a PDF, select text and send it to your notes, or crop a diagram.</span><button class="btn primary" id="choosePdfBtn" type="button">Choose PDF</button></div><div id="pdfPages"></div></div><div class="status"><span id="pdfStatus">If buttons do nothing, open this HTML file in Safari or Chrome—not the Files/ChatGPT preview.</span><span>PDF panel</span></div></section>
 <div class="divider" id="divider" title="Drag to resize panels"></div>
@@ -401,9 +490,92 @@ body{background:#fff8f3}
 <div class="penQuick"><button class="dockIcon" id="undo" title="Undo">↶</button><button class="dockIcon" id="redoInk" title="Redo">↷</button><button class="dockIcon" id="clearNotes" title="Clear handwriting">▤</button><span class="dockDivider"></span><button class="quickPen active" data-quick-pen="pen" title="Pen">✎</button><button class="quickPen" data-quick-pen="highlighter" title="Highlighter">▰</button><button class="quickPen" data-quick-pen="lasso" title="Lasso">◌</button><button class="quickPen" data-quick-pen="eraser" title="Eraser">▱</button><button class="addPenTool" id="penTypeButton" type="button">＋ Add tool ▾</button><div class="penTypeMenu hidden" id="penTypeMenu"><button data-pen="flow">♧ Flow Pen</button><button data-pen="art">✎ Art Pen</button><button data-pen="pen">✎ Pen</button><button data-pen="ballpoint">✐ Ballpoint Pen</button><button data-pen="technical">✎ Technical Pen</button><button data-pen="pencil">✏ Pencil</button><button data-pen="highlighter">▰ Highlighter</button><button data-pen="eraser">▱ Eraser</button><button data-pen="lasso">◌ Lasso</button><button data-pen="laser">➤ Laser Pen</button></div></div>
 <div class="penTips" aria-label="Pen colours"><button class="penTip active" data-color="#202b3a" title="Black"><i style="--tip:#202b3a"></i></button><button class="penTip" data-color="#2868b2" title="Blue"><i style="--tip:#2868b2"></i></button><button class="penTip" data-color="#e53935" title="Red"><i style="--tip:#e53935"></i></button><button class="penTip" data-color="#c026d3" title="Purple"><i style="--tip:#c026d3"></i></button><button class="penTip" data-color="#f59e0b" title="Orange"><i style="--tip:#f59e0b"></i></button><button class="penTip" data-color="#16834a" title="Green"><i style="--tip:#16834a"></i></button><input type="color" id="color" value="#202b3a" title="Custom colour"></div>
 <div class="penSettings"><label class="thicknessControl" for="width"><span>Thickness</span><input id="width" type="range" min="0.5" max="12" step="0.1" value="2" title="Pen thickness"><output id="widthValue" for="width">2.0</output></label><button class="tool" data-tool="text">T Text</button><span class="small">Two fingers to zoom · Apple Pencil to write</span><span class="selectionActions hidden" id="selectionActions"><span class="lassoHint" id="selectionCount">Selected</span><button type="button" id="lassoActionsBtn">⋯ Actions</button><button type="button" id="deleteSelection" class="deleteSelection">Delete</button><button type="button" id="deselectInk">Deselect</button></span></div>
-</div><div class="notesZoomBar"><span class="small">Workspace zoom</span><button id="notesZoomOut" type="button">−</button><span class="zoomLabel" id="notesZoomLabel">100%</span><button id="notesZoomIn" type="button">＋</button><button id="notesZoomReset" type="button">100%</button><span class="small">Max 1000%</span></div><div class="notesArea" id="notesArea"><div id="paperStage"><div class="paper" id="paper"><canvas class="ink" id="ink"></canvas><svg class="inkVector" id="inkVector" aria-hidden="true"></svg><div class="noteItems" id="noteItems"></div></div></div></div><div class="status"><span id="noteStatus">Ready · Draw with finger or stylus</span><span>Autosave in this browser</span></div></section>
-</main><button id="pdfBubble" class="pdfBubble" type="button" aria-label="Return to PDF" title="Open PDF and notes side by side">📄 PDF</button><button id="notesBackBubble" class="notesBackBubble" type="button" aria-label="Return to notes" title="Return to PDF and notes side by side">✍ Notes</button><div id="pdfStudyFloatBar" class="pdfStudyFloatBar"><button id="pdfStudyInkBtn" type="button">✎ Writing on</button><button id="pdfStudyToolsBtn" type="button">↗ Show tools</button><button id="pdfStudyNotesBtn" type="button">✍ Notes</button><button id="pdfStudyLockBtn" class="lockAction" type="button">🔒 Lock screen</button></div><div id="studyFloatBar" class="studyFloatBar"><button id="studyToolsBtn" type="button">✎ Tools</button><button id="studyLockBtn" class="lockAction" type="button">🔒 Lock screen</button></div><div id="studyLockShield" class="studyLockShield" aria-label="Workspace locked"><button id="studyUnlockBtn" class="studyUnlockBtn" type="button">🔒 Locked · Tap to unlock</button></div></div>
-<div class="modalShade hidden" id="helpModal"><div class="modal"><h2>Welcome to KURAMA 1.9</h2><p><b>PDF:</b> Import a PDF. Select text with touch/mouse and tap “Add selected text”. Use “Crop image”, then drag over a diagram to place it in notes.</p><p><b>Notes:</b> Write with Apple Pencil or stylus. Choose a pen style and colour, pinch with two fingers to zoom, then pan the enlarged white canvas. Use Lasso to circle strokes, drag the selection to move it, or Delete to remove it. Add a flowchart box or switch paper style.</p><p><b>Resize:</b> Drag the divider between PDF and notes. Your notes are saved locally in this browser; this is an early prototype, not yet a native iPad app.</p><div class="modalFoot"><button class="primary" id="closeHelp">Got it</button></div></div></div>
+</div><div class="notesZoomBar"><span class="small">Workspace zoom</span><button id="notesZoomOut" type="button">−</button><span class="zoomLabel" id="notesZoomLabel">100%</span><button id="notesZoomIn" type="button">＋</button><button id="notesZoomReset" type="button">100%</button><span class="small">Max 1000%</span></div><div class="notesArea" id="notesArea"><div id="paperStage"><div class="paper" id="paper"><canvas class="ink" id="ink"></canvas><svg class="inkVector" id="inkVector" aria-hidden="true"></svg><svg class="inkLiveVector" id="inkLiveVector" aria-hidden="true"></svg><div class="noteItems" id="noteItems"></div></div></div></div><div class="status"><span id="noteStatus">Ready · Draw with finger or stylus</span><span>Autosave in this browser</span></div></section>
+</main><button id="pdfBubble" class="pdfBubble" type="button" aria-label="Return to PDF" title="Open PDF and notes side by side">📄 PDF</button><button id="notesBackBubble" class="notesBackBubble" type="button" aria-label="Return to notes" title="Return to PDF and notes side by side">✍ Notes</button><div id="pdfStudyFloatBar" class="pdfStudyFloatBar"><button id="pdfStudyInkBtn" type="button">✎ Writing on</button><button id="pdfStudyToolsBtn" type="button">↗ Show tools</button><button id="pdfStudyNotesBtn" type="button">✍ Notes</button><button id="pdfStudyLockBtn" class="lockAction" type="button">🔒 Lock screen</button></div><div id="studyFloatBar" class="studyFloatBar"><button id="studyToolsBtn" type="button">✎ Tools</button><button id="studyLockBtn" class="lockAction" type="button">🔒 Lock screen</button></div>
+
+<div id="notesFocusToolbar" class="notesFocusToolbar" aria-label="Notebook focus tools">
+ <div class="focusToolbarGroup">
+  <button id="notesFocusBack" type="button" title="Back to notebook">‹</button>
+  <button id="focusUndo" type="button" title="Undo">↶</button>
+  <button id="focusRedo" type="button" title="Redo">↷</button>
+ </div>
+ <div id="focusPencilRack" class="focusPencilRack" aria-label="Pencil tools">
+  <button class="focusPen active" data-focus-pen="pen" type="button" title="Pen"><span class="pencilBody pencil-blue"></span></button>
+  <button class="focusPen" data-focus-pen="ballpoint" type="button" title="Ballpoint Pen"><span class="pencilBody pencil-brown"></span></button>
+  <button class="focusPen" data-focus-pen="pencil" type="button" title="Pencil"><span class="pencilBody pencil-yellow"></span></button>
+  <button class="focusPen" data-focus-pen="highlighter" type="button" title="Highlighter"><span class="pencilBody pencil-pink"></span></button>
+  <button class="focusPen" data-focus-pen="technical" type="button" title="Technical Pen"><span class="pencilBody pencil-green"></span></button>
+  <button class="focusPen" data-focus-pen="art" type="button" title="Art Pen"><span class="pencilBody pencil-black"></span></button>
+  <button class="focusPen" data-focus-pen="eraser" type="button" title="Eraser"><span class="eraserBody"></span></button>
+  <button id="focusMorePens" class="focusMorePens" type="button" title="More tools">＋</button>
+ </div>
+ <button id="focusLockBtn" class="focusLockBtn" type="button" title="Lock the writing surface">♙</button>
+</div>
+<div id="focusHiddenPens" class="focusHiddenPens hidden">
+ <div class="focusHiddenPensTitle">More tools</div>
+ <button data-restore-pen="flow" type="button">Flow Pen</button>
+ <button data-restore-pen="laser" type="button">Laser Pen</button>
+ <button data-restore-pen="lasso" type="button">Lasso</button>
+ <button data-restore-pen="text" type="button">Text</button>
+</div>
+<div id="notesFocusHud" class="notesFocusHud">
+ <div class="focusZoomPill">
+  <button id="focusZoomMinus" type="button" aria-label="Zoom out">−</button>
+  <button id="focusZoomReadout" type="button" title="Set zoom">100%</button>
+  <button id="focusZoomPlus" type="button" aria-label="Zoom in">＋</button>
+ </div>
+ <div id="focusZoomSliderWrap" class="focusZoomSliderWrap hidden">
+  <input id="focusZoomSlider" type="range" min="50" max="1000" step="10" value="100" aria-label="Notebook zoom">
+  <span id="focusZoomSliderValue">100%</span>
+ </div>
+ <div class="focusPagePill">
+  <button id="focusPagePrevious" type="button" aria-label="Previous page">‹</button>
+  <strong id="focusPageCount">1/2</strong>
+  <button id="focusPageNext" type="button" aria-label="Next page">›</button>
+ </div>
+</div>
+<div id="penSettingsPopover" class="penSettingsPopover hidden" role="dialog" aria-label="Pencil settings">
+ <div class="penSettingsHeader">
+  <button id="penSettingsReset" type="button">Reset</button>
+  <strong id="penSettingsTitle">Ballpoint Pen</strong>
+  <button id="penSettingsAdvanced" type="button">Advanced</button>
+ </div>
+ <div class="penSettingRow"><label for="penStability">Stability <span id="penStabilityValue">0</span></label><input id="penStability" type="range" min="0" max="100" value="0"></div>
+ <div class="penSettingRow"><label for="penThickness">Thickness <span><button id="penThicknessMinus" type="button">−</button> <b id="penThicknessValue">1.1</b> <button id="penThicknessPlus" type="button">＋</button></span></label><input id="penThickness" type="range" min="0.2" max="12" step="0.1" value="1.1"></div>
+ <div class="penSettingRow"><label for="penConcentration">Concentration <span id="penConcentrationValue">100%</span></label><input id="penConcentration" type="range" min="5" max="100" step="1" value="100"></div>
+ <div class="penStrokeStyles">
+  <button class="selected" data-pen-style="solid" type="button" aria-label="Smooth stroke">〰</button>
+  <button data-pen-style="dotted" type="button" aria-label="Dotted stroke">·····</button>
+  <button data-pen-style="dashed" type="button" aria-label="Dashed stroke">﹏﹏</button>
+ </div>
+ <div class="penColorHeading">Color <button id="penCustomColor" type="button" title="Custom colour">◉</button><input id="penColorInput" type="color" value="#202b3a" aria-label="Custom pen colour"></div>
+ <div id="penColorGrid" class="penColorGrid">
+  <button data-pen-color="#202b3a" style="--swatch:#202b3a" type="button" aria-label="Black"></button>
+  <button data-pen-color="#e53935" style="--swatch:#e53935" type="button" aria-label="Red"></button>
+  <button data-pen-color="#2868b2" style="--swatch:#2868b2" type="button" aria-label="Blue"></button>
+  <button data-pen-color="#ffffff" style="--swatch:#ffffff" type="button" aria-label="White"></button>
+  <button data-pen-color="#8ec7e8" style="--swatch:#8ec7e8" type="button" aria-label="Light blue"></button>
+  <button data-pen-color="#f4b8ce" style="--swatch:#f4b8ce" type="button" aria-label="Pink"></button>
+  <button data-pen-color="#84b59a" style="--swatch:#84b59a" type="button" aria-label="Sage"></button>
+  <button data-pen-color="#b9a5ef" style="--swatch:#b9a5ef" type="button" aria-label="Lilac"></button>
+  <button data-pen-color="#ff6b00" style="--swatch:#ff6b00" type="button" aria-label="Orange"></button>
+  <button data-pen-color="#d000d8" style="--swatch:#d000d8" type="button" aria-label="Magenta"></button>
+  <button data-pen-color="#11c914" style="--swatch:#11c914" type="button" aria-label="Green"></button>
+  <button data-pen-color="#005bd8" style="--swatch:#005bd8" type="button" aria-label="Deep blue"></button>
+  <button data-pen-color="#a85a3c" style="--swatch:#a85a3c" type="button" aria-label="Brown"></button>
+  <button data-pen-color="#f5aa00" style="--swatch:#f5aa00" type="button" aria-label="Yellow"></button>
+  <button data-pen-color="#ff244b" style="--swatch:#ff244b" type="button" aria-label="Crimson"></button>
+  <button data-pen-color="#0c8b24" style="--swatch:#0c8b24" type="button" aria-label="Dark green"></button>
+ </div>
+ <div id="penAdvancedOptions" class="penAdvancedOptions hidden">
+  <label><input id="penPressureToggle" type="checkbox" checked> Apple Pencil pressure sensitivity</label>
+  <label for="penSmoothing">Stroke smoothing <input id="penSmoothing" type="range" min="0" max="100" value="35"></label>
+  <p>Settings are saved separately for each pencil.</p>
+ </div>
+ <button id="penRemoveFromRack" class="penRemoveFromRack" type="button">Remove from pencil bar</button>
+</div>
+<div id="studyLockShield" class="studyLockShield" aria-label="Workspace locked"><button id="studyUnlockBtn" class="studyUnlockBtn" type="button">🔒 Locked · Tap to unlock</button></div></div>
+<div class="modalShade hidden" id="helpModal"><div class="modal"><h2>Welcome to KURAMA 2.0</h2><p><b>PDF:</b> Import a PDF. Select text with touch/mouse and tap “Add selected text”. Use “Crop image”, then drag over a diagram to place it in notes.</p><p><b>Notes:</b> Write with Apple Pencil or stylus. Choose a pen style and colour, pinch with two fingers to zoom, then pan the enlarged white canvas. Use Lasso to circle strokes, drag the selection to move it, or Delete to remove it. Add a flowchart box or switch paper style.</p><p><b>Resize:</b> Drag the divider between PDF and notes. Your notes are saved locally in this browser; this is an early prototype, not yet a native iPad app.</p><div class="modalFoot"><button class="primary" id="closeHelp">Got it</button></div></div></div>
 <div id="toast" class="toast hidden"></div>
 <input id="pdfInput" type="file" accept="application/pdf,.pdf" hidden>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -432,7 +604,7 @@ function setNotesZoom(value,anchorX,anchorY){
  area.scrollTop=Math.max(0,contentY*next-y);
 }
 
-function fitCanvas(){let p=$('paper'),c=$('ink'),d=canvasRenderScale();c.width=Math.max(1,Math.round(p.offsetWidth*d));c.height=Math.max(1,Math.round(p.offsetHeight*d));c.style.width=p.offsetWidth+'px';c.style.height=p.offsetHeight+'px';let ctx=c.getContext('2d');ctx.setTransform(d,0,0,d,0,0);if(typeof redrawInk==='function')redrawInk();}
+function fitCanvas(){let p=$('paper'),c=$('ink');c.width=1;c.height=1;c.style.width=p.offsetWidth+'px';c.style.height=p.offsetHeight+'px';let ctx=c.getContext('2d');ctx.setTransform(1,0,0,1,0,0);if(typeof redrawInk==='function')redrawInk();}
 function layoutPaper(){
  const area=$('notesArea'),paper=$('paper'),available=Math.max(240,area.clientWidth);
  basePaperWidth=available;
@@ -446,14 +618,14 @@ function layoutPaper(){
  setNotesZoom(notesZoom);fitCanvas();
 }
 function addNotesPagePairs(){
- notePageCount+=2;
- basePaperHeight=Math.max(basePaperHeight,notePageHeight*notePageCount);
+ notePageCount=Math.max(2,notePageCount||2)+1;
+ basePaperHeight=notePageHeight*notePageCount;
  const paper=$('paper'),stage=$('paperStage');
  paper.style.height=basePaperHeight+'px';paper.style.minHeight=basePaperHeight+'px';
  stage.style.height=basePaperHeight*notesZoom+'px';
  paper.style.setProperty('--note-page-height',notePageHeight+'px');
- fitCanvas();saveCurrentNotebook();
- setStatus('Two new note pages added · keep writing');
+ fitCanvas();saveCurrentNotebook();updateFocusPageIndicator();
+ setStatus('New page added · keep writing');
 }
 function extendNotesPagesForY(y){
  if(!Number.isFinite(y))return;
@@ -517,7 +689,7 @@ function redrawInk(){
  $('selectionActions').classList.toggle('hidden',!selectedStrokeIds.size);
  $('selectionCount').textContent=selectedStrokeIds.size+' stroke'+(selectedStrokeIds.size===1?'':'s')+' selected';
 }
-function coords(e){let r=$('ink').getBoundingClientRect();return{x:(e.clientX-r.left)/notesZoom,y:(e.clientY-r.top)/notesZoom}}
+function coords(e){let r=$('ink').getBoundingClientRect();const realPen=e.pointerType==='pen'&&Number.isFinite(e.pressure)&&e.pressure>0;return{x:(e.clientX-r.left)/notesZoom,y:(e.clientY-r.top)/notesZoom,pressure:realPen?Math.max(.05,Math.min(1,e.pressure)):.5,realPressure:realPen}}
 function pointInPolygon(p,poly){let inside=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){let a=poly[i],b=poly[j];if(((a.y>p.y)!=(b.y>p.y))&&(p.x<(b.x-a.x)*(p.y-a.y)/(b.y-a.y)+a.x))inside=!inside}return inside}
 
 function distanceToSegment(p,a,b){const dx=b.x-a.x,dy=b.y-a.y,len=dx*dx+dy*dy;if(!len)return Math.hypot(p.x-a.x,p.y-a.y);const t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.y-a.y)*dy)/len));return Math.hypot(p.x-(a.x+t*dx),p.y-(a.y+t*dy))}
@@ -565,8 +737,8 @@ function finishStroke(){
 }
 function selectByLasso(poly){if(poly.length<3)return;selectedStrokeIds.clear();for(const st of strokes){if(st.points.some(q=>pointInPolygon(q,poly)))selectedStrokeIds.add(st.id)}redrawInk();closeLassoMenu();setStatus(selectedStrokeIds.size?'Lasso selected '+selectedStrokeIds.size+' stroke(s) · tap inside selection for actions':'No handwriting inside lasso');}
 $('ink').addEventListener('pointerdown',e=>{if(pinchActive)return;const p=coords(e);if(tool==='text'){let t=prompt('Enter note text');if(t)addTextCard(t,p.x,p.y);return}if(tool==='lasso'&&selectedStrokeIds.size){const selected=strokes.filter(st=>selectedStrokeIds.has(st.id));let xs=[],ys=[];selected.forEach(st=>st.points.forEach(q=>{xs.push(q.x);ys.push(q.y)}));if(xs.length&&p.x>=Math.min(...xs)-12/notesZoom&&p.x<=Math.max(...xs)+12/notesZoom&&p.y>=Math.min(...ys)-12/notesZoom&&p.y<=Math.max(...ys)+12/notesZoom){selectionDrag={start:p,last:p,ids:[...selectedStrokeIds],moved:false};drawing=true;drawPointer=e.pointerId;try{$('ink').setPointerCapture(e.pointerId)}catch(_){}return}}if(tool==='lasso'){drawing=true;drawPointer=e.pointerId;lassoPath=[p];try{$('ink').setPointerCapture(e.pointerId)}catch(_){}redrawInk();return}
-extendNotesPagesForY(p.y);snapshot();drawing=true;drawPointer=e.pointerId;try{$('ink').setPointerCapture(e.pointerId)}catch(_){}const base=Number($('width').value)/notesZoom;activeStroke={id:'s'+(++strokeId),points:[p],lastMoveAt:Date.now(),color:tool==='eraser'?'#000':$('color').value,width:base*(tool==='pencil'?.72:tool==='highlighter'?4:tool==='art'?1.8:tool==='flow'?1.35:tool==='technical'?.65:1),alpha:tool==='highlighter'?.25:tool==='pencil'?.62:tool==='laser'?.75:1,erase:tool==='eraser',dash:tool==='laser'?[5/notesZoom,4/notesZoom]:[]};redrawInk();});
-$('ink').addEventListener('pointermove',e=>{if(!drawing||e.pointerId!==drawPointer||pinchActive)return;const p=coords(e);if(selectionDrag){const g=selectionDrag;if(!g.moved&&Math.hypot(p.x-g.start.x,p.y-g.start.y)<6/notesZoom)return;if(!g.moved){snapshot();g.moved=true}const dx=p.x-g.last.x,dy=p.y-g.last.y;strokes.forEach(st=>{if(g.ids.includes(st.id))st.points.forEach(q=>{q.x+=dx;q.y+=dy})});g.last=p;redrawInk();return}if(tool==='lasso'){lassoPath.push(p);redrawInk();return}if(activeStroke){extendNotesPagesForY(p.y);const coalesced=e.getCoalescedEvents?e.getCoalescedEvents():[e];coalesced.forEach(ev=>{const q=coords(ev);const prev=activeStroke.points[activeStroke.points.length-1];if(Math.hypot(q.x-prev.x,q.y-prev.y)>.12)activeStroke.points.push(q)});activeStroke.lastMoveAt=Date.now();clearTimeout(shapeHoldTimer);const heldStroke=activeStroke;shapeHoldTimer=setTimeout(()=>{if(activeStroke!==heldStroke||Date.now()-heldStroke.lastMoveAt<500)return;const shape=recognizeHeldShape(heldStroke);if(shape){heldStroke.points=shape;heldStroke.shape='auto';heldStroke.holdCorrected=true;redrawInk();setStatus('Straightened · lift Apple Pencil when ready')}} ,520);redrawInk();}});
+extendNotesPagesForY(p.y);snapshot();drawing=true;drawPointer=e.pointerId;try{$('ink').setPointerCapture(e.pointerId)}catch(_){}const penCfg=currentPenSettings();const base=Number(penCfg.thickness||$('width').value);activeStroke={id:'s'+(++strokeId),points:[p],lastMoveAt:Date.now(),color:penCfg.color||$('color').value,width:base,alpha:Math.max(.05,Math.min(1,(Number(penCfg.concentration)||100)/100))*(tool==='highlighter'?.32:1),erase:tool==='eraser',dash:penCfg.style==='dotted'?[1/notesZoom,3/notesZoom]:penCfg.style==='dashed'?[7/notesZoom,5/notesZoom]:tool==='laser'?[5/notesZoom,4/notesZoom]:[],toolType:tool,thinning:tool==='highlighter'?0:tool==='pencil'?.72:tool==='technical'?.12:.48,simulatePressure:e.pointerType!=='pen',stability:Number(penCfg.stability)||0,smoothing:Number(penCfg.smoothing)||0};renderLiveInk(activeStroke);});
+$('ink').addEventListener('pointermove',e=>{if(!drawing||e.pointerId!==drawPointer||pinchActive)return;const p=coords(e);if(selectionDrag){const g=selectionDrag;if(!g.moved&&Math.hypot(p.x-g.start.x,p.y-g.start.y)<6/notesZoom)return;if(!g.moved){snapshot();g.moved=true}const dx=p.x-g.last.x,dy=p.y-g.last.y;strokes.forEach(st=>{if(g.ids.includes(st.id))st.points.forEach(q=>{q.x+=dx;q.y+=dy})});g.last=p;redrawInk();return}if(tool==='lasso'){lassoPath.push(p);redrawInk();return}if(activeStroke){extendNotesPagesForY(p.y);const packet=e.getCoalescedEvents?e.getCoalescedEvents():null;const coalesced=packet&&packet.length?packet:[e];coalesced.forEach(ev=>{const raw=coords(ev);const prev=activeStroke.points[activeStroke.points.length-1];const q=smoothInkPoint(raw,prev,activeStroke.stability||0);if(Math.hypot(q.x-prev.x,q.y-prev.y)>.08)activeStroke.points.push(q)});activeStroke.lastMoveAt=Date.now();clearTimeout(shapeHoldTimer);const heldStroke=activeStroke;shapeHoldTimer=setTimeout(()=>{if(activeStroke!==heldStroke||Date.now()-heldStroke.lastMoveAt<500)return;const shape=recognizeHeldShape(heldStroke);if(shape){heldStroke.points=shape;heldStroke.shape='auto';heldStroke.holdCorrected=true;renderLiveInk(heldStroke);setStatus('Straightened · lift Apple Pencil when ready')}} ,520);queueLiveInk(activeStroke);}});
 function stopDraw(e){if(!drawing)return;if(selectionDrag){const tapped=!selectionDrag.moved;selectionDrag=null;drawing=false;drawPointer=null;if(tapped)showLassoMenu();else{saveCurrentNotebook();setStatus('Lasso selection moved · press Save to keep your work')}return}if(tool==='lasso'){drawing=false;drawPointer=null;selectByLasso(lassoPath);lassoPath=[];return}if(activeStroke)finishStroke();drawPointer=null;}
 $('ink').addEventListener('pointerup',stopDraw);$('ink').addEventListener('pointercancel',stopDraw);
 let lassoClipboard=[];
@@ -1402,9 +1574,291 @@ $('libraryScreen').addEventListener('keydown',event=>{
  if(event.key==='Escape'&&!$('notebookDesignerShade').classList.contains('hidden'))closeNotebookDesigner();
 });
 
+
+// ===== KURAMA 2.0 — right-side notebook writing engine =====
+const penDefaults={
+ pen:{stability:10,thickness:2,concentration:100,color:'#202b3a',style:'solid',smoothing:35,pressure:true},
+ ballpoint:{stability:0,thickness:1.1,concentration:100,color:'#a85a3c',style:'solid',smoothing:25,pressure:true},
+ pencil:{stability:12,thickness:1.6,concentration:62,color:'#424b58',style:'solid',smoothing:45,pressure:true},
+ highlighter:{stability:8,thickness:8,concentration:34,color:'#ffd84d',style:'solid',smoothing:25,pressure:false},
+ technical:{stability:5,thickness:.8,concentration:100,color:'#2868b2',style:'solid',smoothing:30,pressure:true},
+ art:{stability:5,thickness:2.8,concentration:100,color:'#c026d3',style:'solid',smoothing:25,pressure:true},
+ eraser:{stability:0,thickness:12,concentration:100,color:'#000000',style:'solid',smoothing:0,pressure:false},
+ flow:{stability:18,thickness:2.5,concentration:100,color:'#16834a',style:'solid',smoothing:55,pressure:true},
+ laser:{stability:8,thickness:2,concentration:75,color:'#e53935',style:'dashed',smoothing:35,pressure:false},
+ lasso:{stability:0,thickness:1.5,concentration:100,color:'#202b3a',style:'solid',smoothing:0,pressure:false},
+ text:{stability:0,thickness:1,concentration:100,color:'#202b3a',style:'solid',smoothing:0,pressure:false}
+};
+let penSettingsByTool={};
+try{penSettingsByTool=JSON.parse(localStorage.getItem('kurama_pen_settings_v1')||'{}')||{}}catch(_){penSettingsByTool={}}
+function currentPenSettings(name=tool){
+ const base=penDefaults[name]||penDefaults.pen;
+ return Object.assign({},base,penSettingsByTool[name]||{});
+}
+function persistPenSettings(){try{localStorage.setItem('kurama_pen_settings_v1',JSON.stringify(penSettingsByTool))}catch(_){}}
+function updatePenSetting(name,key,value){
+ const settings=currentPenSettings(name);settings[key]=value;penSettingsByTool[name]=settings;persistPenSettings();
+ if(name===tool){
+  $('width').value=settings.thickness;$('widthValue').textContent=Number(settings.thickness).toFixed(1);$('color').value=settings.color;
+ }
+}
+function smoothInkPoint(point,previous,stability){
+ const amount=Math.max(0,Math.min(.82,(Number(stability)||0)/125));
+ if(!amount)return point;
+ return{
+  x:previous.x+(point.x-previous.x)*(1-amount),
+  y:previous.y+(point.y-previous.y)*(1-amount),
+  pressure:previous.pressure+(point.pressure-previous.pressure)*(1-amount),
+  realPressure:point.realPressure
+ };
+}
+function svgNumber(n){return Number(n).toFixed(2)}
+function freehandOutlinePath(stroke){
+ if(!stroke||!Array.isArray(stroke.points)||stroke.points.length<2)return '';
+ if(!window.kuramaGetStroke||stroke.shape==='auto'||stroke.dash?.length)return '';
+ try{
+  const points=stroke.points.map(point=>[point.x,point.y,Number(point.pressure)||.5]);
+  const outline=window.kuramaGetStroke(points,{
+   size:Math.max(.15,Number(stroke.width)||1),
+   thinning:Number.isFinite(stroke.thinning)?stroke.thinning:.48,
+   smoothing:Math.max(.05,Math.min(.95,(Number(stroke.smoothing)||0)/140+(Number(stroke.stability)||0)/300+.15)),
+   streamline:Math.max(0,Math.min(.85,(Number(stroke.stability)||0)/120)),
+   simulatePressure:!!stroke.simulatePressure,
+   last:true
+  });
+  if(!outline||outline.length<3)return '';
+  return 'M '+outline.map((point,index)=>(index?'L ':'')+svgNumber(point[0])+' '+svgNumber(point[1])).join(' ')+' Z';
+ }catch(error){return ''}
+}
+let liveInkFrame=0;
+function renderLiveInk(stroke){
+ const layer=$('inkLiveVector');if(!layer)return;
+ const width=Math.max(1,basePaperWidth||$('paper').offsetWidth),height=Math.max(1,basePaperHeight||$('paper').offsetHeight);
+ layer.setAttribute('viewBox','0 0 '+width+' '+height);layer.setAttribute('width',width);layer.setAttribute('height',height);
+ if(!stroke||!stroke.points||!stroke.points.length){layer.innerHTML='';return}
+ const color=/^#[0-9a-f]{3,8}$/i.test(stroke.color||'')?stroke.color:'#202b3a';
+ const outline=freehandOutlinePath(stroke);
+ if(outline)layer.innerHTML='<path d="'+outline+'" fill="'+color+'" fill-opacity="'+Math.max(.05,Math.min(1,Number(stroke.alpha??1)))+'" stroke="none"/>';
+ else layer.innerHTML='<path d="'+svgPath(stroke.points)+'" fill="none" stroke="'+color+'" stroke-opacity="'+Math.max(.05,Math.min(1,Number(stroke.alpha??1)))+'" stroke-width="'+Math.max(.1,Number(stroke.width)||1)+'" stroke-linecap="round" stroke-linejoin="round"'+(stroke.dash?.length?' stroke-dasharray="'+stroke.dash.join(' ')+'"':'')+'/>';
+}
+function queueLiveInk(stroke){
+ if(liveInkFrame)return;
+ liveInkFrame=requestAnimationFrame(()=>{liveInkFrame=0;if(activeStroke===stroke)renderLiveInk(stroke)});
+}
+function redrawInk(){
+ const canvas=$('ink'),ctx=canvas.getContext('2d'),layer=$('inkVector');
+ ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,1,1);
+ const width=Math.max(1,basePaperWidth||$('paper').offsetWidth),height=Math.max(1,basePaperHeight||$('paper').offsetHeight);
+ layer.setAttribute('viewBox','0 0 '+width+' '+height);layer.setAttribute('width',width);layer.setAttribute('height',height);
+ const all=strokes,defs=[],body=[];
+ const eraserMarkup=items=>items.filter(st=>st.erase&&st.points&&st.points.length).map(st=>'<path d="'+svgPath(st.points)+'" fill="none" stroke="#000" stroke-width="'+Math.max(.1,Number(st.width)||1)+'" stroke-linecap="round" stroke-linejoin="round"/>').join('');
+ if(legacyInkImage&&legacyInkImage.complete&&legacyInkImage.naturalWidth){
+  const erasers=eraserMarkup(all);let mask='';
+  if(erasers){mask='legacyMask';defs.push('<mask id="'+mask+'" maskUnits="userSpaceOnUse" x="0" y="0" width="'+width+'" height="'+height+'"><rect x="0" y="0" width="'+width+'" height="'+height+'" fill="#fff"/>'+erasers+'</mask>')}
+  body.push('<image href="'+svgSafe(legacyInkImage.src)+'" x="0" y="0" width="'+width+'" height="'+height+'" preserveAspectRatio="none"'+(mask?' mask="url(#'+mask+')"':'')+'/>');
+ }
+ all.forEach((stroke,index)=>{
+  if(stroke.erase||!stroke.points||!stroke.points.length)return;
+  const color=/^#[0-9a-f]{3,8}$/i.test(stroke.color||'')?stroke.color:'#202b3a';
+  const later=all.slice(index+1).filter(item=>item.erase),maskId='eraseMask'+index;
+  if(later.length)defs.push('<mask id="'+maskId+'" maskUnits="userSpaceOnUse" x="0" y="0" width="'+width+'" height="'+height+'"><rect x="0" y="0" width="'+width+'" height="'+height+'" fill="#fff"/>'+eraserMarkup(later)+'</mask>');
+  const outline=freehandOutlinePath(stroke);
+  if(outline){
+   body.push('<path d="'+outline+'" fill="'+color+'" fill-opacity="'+Math.max(.05,Math.min(1,Number(stroke.alpha??1)))+'" stroke="none"'+(later.length?' mask="url(#'+maskId+')"':'')+'/>');
+  }else{
+   const dash=Array.isArray(stroke.dash)&&stroke.dash.length?' stroke-dasharray="'+stroke.dash.map(Number).join(' ')+'"':'';
+   body.push('<path d="'+svgPath(stroke.points)+'" fill="none" stroke="'+color+'" stroke-width="'+Math.max(.05,Number(stroke.width)||1)+'" stroke-opacity="'+Math.max(0,Math.min(1,Number(stroke.alpha??1)))+'" stroke-linecap="round" stroke-linejoin="round"'+dash+(later.length?' mask="url(#'+maskId+')"':'')+'/>');
+  }
+ });
+ if(lassoPath.length>1&&tool==='lasso'&&drawing)body.push('<path d="'+svgPath(lassoPath)+'" fill="none" stroke="#8b5cf6" stroke-width="'+(1.6/notesZoom)+'" stroke-dasharray="'+(5/notesZoom)+' '+(4/notesZoom)+'" stroke-linecap="round"/>');
+ if(selectedStrokeIds.size){
+  const chosen=strokes.filter(st=>selectedStrokeIds.has(st.id));let xs=[],ys=[];
+  chosen.forEach(st=>(st.points||[]).forEach(point=>{xs.push(point.x);ys.push(point.y)}));
+  if(xs.length){
+   const pad=7/notesZoom,x=Math.min(...xs)-pad,y=Math.min(...ys)-pad,ww=Math.max(8/notesZoom,Math.max(...xs)-Math.min(...xs)+2*pad),hh=Math.max(8/notesZoom,Math.max(...ys)-Math.min(...ys)+2*pad);
+   body.push('<rect x="'+x+'" y="'+y+'" width="'+ww+'" height="'+hh+'" fill="none" stroke="#8b5cf6" stroke-width="'+(1.8/notesZoom)+'" stroke-dasharray="'+(5/notesZoom)+' '+(3/notesZoom)+'"/>');
+   [['#ff4d8d',x,y],['#18bfae',x+ww,y],['#ffb020',x,y+hh],['#4285f4',x+ww,y+hh]].forEach(([color,cx,cy])=>body.push('<circle cx="'+cx+'" cy="'+cy+'" r="'+(4.5/notesZoom)+'" fill="'+color+'" stroke="#fff" stroke-width="'+(1/notesZoom)+'"/>'));
+  }
+ }
+ layer.innerHTML=(defs.length?'<defs>'+defs.join('')+'</defs>':'')+body.join('');
+ $('selectionActions').classList.toggle('hidden',!selectedStrokeIds.size);
+ $('selectionCount').textContent=selectedStrokeIds.size+' stroke'+(selectedStrokeIds.size===1?'':'s')+' selected';
+}
+function finishStroke(){
+ clearTimeout(shapeHoldTimer);
+ if(!activeStroke)return;
+ const held=Date.now()-(activeStroke.lastMoveAt||Date.now());
+ if(held>=450&&!activeStroke.holdCorrected){
+  const shape=recognizeHeldShape(activeStroke);
+  if(shape){activeStroke.points=shape;activeStroke.shape='auto';activeStroke.holdCorrected=true;setStatus('Shape straightened · press Save to keep your work')}
+ }
+ if(activeStroke.points.length===1)activeStroke.points.push({...activeStroke.points[0],x:activeStroke.points[0].x+.01});
+ delete activeStroke.lastMoveAt;
+ strokes.push(activeStroke);activeStroke=null;drawing=false;
+ renderLiveInk(null);redrawInk();saveCurrentNotebook();updateFocusPageIndicator();
+ if(held<450)setStatus('Ink added · press Save to keep your work');
+}
+window.addEventListener('kurama-freehand-ready',()=>redrawInk());
+
+function updateFocusZoomUI(){
+ const percent=Math.round(notesZoom*100);
+ $('focusZoomReadout').textContent=percent+'%';
+ $('focusZoomSlider').value=String(percent);
+ $('focusZoomSliderValue').textContent=percent+'%';
+ $('notesZoomLabel').textContent=percent+'%';
+}
+function updateFocusPageIndicator(){
+ const area=$('notesArea');
+ const pageHeight=Math.max(1,notePageHeight*notesZoom);
+ const middle=area.scrollTop+Math.max(1,area.clientHeight)*.5;
+ const current=Math.max(1,Math.min(notePageCount,Math.floor(middle/pageHeight)+1));
+ $('focusPageCount').textContent=current+'/'+notePageCount;
+ $('focusPagePrevious').disabled=current<=1;
+ $('focusPageNext').disabled=current>=notePageCount;
+}
+function goToFocusPage(direction){
+ const area=$('notesArea'),pageHeight=Math.max(1,notePageHeight*notesZoom);
+ const current=Math.max(1,Math.min(notePageCount,Math.floor((area.scrollTop+area.clientHeight*.5)/pageHeight)+1));
+ const next=Math.max(1,Math.min(notePageCount,current+direction));
+ area.scrollTo({top:Math.max(0,(next-1)*pageHeight+8),behavior:'smooth'});
+ setTimeout(updateFocusPageIndicator,180);
+}
+$('notesArea').addEventListener('scroll',updateFocusPageIndicator,{passive:true});
+const baseSetNotesZoom=setNotesZoom;
+setNotesZoom=function(value,anchorX,anchorY){
+ baseSetNotesZoom(value,anchorX,anchorY);updateFocusZoomUI();updateFocusPageIndicator();
+};
+const baseSetNotesZoomAtPoint=setNotesZoomAtPoint;
+setNotesZoomAtPoint=function(next,contentX,contentY,viewX,viewY){
+ baseSetNotesZoomAtPoint(next,contentX,contentY,viewX,viewY);updateFocusZoomUI();updateFocusPageIndicator();
+};
+$('focusZoomMinus').onclick=()=>setNotesZoom(notesZoom-.1);
+$('focusZoomPlus').onclick=()=>setNotesZoom(notesZoom+.1);
+$('focusZoomReadout').onclick=()=>$('focusZoomSliderWrap').classList.toggle('hidden');
+$('focusZoomSlider').oninput=event=>setNotesZoom(Number(event.target.value)/100);
+$('focusPagePrevious').onclick=()=>goToFocusPage(-1);
+$('focusPageNext').onclick=()=>goToFocusPage(1);
+$('focusUndo').onclick=()=>$('undo').click();
+$('focusRedo').onclick=()=>$('redoInk').click();
+$('notesFocusBack').onclick=()=>{
+ setStudyView(false);setNotesFocusMode(false);
+ $('penSettingsPopover').classList.add('hidden');
+ $('focusZoomSliderWrap').classList.add('hidden');
+};
+$('focusLockBtn').onclick=()=>{
+ document.querySelector('.app').classList.add('studyLocked');
+ $('focusLockBtn').classList.add('active');
+ toast('Writing surface locked · tap the unlock control to continue');
+};
+$('studyUnlockBtn').addEventListener('click',()=>$('focusLockBtn').classList.remove('active'));
+
+function updatePenRack(){document.querySelectorAll('[data-focus-pen]').forEach(button=>button.classList.toggle('active',button.dataset.focusPen===tool))}
+function openPenSettings(name,anchor){
+ tool=name;activatePen(name);updatePenRack();
+ const cfg=currentPenSettings(name);
+ $('penSettingsTitle').textContent=({pen:'Pen',ballpoint:'Ballpoint Pen',pencil:'Pencil',highlighter:'Highlighter',technical:'Technical Pen',art:'Art Pen',eraser:'Eraser',flow:'Flow Pen',laser:'Laser Pen',lasso:'Lasso',text:'Text'}[name]||'Pen');
+ $('penStability').value=cfg.stability;$('penStabilityValue').textContent=cfg.stability;
+ $('penThickness').value=cfg.thickness;$('penThicknessValue').textContent=Number(cfg.thickness).toFixed(1);
+ $('penConcentration').value=cfg.concentration;$('penConcentrationValue').textContent=cfg.concentration+'%';
+ $('penColorInput').value=cfg.color;$('penPressureToggle').checked=!!cfg.pressure;$('penSmoothing').value=cfg.smoothing;
+ document.querySelectorAll('[data-pen-style]').forEach(button=>button.classList.toggle('selected',button.dataset.penStyle===cfg.style));
+ document.querySelectorAll('[data-pen-color]').forEach(button=>button.classList.toggle('selected',button.dataset.penColor===cfg.color));
+ $('penAdvancedOptions').classList.add('hidden');$('penSettingsAdvanced').textContent='Advanced';
+ $('penSettingsPopover').classList.remove('hidden');
+ if(anchor){
+  const rect=anchor.getBoundingClientRect(),width=Math.min(390,window.innerWidth-28);
+  $('penSettingsPopover').style.left=Math.max(10,Math.min(window.innerWidth-width-10,rect.left-width*.52))+'px';
+  $('penSettingsPopover').style.right='auto';
+ }else{$('penSettingsPopover').style.left='auto';$('penSettingsPopover').style.right='24px'}
+}
+function saveCurrentPenSettingsFromControls(){
+ updatePenSetting(tool,'stability',Number($('penStability').value));
+ updatePenSetting(tool,'thickness',Number($('penThickness').value));
+ updatePenSetting(tool,'concentration',Number($('penConcentration').value));
+ updatePenSetting(tool,'color',$('penColorInput').value);
+ updatePenSetting(tool,'pressure',$('penPressureToggle').checked);
+ updatePenSetting(tool,'smoothing',Number($('penSmoothing').value));
+}
+document.querySelectorAll('[data-focus-pen]').forEach(button=>button.addEventListener('click',()=>openPenSettings(button.dataset.focusPen,button)));
+$('focusMorePens').onclick=event=>{event.stopPropagation();$('focusHiddenPens').classList.toggle('hidden')};
+document.querySelectorAll('[data-restore-pen]').forEach(button=>button.onclick=()=>{
+ const name=button.dataset.restorePen,existing=document.querySelector('[data-focus-pen="'+name+'"]');
+ if(existing){existing.classList.remove('hidden');existing.addEventListener('click',()=>openPenSettings(name,existing))}
+ else{
+  const added=document.createElement('button');added.className='focusPen';added.type='button';added.dataset.focusPen=name;added.title=name;
+  const glyph=document.createElement('span');glyph.className='pencilBody pencil-blue';added.appendChild(glyph);
+  $('focusPencilRack').insertBefore(added,$('focusMorePens'));
+  added.addEventListener('click',()=>openPenSettings(name,added));
+ }
+ $('focusHiddenPens').classList.add('hidden');
+});
+$('penSettingsReset').onclick=()=>{
+ penSettingsByTool[tool]=Object.assign({},penDefaults[tool]||penDefaults.pen);
+ persistPenSettings();openPenSettings(tool,document.querySelector('[data-focus-pen="'+tool+'"]'));
+};
+$('penSettingsAdvanced').onclick=()=>{
+ const panel=$('penAdvancedOptions'),show=panel.classList.contains('hidden');
+ panel.classList.toggle('hidden',!show);$('penSettingsAdvanced').textContent=show?'Basic':'Advanced';
+};
+$('penStability').oninput=()=>{$('penStabilityValue').textContent=$('penStability').value;saveCurrentPenSettingsFromControls()};
+$('penThickness').oninput=()=>{$('penThicknessValue').textContent=Number($('penThickness').value).toFixed(1);saveCurrentPenSettingsFromControls()};
+$('penConcentration').oninput=()=>{$('penConcentrationValue').textContent=$('penConcentration').value+'%';saveCurrentPenSettingsFromControls()};
+$('penThicknessMinus').onclick=()=>{$('penThickness').value=Math.max(.2,Number($('penThickness').value)-.1);$('penThickness').dispatchEvent(new Event('input'))};
+$('penThicknessPlus').onclick=()=>{$('penThickness').value=Math.min(12,Number($('penThickness').value)+.1);$('penThickness').dispatchEvent(new Event('input'))};
+document.querySelectorAll('[data-pen-style]').forEach(button=>button.onclick=()=>{
+ updatePenSetting(tool,'style',button.dataset.penStyle);
+ document.querySelectorAll('[data-pen-style]').forEach(item=>item.classList.toggle('selected',item===button));
+});
+document.querySelectorAll('[data-pen-color]').forEach(button=>button.onclick=()=>{
+ updatePenSetting(tool,'color',button.dataset.penColor);$('penColorInput').value=button.dataset.penColor;
+ document.querySelectorAll('[data-pen-color]').forEach(item=>item.classList.toggle('selected',item===button));
+});
+$('penColorInput').oninput=()=>{
+ updatePenSetting(tool,'color',$('penColorInput').value);
+ document.querySelectorAll('[data-pen-color]').forEach(item=>item.classList.toggle('selected',item.dataset.penColor===$('penColorInput').value));
+};
+$('penCustomColor').onclick=()=>$('penColorInput').click();
+$('penPressureToggle').onchange=saveCurrentPenSettingsFromControls;
+$('penSmoothing').oninput=saveCurrentPenSettingsFromControls;
+$('penRemoveFromRack').onclick=()=>{
+ const name=tool,button=document.querySelector('[data-focus-pen="'+name+'"]');
+ if(button)button.classList.add('hidden');
+ const restore=document.createElement('button');
+ restore.type='button';
+ restore.textContent=({pen:'Pen',ballpoint:'Ballpoint Pen',pencil:'Pencil',highlighter:'Highlighter',technical:'Technical Pen',art:'Art Pen',eraser:'Eraser'}[name]||name);
+ restore.onclick=()=>{
+  if(button)button.classList.remove('hidden');
+  else{
+   const added=document.createElement('button');added.className='focusPen';added.type='button';added.dataset.focusPen=name;added.title=restore.textContent;
+   const glyph=document.createElement('span');glyph.className=name==='eraser'?'eraserBody':'pencilBody pencil-blue';added.appendChild(glyph);
+   $('focusPencilRack').insertBefore(added,$('focusMorePens'));
+   added.addEventListener('click',()=>openPenSettings(name,added));
+  }
+  restore.remove();$('focusHiddenPens').classList.add('hidden');
+ };
+ $('focusHiddenPens').appendChild(restore);
+ $('penSettingsPopover').classList.add('hidden');$('focusHiddenPens').classList.remove('hidden');
+};
+document.addEventListener('pointerdown',event=>{
+ if(!event.target.closest('#penSettingsPopover')&&!event.target.closest('#focusPencilRack'))$('penSettingsPopover').classList.add('hidden');
+ if(!event.target.closest('#focusHiddenPens')&&!event.target.closest('#focusMorePens'))$('focusHiddenPens').classList.add('hidden');
+},true);
+const beforeFocusLayout=layoutPaper;
+layoutPaper=function(){beforeFocusLayout();updateFocusZoomUI();updateFocusPageIndicator()};
+const beforeFocusLoad=loadNotebook;
+loadNotebook=function(item){beforeFocusLoad(item);$('paper').style.backgroundColor=item.paperColor||'#ffffff';setTimeout(()=>{updateFocusZoomUI();updateFocusPageIndicator()},70)};
+updatePenRack();updateFocusZoomUI();updateFocusPageIndicator();
+
 renderLibrary();
 })();
 </script>
+
+<script type="module">
+import { getStroke } from "https://cdn.jsdelivr.net/npm/perfect-freehand@1.2.3/+esm";
+window.kuramaGetStroke = getStroke;
+window.dispatchEvent(new Event("kurama-freehand-ready"));
+</script>
+
 <script>
 /* KURAMA offline app: register the service worker on the app page. */
 if ("serviceWorker" in navigator) {
