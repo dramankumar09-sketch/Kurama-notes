@@ -1179,7 +1179,7 @@ function moveLassoPointer(e){
  if(selectionDrag){
   const dx=p.x-selectionDrag.start.x,dy=p.y-selectionDrag.start.y;
   strokes.forEach(st=>{if(selectionDrag.ids.includes(st.id))(st.points||[]).forEach(q=>{q.x+=dx;q.y+=dy})});
-  selectionDrag.images.forEach(item=>{if(item.obj.isConnected){item.obj.style.left=(item.left+dx)+'px';item.obj.style.top=(item.top+dy)+'px'}});
+  selectionDrag.images.forEach(item=>{if(item.obj.isConnected){item.left+=dx;item.top+=dy;item.obj.style.left=item.left+'px';item.obj.style.top=item.top+'px'}});
   selectionDrag.start=p;
  }else{
   const prev=lassoPath[lassoPath.length-1];
