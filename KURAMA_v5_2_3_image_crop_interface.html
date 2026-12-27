@@ -1450,8 +1450,9 @@ function openImageCropDialog(obj,img){
  rectBtn.textContent='Rectangle';freeBtn.textContent='Freehand';
  let mode='rect',points=[],start=null;
  const stage=document.createElement('div');stage.style.cssText='position:relative;display:flex;align-items:center;justify-content:center;min-height:180px;max-height:68vh;overflow:hidden;background:#f7f7f8;border-radius:12px;touch-action:none';
- const preview=document.createElement('img');preview.src=img.src;preview.draggable=false;preview.style.cssText='display:block;max-width:100%;max-height:66vh;object-fit:contain;user-select:none;-webkit-user-drag:none;pointer-events:none';
- const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.style.cssText='position:absolute;inset:0;width:100%;height:100%;touch-action:none;overflow:visible;cursor:crosshair';
+ const frame=document.createElement('div');frame.style.cssText='position:relative;display:inline-block;max-width:100%;max-height:66vh;line-height:0;touch-action:none';
+ const preview=document.createElement('img');preview.src=img.src;preview.draggable=false;preview.style.cssText='display:block;max-width:100%;max-height:66vh;width:auto;height:auto;object-fit:contain;user-select:none;-webkit-user-drag:none;pointer-events:none';
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 '+img.naturalWidth+' '+img.naturalHeight);svg.setAttribute('preserveAspectRatio','none');svg.style.cssText='position:absolute;inset:0;width:100%;height:100%;touch-action:none;overflow:visible;cursor:crosshair';
  const shape=document.createElementNS('http://www.w3.org/2000/svg','path');shape.setAttribute('fill','#1683ef22');shape.setAttribute('stroke','#1683ef');shape.setAttribute('stroke-width','3');shape.setAttribute('stroke-linejoin','round');shape.setAttribute('stroke-dasharray','7 4');svg.appendChild(shape);
  function setMode(next){mode=next;points=[];start=null;shape.setAttribute('d','');rectBtn.style.background=mode==='rect'?'#fff':'transparent';freeBtn.style.background=mode==='free'?'#fff':'transparent';}
  rectBtn.onclick=()=>setMode('rect');freeBtn.onclick=()=>setMode('free');
@@ -1462,7 +1463,7 @@ function openImageCropDialog(obj,img){
  svg.addEventListener('pointermove',e=>{if(!start)return;e.preventDefault();const p=coords(e);if(mode==='rect')points=[start,p];else points.push(p);redraw();});
  function finish(e){if(!start)return;if(mode==='rect')points=[start,coords(e)];else points.push(coords(e));start=null;redraw();}
  svg.addEventListener('pointerup',finish);svg.addEventListener('pointercancel',finish);
- head.append(cancel,document.createTextNode('Crop image'),done);modes.append(rectBtn,freeBtn);stage.append(preview,svg);modal.append(head,modes,stage);shade.append(modal);document.body.append(shade);
+ head.append(cancel,document.createTextNode('Crop image'),done);modes.append(rectBtn,freeBtn);frame.append(preview,svg);stage.append(frame);modal.append(head,modes,stage);shade.append(modal);document.body.append(shade);
  function close(){shade.remove();}
  cancel.onclick=close;shade.addEventListener('click',e=>{if(e.target===shade)close()});
  setMode('rect');
