@@ -1574,7 +1574,7 @@ document.getElementById('nsCreate').onclick=()=>{const name=document.getElementB
  try{customColors=JSON.parse(localStorage.getItem('kurama_custom_colors_v51')||'[]')}catch(_){}
  const panel=document.createElement('div');panel.id='kuramaPenAddPanel';panel.className='hidden';
  panel.innerHTML='<button type="button" class="panelClose" id="kuramaPenPanelClose">Close ✕</button><h3>Add a pen to your toolbox</h3><div class="penTypeGrid">'+Object.entries(typeNames).map(([k,v])=>'<button type="button" data-add-pen="'+k+'">＋ '+v+'</button>').join('')+'</div><p class="panelNote">Each added pen gets its own saved colour, thickness, stability and concentration settings. You can add the same type more than once.</p>';
- dock.appendChild(panel);
+ document.body.appendChild(panel);
  function addPen(type,id,name){
    const b=document.createElement('button');b.type='button';b.className='customPenQuick quickPen';b.dataset.quickPen=type;b.dataset.customPenId=id;b.title=name;b.setAttribute('aria-label',name);b.style.setProperty('--pen-color','#2868b2');
    b.innerHTML='<span class="customPenRemove" title="Remove this pen" aria-label="Remove pen">×</span>';
@@ -1624,13 +1624,14 @@ document.getElementById('nsCreate').onclick=()=>{const name=document.getElementB
  if(!dock||!panel||!firstPen)return;
  if(!dock.querySelector('.toolbarAppIcons')){
   const group=document.createElement('div');group.className='toolbarAppIcons';
-  ['toolboxGrip','penModeBtn','arrangeImageBtn','toolboxExpandBtn'].forEach(id=>{const el=byId(id);if(el)group.appendChild(el)});
+  ['toolboxGrip','penModeBtn','arrangeImageBtn'].forEach(id=>{const el=byId(id);if(el)group.appendChild(el)});
   const textButton=document.createElement('button');textButton.type='button';textButton.className='dockIcon';textButton.id='textToolDockBtn';textButton.textContent='T';textButton.title='Add text';textButton.setAttribute('aria-label','Add text');
   textButton.addEventListener('click',()=>{if(window.__kuramaChooseTool)window.__kuramaChooseTool('text',null)});
   group.appendChild(textButton);
-  const flowButton=document.createElement('button');flowButton.type='button';flowButton.className='dockIcon';flowButton.id='flowToolDockBtn';flowButton.textContent='▤';flowButton.title='Add flowchart box';flowButton.setAttribute('aria-label','Add flowchart box');
+  const flowButton=document.createElement('button');flowButton.type='button';flowButton.className='dockIcon';flowButton.id='flowToolDockBtn';flowButton.innerHTML='<svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><path d="M5 8h26v5H5zM8 13v16m20-16v16M8 29h20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M11 19h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';flowButton.title='Add flowchart box';flowButton.setAttribute('aria-label','Add flowchart box');
   flowButton.addEventListener('click',()=>byId('addFlow')?.click());
   group.appendChild(flowButton);
+  const magic=byId('toolboxExpandBtn');if(magic){magic.innerHTML='✧';magic.title='Open pen settings';magic.setAttribute('aria-label','Open pen settings');group.appendChild(magic)}
   dock.insertBefore(group,firstPen);
  }
  // Keep the undo/redo/clear functions accessible in the settings inbox instead of crowding the nib rail.
