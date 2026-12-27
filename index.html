@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#e45d2a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="KURAMA"><link rel="manifest" href="./manifest.webmanifest"><title>KURAMA — Medical Notes Studio</title>
+<meta name="theme-color" content="#e45d2a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="KURAMA"><link rel="manifest" href="./manifest.webmanifest"><title>KURAMA — Medical Notes Studio · v1.9</title>
 <style>
 :root{--blue:#2868b2;--ink:#17202b;--muted:#748091;--line:#dce2ea;--panel:#fff;--bg:#f5f7fa;--accent:#eaf2fc}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow:hidden}.app{height:100dvh;display:flex;flex-direction:column}.top{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#fff;border-bottom:1px solid var(--line);flex-shrink:0}.brand{font-weight:850;letter-spacing:.08em;color:var(--blue);font-size:19px}.sub{font-size:11px;color:var(--muted);letter-spacing:.03em}.actions{display:flex;gap:7px;align-items:center}.btn,button,select{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 11px;color:var(--ink);font:inherit}.btn.primary{background:var(--blue);color:white;border-color:var(--blue)}button:active{transform:scale(.98)}.workspace{display:flex;flex:1;min-height:0;overflow:hidden}.pane{min-width:0;display:flex;flex-direction:column;background:#fff}.pdfPane{width:50%;border-right:0}.notesPane{flex:1;border-left:0}.paneHead{height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;border-bottom:1px solid var(--line);gap:8px;flex-shrink:0}.paneTitle{font-weight:750}.small{font-size:12px;color:var(--muted)}.toolbar{display:flex;gap:5px;align-items:center;overflow:auto;padding:7px 9px;border-bottom:1px solid var(--line);flex-shrink:0}.tool{white-space:nowrap;padding:7px 9px;font-size:12px}.tool.active{background:var(--accent);border-color:#9bbbe0;color:#174f8d}.divider{width:9px;cursor:col-resize;background:#edf0f4;position:relative;flex-shrink:0;touch-action:none}.divider:after{content:"";position:absolute;width:3px;height:42px;border-radius:5px;background:#aab4c1;left:3px;top:calc(50% - 21px)}.pdfScroll{flex:1;overflow:auto;background:#eef1f5;padding:18px;position:relative}.pdfPage{position:relative;margin:0 auto 18px;background:white;box-shadow:0 2px 12px #15223820;max-width:100%}.pdfPage canvas{display:block;width:100%;height:auto}.textLayer{position:absolute;inset:0;overflow:hidden;line-height:1;opacity:1;user-select:text;-webkit-user-select:text;-webkit-touch-callout:default;pointer-events:auto;touch-action:pan-y}.textLayer span{position:absolute;white-space:pre;transform-origin:0 0;color:rgba(0,0,0,.01);cursor:text;user-select:text;-webkit-user-select:text}.textLayer ::selection{background:#7eb7ff88}.empty{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--muted);padding:25px;gap:12px}.empty .big{font-size:42px}.notesArea{position:relative;flex:1;min-height:0;overflow:auto;background:#fff;padding:0;overscroll-behavior:contain}.paper{position:relative;margin:0;background:#fff;min-height:1600px;width:100%;max-width:none;box-shadow:none;touch-action:none}.paper.grid{background-image:linear-gradient(#e9edf2 1px,transparent 1px),linear-gradient(90deg,#e9edf2 1px,transparent 1px);background-size:24px 24px}.paper.ruled{background-image:linear-gradient(transparent 31px,#e8edf3 32px);background-size:100% 32px}.paper.dot{background-image:radial-gradient(#cbd3de 1px,transparent 1px);background-size:18px 18px}.ink{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;z-index:1}.inkVector{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2}.noteItems{position:absolute;inset:0;pointer-events:none;z-index:3}.noteCard{position:absolute;left:24px;top:24px;max-width:75%;background:#fffef4;border:1px solid #e8dca8;border-radius:8px;padding:10px 12px;box-shadow:0 2px 7px #00000012;pointer-events:auto;white-space:pre-wrap;user-select:text}.noteCard img{max-width:100%;display:block;transform-origin:top left}.imageTools{display:flex;gap:4px;flex-wrap:wrap;margin:5px 0}.imageTools button{font-size:11px;padding:4px 7px}.imageCropArea{position:relative;display:inline-block;max-width:100%;touch-action:none}.imageCropArea img{user-select:none;-webkit-user-drag:none}.imageCropSelect{position:absolute;border:2px dashed var(--blue);background:#5b9ce322;pointer-events:none;z-index:2}.notesZoomBar{display:flex;align-items:center;gap:5px;padding:5px 9px;border-bottom:1px solid var(--line);background:#fff;flex-shrink:0}.notesZoomBar button{padding:5px 9px;font-size:12px}.notesZoomBar .zoomLabel{min-width:58px;text-align:center;font-size:12px;color:var(--muted)}#paperStage{position:relative;transform-origin:top left;background:#fff;min-width:100%}#paper{transform-origin:top left}.noteCard .tag{font-size:10px;color:#8b7840;margin-bottom:5px;text-transform:uppercase;letter-spacing:.06em}.noteCard .remove{float:right;border:0;padding:0 4px;background:transparent;color:#9b7b43}.noteCard[contenteditable=true]{outline:2px solid #8bb8e8}.status{padding:6px 11px;font-size:11px;color:var(--muted);border-top:1px solid var(--line);background:#fff;display:flex;justify-content:space-between;gap:8px;flex-shrink:0}.hidden{display:none!important}.modalShade{position:fixed;inset:0;background:#0b172855;display:flex;align-items:center;justify-content:center;padding:18px;z-index:5}.modal{background:white;border-radius:18px;padding:20px;max-width:430px;width:100%;box-shadow:0 12px 50px #0003}.modal h2{margin:0 0 8px}.modal p{color:var(--muted);line-height:1.5}.modalFoot{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.cropBox{position:absolute;border:2px dashed var(--blue);background:#5b9ce322;z-index:4;pointer-events:none}.flowBox{position:absolute;left:35%;top:35%;padding:12px 18px;border:2px solid var(--blue);border-radius:8px;background:#eff6ff;min-width:130px;text-align:center;pointer-events:auto;touch-action:none}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1c2938;color:#fff;padding:10px 15px;border-radius:20px;font-size:13px;z-index:10;box-shadow:0 4px 15px #0002}.fileLabel{display:inline-flex;align-items:center;gap:6px;cursor:pointer}.fileLabel input{display:none}@media(max-width:650px){.top{height:50px;padding:0 9px}.brand{font-size:17px}.sub{display:none}.btn{padding:7px 8px;font-size:12px}.paneHead{padding:0 8px}.paneTitle{font-size:13px}.toolbar{padding:6px}.tool{font-size:11px;padding:7px}.pdfScroll{padding:9px}.notesArea{padding:9px}.divider{width:8px}}
 
@@ -151,6 +151,148 @@ body{background:#fff8f3}
 .paneHead{background:#fffaf6}
 .status{background:#fffaf6}
 
+
+/* KURAMA 1.9 — Freenotes-inspired library and notebook creation */
+.libraryScreen{background:#f8f9fb}
+.librarySidebar{width:278px;flex-basis:278px;padding:22px 18px;background:#f5f6f8;border-right:1px solid #e1e5eb}
+.profileRow{height:66px;gap:12px;padding:0 7px 15px;font-size:20px;letter-spacing:-.025em}
+.avatar{width:42px;height:42px;background:#e5e9ee;color:#858e99}
+.sideLink{height:58px;font-size:16px;font-weight:750;border-radius:12px}
+.sideDivider{margin:12px 8px 18px;background:#e1e5eb}
+.folderHeading{padding:18px 10px 10px;font-size:15px}
+.folderItem{min-height:48px;padding:12px 13px;border-radius:11px;font-size:15px;font-weight:700;gap:12px}
+.folderItem.active{background:#e5edf7;color:#2868b2}
+.libraryMain{padding:32px 34px 42px;background:#f8f9fb}
+.libraryHeader{margin-bottom:22px;min-height:56px}
+.libraryTitle{font-size:31px;line-height:1.15;letter-spacing:-.035em;font-weight:850}
+.librarySubtitle{font-size:14px;font-weight:650;color:#858d99;margin-top:6px}
+.libraryActions{gap:10px;align-items:center}
+.libraryActions button{width:52px;height:50px;border-radius:50%;font-size:25px;background:#fff;border-color:#e8d6ca;box-shadow:0 2px 7px #1c2b3a08}
+.libraryActions #librarySelectBtn{width:auto;min-width:82px;padding:0 16px;font-size:14px;font-weight:800;color:#2868b2;border-radius:24px}
+.libraryActions #librarySelectBtn.is-active{background:#eaf2fc;border-color:#b9d0ec}
+.libraryTabs{gap:11px;padding-bottom:14px;margin-bottom:25px;border-bottom-color:#e2e6ec}
+.libraryTabs .tab{padding:9px 18px;font-size:15px;font-weight:750;border-radius:24px;color:#626b77}
+.libraryTabs .tab.active{background:#e8eaee;color:#161d26}
+.libraryGrid{grid-template-columns:repeat(auto-fill,minmax(158px,178px));gap:26px 24px;align-items:start}
+.cardWrap{min-width:0;border-radius:17px}
+.cardWrap .libraryCard{width:100%;border-radius:17px;transition:transform .16s ease,background .16s ease;position:relative}
+.cardThumb{height:198px;max-width:none;width:100%;margin:0 auto 13px;border-radius:15px;background:#fff;box-shadow:0 6px 18px #1a2b4012;border:1px solid #e8ecf1;font-size:42px}
+.cardThumb.folder{height:198px;max-width:none}
+.cardName{font-size:16px;line-height:1.3;font-weight:820;color:#171e27;padding:0 4px}
+.cardMeta{font-size:13px;font-weight:650;color:#9299a4;margin-top:6px}
+.cardMoreActions{position:absolute;right:6px;top:6px;width:38px;height:34px;border-radius:18px;border:1px solid #e3e8ef;background:#ffffffed;color:#273142;box-shadow:0 2px 8px #16253b12;font-size:20px;z-index:3;padding:0}
+.cardMoreActions.hidden{display:none}
+.selectionCheck{display:none;position:absolute;left:10px;top:10px;width:27px;height:27px;border-radius:50%;background:#fff;border:1.5px solid #b8c5d4;color:#fff;place-items:center;font-size:15px;font-weight:900;z-index:4;box-shadow:0 2px 6px #17202b22}
+.libraryScreen.selection-mode .selectionCheck{display:grid}
+.cardWrap.is-selected .libraryCard{background:#eaf2fc;outline:2px solid #397fca;outline-offset:3px}
+.cardWrap.is-selected .selectionCheck{background:#2868b2;border-color:#2868b2}
+.cardThumb.notebookCover{height:198px;max-width:none;position:relative;display:block;overflow:hidden;border-radius:15px;border:1px solid #e7eaf0;box-shadow:0 7px 20px #1a2b4017}
+.cardThumb.notebookCover:after{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:#ffffff55;border-right:1px solid #00000009}
+.cover-simple2{background:linear-gradient(90deg,#ffc9b8 0 88%,#e8a18b 88% 93%,#fff0e8 93%)}
+.cover-simple3{background-color:#ffd5c4;background-image:radial-gradient(ellipse at 8% 10%,#d9967d 0 17%,transparent 18%),radial-gradient(ellipse at 76% 4%,#efad97 0 14%,transparent 15%),radial-gradient(ellipse at 98% 70%,#df9c82 0 18%,transparent 19%),radial-gradient(ellipse at 30% 85%,#f3a991 0 14%,transparent 15%)}
+.cover-simple4{background-color:#ffe4d8;background-image:radial-gradient(circle at 12% 14%,#ef527b 0 3px,transparent 4px),radial-gradient(circle at 35% 27%,#1fae9b 0 3px,transparent 4px),radial-gradient(circle at 75% 18%,#e9a326 0 4px,transparent 5px),radial-gradient(circle at 86% 65%,#df4e6b 0 3px,transparent 4px),radial-gradient(circle at 20% 78%,#21a99a 0 3px,transparent 4px),radial-gradient(circle at 58% 85%,#f0a52a 0 4px,transparent 5px)}
+.cover-simple5{background-color:#efc8ca;background-image:radial-gradient(ellipse at 0% 0%,#ff9c00 0 25%,transparent 26%),radial-gradient(ellipse at 100% 8%,#ff786d 0 24%,transparent 25%),radial-gradient(ellipse at 0% 100%,#63b3e8 0 28%,transparent 29%),radial-gradient(ellipse at 90% 100%,#edc3c8 0 31%,transparent 32%)}
+.cover-simple7{background-color:#ffc9b8;background-image:conic-gradient(from 135deg at 85% 12%,#293949 0 25%,#f2c14e 0 50%,#e94863 0 75%,transparent 0),conic-gradient(from 315deg at 18% 84%,#e94863 0 25%,#253747 0 50%,#f4c45b 0 75%,transparent 0)}
+.cover-simple8{background:linear-gradient(180deg,#f8f3ef 0 34%,#f5aa91 34% 100%)}
+.cover-waveform1{background-color:#fff9f5;background-image:repeating-linear-gradient(90deg,transparent 0 5px,#f6b5a4 5px 6px,transparent 6px 10px)}
+.cover-waveform2{background-color:#fffaf7;background-image:repeating-linear-gradient(0deg,transparent 0 12px,#f8c1b2 12px 13px,transparent 13px 20px)}
+.cover-plain{background:linear-gradient(145deg,#fff,#f5f7fa)}
+.cardThumb.pdfCover{background:linear-gradient(145deg,#fff,#eff4fa);color:#2c5b91;font-size:34px;font-weight:850}
+.libraryEmpty{min-height:48vh}
+.libraryEmpty b{font-size:17px}
+.libraryEmpty span{max-width:360px;line-height:1.5;font-size:14px}
+.libraryBulkBar{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:1050;width:min(760px,calc(100vw - 34px));display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 14px;background:#fff;border:1px solid #dfe5ed;border-radius:17px;box-shadow:0 12px 38px #1a293b24}
+.bulkSummary{display:flex;flex-direction:column;gap:3px;min-width:100px}
+.bulkSummary strong{font-size:15px;font-weight:850;color:#18212d}
+.bulkSummary span{font-size:11px;color:#818a97;font-weight:600}
+.bulkActions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.bulkActions button{font-size:13px;font-weight:800;padding:9px 13px;border-radius:11px}
+.bulkActions .bulkDanger{color:#b42318;border-color:#f0c6c3;background:#fff8f7}
+.bulkActions .bulkRestore{color:#2868b2;border-color:#c9dbee;background:#f5f9ff}
+.notebookDesignerShade{position:fixed;inset:0;z-index:1200;background:#111b2b66;backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:18px}
+.notebookDesigner{width:min(860px,96vw);max-height:92vh;display:flex;flex-direction:column;overflow:hidden;background:#fff;border-radius:25px;box-shadow:0 24px 70px #10182740}
+.notebookDesignerHeader{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;padding:14px 18px;border-bottom:1px solid #edf0f4;gap:10px;flex-shrink:0}
+.notebookDesignerHeader h2{margin:0;text-align:center;font-size:20px;font-weight:850}
+.notebookDesignerHeader button{min-height:42px;padding:8px 17px;border-radius:24px;font-weight:800}
+.notebookDesignerHeader #notebookDesignerCreate{justify-self:end;background:#2868b2;color:#fff;border-color:#2868b2;min-width:105px}
+.notebookDesignerHeader #notebookDesignerCancel{justify-self:start}
+.notebookDesignerScroll{overflow:auto;padding:18px 20px 24px}
+.notebookDesignerTop{display:grid;grid-template-columns:minmax(260px,1fr) minmax(300px,1.1fr);gap:22px;align-items:center;margin-bottom:22px}
+.designerPreviews{display:flex;gap:14px;align-items:start}
+.designerPreviewCard{width:145px;min-width:0;border:0;background:#f6f7f8;border-radius:18px;padding:12px 10px 10px;text-align:center;color:#202833}
+.designerPreviewCard .designerCoverArt,.designerPlainArt{width:100%;height:168px;border-radius:13px;box-shadow:0 4px 13px #17202b15;border:1px solid #e8ebef;margin:0 auto 10px;overflow:hidden}
+.designerPreviewCard .designerCoverArt{position:relative}
+.designerPreviewCard strong{display:block;font-size:14px;font-weight:850}
+.designerPreviewCard small{display:block;color:#969da7;font-size:12px;font-weight:650;margin-top:3px}
+.designerPreviewCard.is-selected{background:#e9edf3}
+.designerPreviewCard.is-disabled{opacity:.45}
+.designerPlainArt{background-color:#fff;background-image:linear-gradient(#e9edf2 1px,transparent 1px);background-size:100% 28px}
+.designerOptions{display:flex;flex-direction:column;gap:13px}
+.designerTitleField{display:flex;align-items:center;gap:14px;padding:14px 16px;background:#f7f8fa;border-radius:15px;font-size:14px;font-weight:800;color:#7d8793}
+.designerTitleField input{min-width:0;flex:1;border:0;background:transparent;padding:4px 0;font-size:17px;font-weight:750;color:#212a36;outline:none}
+.designerCoverToggle{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;background:#f7f8fa;border-radius:15px;font-size:15px;font-weight:800}
+.designerCoverToggle input{width:22px;height:22px;accent-color:#2868b2}
+.designerSelectCard{display:flex;flex-direction:column;background:#f7f8fa;border-radius:15px;padding:5px 16px}
+.designerSelectCard label{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;border-bottom:1px solid #e9edf1;font-size:15px;font-weight:800}
+.designerSelectCard label:last-child{border-bottom:0}
+.designerSelectCard select{border:0;background:transparent;text-align:right;font-size:14px;font-weight:700;color:#5f6874;max-width:150px}
+.designerSection{margin-top:21px}
+.designerSection h3{font-size:16px;font-weight:850;margin:0 0 12px;color:#242d38}
+.coverGallery{display:flex;gap:13px;overflow-x:auto;padding:2px 2px 9px;scrollbar-width:thin}
+.coverChoice{width:132px;min-width:132px;border:2px solid transparent;background:transparent;border-radius:13px;padding:0 0 8px;color:#626b76;font-weight:750}
+.coverChoice .coverMini{height:134px;width:100%;display:block;border-radius:11px;border:1px solid #e5e8ed;box-shadow:0 2px 7px #16283a10;position:relative;overflow:hidden}
+.coverChoice .coverMini:after{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:#ffffff55}
+.coverChoice span:last-child{display:block;padding-top:8px;font-size:13px}
+.coverChoice.selected{border-color:#2868b2;background:#eef5ff;color:#17202b}
+.paperColorChoices{display:flex;align-items:center;gap:15px;flex-wrap:wrap;padding:3px 2px}
+.paperColorSwatch{width:31px;height:31px;min-width:31px;border-radius:50%;border:1px solid #d6dce4;padding:0;box-shadow:inset 0 0 0 2px #fff}
+.paperColorSwatch.selected{outline:2px solid #f0a58e;outline-offset:3px}
+.paperColorSwatch[data-paper-color="#e8f3ff"]{background:#e8f3ff}
+.paperColorSwatch[data-paper-color="#ffe8ef"]{background:#ffe8ef}
+.paperColorSwatch[data-paper-color="#eee8ff"]{background:#eee8ff}
+.paperColorSwatch[data-paper-color="#fff0e8"]{background:#fff0e8}
+.paperColorSwatch[data-paper-color="#e7f7ed"]{background:#e7f7ed}
+.paperColorSwatch[data-paper-color="#ffffff"]{background:#fff}
+@media(max-width:760px){
+ .librarySidebar{width:205px;flex-basis:205px;padding:15px 10px}
+ .libraryMain{padding:22px 18px 38px}
+ .libraryTitle{font-size:25px}
+ .libraryGrid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:21px 15px}
+ .cardThumb,.cardThumb.notebookCover{height:172px}
+ .libraryBulkBar{align-items:flex-start;flex-direction:column}
+ .bulkActions{width:100%;justify-content:flex-start}
+ .notebookDesignerTop{grid-template-columns:1fr;gap:17px}
+ .designerPreviews{justify-content:center}
+}
+@media(max-width:480px){
+ .librarySidebar{width:142px;flex-basis:142px;padding:12px 7px}
+ .profileRow{font-size:14px;gap:7px}
+ .avatar{width:32px;height:32px}
+ .folderItem{font-size:12px;padding:10px 6px;gap:6px}
+ .sideLink{font-size:12px;padding:0 5px}
+ .libraryMain{padding:17px 10px 34px}
+ .libraryHeader{align-items:flex-start}
+ .libraryActions{gap:5px}
+ .libraryActions button{width:40px;height:40px;min-width:40px;font-size:21px}
+ .libraryActions #librarySelectBtn{width:auto;min-width:65px;font-size:12px;padding:0 10px}
+ .libraryGrid{grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:17px 10px}
+ .cardThumb,.cardThumb.notebookCover{height:142px}
+ .cardName{font-size:13px}
+ .cardMeta{font-size:11px}
+ .notebookDesignerShade{padding:8px}
+ .notebookDesigner{max-height:96vh;border-radius:18px}
+ .notebookDesignerHeader{padding:10px 12px}
+ .notebookDesignerHeader h2{font-size:17px}
+ .notebookDesignerHeader button{padding:7px 10px;font-size:12px;min-height:38px}
+ .notebookDesignerScroll{padding:13px}
+ .designerPreviewCard{width:122px}
+ .designerPreviewCard .designerCoverArt,.designerPlainArt{height:142px}
+ .coverChoice{width:110px;min-width:110px}
+ .coverChoice .coverMini{height:116px}
+ .libraryBulkBar{bottom:10px;width:calc(100vw - 18px);padding:10px}
+ .bulkActions button{font-size:12px;padding:8px 10px}
+}
+
 </style>
 <link rel="icon" type="image/png" sizes="180x180" href="./apple-touch-icon.png?v=7">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=7">
@@ -166,11 +308,75 @@ body{background:#fff8f3}
     <div id="folderList" class="folderList"></div>
   </aside>
   <section class="libraryMain">
-    <header class="libraryHeader"><div><div class="libraryTitle" id="libraryTitle">My Library</div><div class="librarySubtitle">Your subjects, notebooks and study files</div></div><div class="libraryActions"><button id="searchLibrary" title="Search">⌕</button><button id="createMenuBtn" class="createPlus" title="Create">＋</button></div></header>
+    <header class="libraryHeader"><div><div class="libraryTitle" id="libraryTitle">My Library</div><div class="librarySubtitle">Your subjects, notebooks and study files</div></div><div class="libraryActions"><button id="searchLibrary" title="Search" aria-label="Search">⌕</button><button id="librarySelectBtn" type="button">Select</button><button id="createMenuBtn" class="createPlus" title="Create" aria-label="Create">＋</button></div></header>
     <nav class="libraryTabs"><button class="tab active" data-filter="all">All</button><button class="tab" data-filter="notebook">Notebooks</button><button class="tab" data-filter="whiteboard">Whiteboards</button><button class="tab" data-filter="pdf">PDFs</button></nav>
     <div id="libraryGrid" class="libraryGrid"></div>
     <div id="libraryEmpty" class="libraryEmpty hidden"><div>＋</div><b>This folder is empty</b><span>Create a notebook or add a folder to start organising this subject.</span><button id="emptyCreate">＋ Create something</button></div>
   </section>
+
+  <div id="libraryBulkBar" class="libraryBulkBar hidden" role="region" aria-label="Selected library items">
+    <div class="bulkSummary"><strong id="bulkSelectedCount">0 selected</strong><span id="bulkContextHint">Choose items to manage together</span></div>
+    <div class="bulkActions">
+      <button id="bulkRestoreBtn" class="bulkRestore hidden" type="button">Restore selected</button>
+      <button id="bulkMoveBtn" class="bulkDanger" type="button">Move to Trash</button>
+      <button id="bulkPermanentBtn" class="bulkDanger hidden" type="button">Delete permanently</button>
+      <button id="bulkCancelBtn" type="button">Cancel</button>
+    </div>
+  </div>
+  <div id="notebookDesignerShade" class="notebookDesignerShade hidden" role="dialog" aria-modal="true" aria-labelledby="notebookDesignerTitle">
+    <div class="notebookDesigner">
+      <header class="notebookDesignerHeader">
+        <button id="notebookDesignerCancel" type="button">Cancel</button>
+        <h2 id="notebookDesignerTitle">New Notebook</h2>
+        <button id="notebookDesignerCreate" type="button">Create</button>
+      </header>
+      <div class="notebookDesignerScroll">
+        <div class="notebookDesignerTop">
+          <div class="designerPreviews">
+            <button id="designerCoverPreview" class="designerPreviewCard is-selected" type="button">
+              <div id="designerCoverPreviewArt" class="designerCoverArt cover-simple5"></div>
+              <strong id="designerCoverPreviewName">Simple 5</strong><small>Cover</small>
+            </button>
+            <button id="designerPlainPreview" class="designerPreviewCard" type="button">
+              <div id="designerPlainPreviewArt" class="designerPlainArt"></div>
+              <strong>Plain</strong><small>Template</small>
+            </button>
+          </div>
+          <div class="designerOptions">
+            <label class="designerTitleField">Title <input id="notebookTitleInput" type="text" maxlength="80" value="Untitled Notebook" autocomplete="off"></label>
+            <label class="designerCoverToggle">Cover <input id="notebookCoverToggle" type="checkbox" checked></label>
+            <div class="designerSelectCard">
+              <label>Direction <select id="notebookDirection"><option value="vertical">Vertical</option><option value="horizontal">Horizontal</option></select></label>
+              <label>Size <select id="notebookPageSize"><option value="A4">A4</option><option value="A5">A5</option><option value="Letter">Letter</option><option value="B5">B5</option></select></label>
+            </div>
+          </div>
+        </div>
+        <section class="designerSection"><h3>Simple</h3>
+          <div class="coverGallery" id="coverGallery">
+            <button class="coverChoice" data-cover-theme="simple2" type="button"><span class="coverMini cover-simple2"></span><span>Simple 2</span></button>
+            <button class="coverChoice" data-cover-theme="simple3" type="button"><span class="coverMini cover-simple3"></span><span>Simple 3</span></button>
+            <button class="coverChoice" data-cover-theme="simple4" type="button"><span class="coverMini cover-simple4"></span><span>Simple 4</span></button>
+            <button class="coverChoice selected" data-cover-theme="simple5" type="button"><span class="coverMini cover-simple5"></span><span>Simple 5</span></button>
+            <button class="coverChoice" data-cover-theme="simple7" type="button"><span class="coverMini cover-simple7"></span><span>Simple 7</span></button>
+            <button class="coverChoice" data-cover-theme="simple8" type="button"><span class="coverMini cover-simple8"></span><span>Simple 8</span></button>
+            <button class="coverChoice" data-cover-theme="waveform1" type="button"><span class="coverMini cover-waveform1"></span><span>Waveform 1</span></button>
+            <button class="coverChoice" data-cover-theme="waveform2" type="button"><span class="coverMini cover-waveform2"></span><span>Waveform 2</span></button>
+          </div>
+        </section>
+        <section class="designerSection"><h3>Paper Color</h3>
+          <div class="paperColorChoices" id="paperColorChoices">
+            <button class="paperColorSwatch selected" data-paper-color="#ffffff" type="button" aria-label="White paper"></button>
+            <button class="paperColorSwatch" data-paper-color="#e8f3ff" type="button" aria-label="Blue paper"></button>
+            <button class="paperColorSwatch" data-paper-color="#ffe8ef" type="button" aria-label="Pink paper"></button>
+            <button class="paperColorSwatch" data-paper-color="#eee8ff" type="button" aria-label="Lilac paper"></button>
+            <button class="paperColorSwatch" data-paper-color="#fff0e8" type="button" aria-label="Peach paper"></button>
+            <button class="paperColorSwatch" data-paper-color="#e7f7ed" type="button" aria-label="Mint paper"></button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
   <div id="createMenu" class="createMenu hidden">
     <button data-create="quick">▤　QuickNote</button><button data-create="notebook">▱　New Notebook</button><button data-create="whiteboard">▦　New Whiteboard</button><button data-create="folder">▣　New Folder</button><div class="menuRule"></div><button data-create="pdf">⇩　Import PDF</button>
   </div>
@@ -187,7 +393,7 @@ body{background:#fff8f3}
   <div id="deleteConfirmShade" class="actionShade hidden" role="dialog" aria-modal="true"><div class="actionPanel"><h2 id="confirmDeleteTitle">Delete item?</h2><p class="settingsInfo" id="confirmDeleteHint"></p><button id="deleteConfirmYes" class="danger">Delete permanently</button><button id="deleteConfirmNo" class="closeAction">Cancel</button></div></div>
 </div>
 <div class="app hidden">
-<header class="top"><div><div class="brand">KURAMA</div><div class="sub">MEDICAL NOTES STUDIO · PROTOTYPE 1.7</div></div><div class="actions"><button id="libraryBtn" type="button">⌂ Library</button><button id="saveBtn" title="Save notes on this device">Save</button><button id="helpBtn">How to use</button></div></header>
+<header class="top"><div><div class="brand">KURAMA</div><div class="sub">MEDICAL NOTES STUDIO · PROTOTYPE 1.9</div></div><div class="actions"><button id="libraryBtn" type="button">⌂ Library</button><button id="saveBtn" title="Save notes on this device">Save</button><button id="helpBtn">How to use</button></div></header>
 <main class="workspace" id="workspace">
 <section class="pane pdfPane" id="pdfPane" style="width:50%"><div class="paneHead"><span class="paneTitle">📄 PDF READER</span><div class="actions"><button id="pdfFocusBtn" type="button" title="Read and annotate PDF full screen">⛶ Focus PDF</button><button id="pdfStudyViewBtn" type="button" title="Hide PDF controls for full-screen study">⛶ Study Screen</button><button class="btn primary" id="importPdfBtn" type="button">＋ Import PDF</button></div></div><div class="toolbar"><button class="tool" id="prevPage">‹</button><span class="small" id="pageLabel">No PDF loaded</span><button class="tool" id="nextPage">›</button><button class="tool" id="zoomOut">−</button><button class="tool" id="zoomIn">＋</button><button class="tool" id="addText">Add selected text →</button><button class="tool" id="cropBtn">Crop image</button><button class="tool" id="pdfAnnotateBtn">✎ Annotate PDF</button><select class="tool" id="pdfPenType" aria-label="PDF pen type"><option value="pen">Pen</option><option value="highlighter">Highlighter</option><option value="pencil">Pencil</option><option value="eraser">Eraser</option></select><input class="tool" id="pdfPenColor" type="color" value="#202b3a" title="PDF ink colour" style="width:42px;padding:3px"><label class="tool" style="font-size:11px">Size <input id="pdfPenWidth" type="range" min="1" max="24" step="0.5" value="2" style="width:72px;vertical-align:middle"></label><button class="tool" id="pdfUndoBtn">↶ Undo PDF</button></div><div class="pdfScroll" id="pdfScroll"><div class="empty" id="pdfEmpty"><div class="big">📚</div><b>Bring your textbook into KURAMA</b><span>Import a PDF, select text and send it to your notes, or crop a diagram.</span><button class="btn primary" id="choosePdfBtn" type="button">Choose PDF</button></div><div id="pdfPages"></div></div><div class="status"><span id="pdfStatus">If buttons do nothing, open this HTML file in Safari or Chrome—not the Files/ChatGPT preview.</span><span>PDF panel</span></div></section>
 <div class="divider" id="divider" title="Drag to resize panels"></div>
@@ -197,7 +403,7 @@ body{background:#fff8f3}
 <div class="penSettings"><label class="thicknessControl" for="width"><span>Thickness</span><input id="width" type="range" min="0.5" max="12" step="0.1" value="2" title="Pen thickness"><output id="widthValue" for="width">2.0</output></label><button class="tool" data-tool="text">T Text</button><span class="small">Two fingers to zoom · Apple Pencil to write</span><span class="selectionActions hidden" id="selectionActions"><span class="lassoHint" id="selectionCount">Selected</span><button type="button" id="lassoActionsBtn">⋯ Actions</button><button type="button" id="deleteSelection" class="deleteSelection">Delete</button><button type="button" id="deselectInk">Deselect</button></span></div>
 </div><div class="notesZoomBar"><span class="small">Workspace zoom</span><button id="notesZoomOut" type="button">−</button><span class="zoomLabel" id="notesZoomLabel">100%</span><button id="notesZoomIn" type="button">＋</button><button id="notesZoomReset" type="button">100%</button><span class="small">Max 1000%</span></div><div class="notesArea" id="notesArea"><div id="paperStage"><div class="paper" id="paper"><canvas class="ink" id="ink"></canvas><svg class="inkVector" id="inkVector" aria-hidden="true"></svg><div class="noteItems" id="noteItems"></div></div></div></div><div class="status"><span id="noteStatus">Ready · Draw with finger or stylus</span><span>Autosave in this browser</span></div></section>
 </main><button id="pdfBubble" class="pdfBubble" type="button" aria-label="Return to PDF" title="Open PDF and notes side by side">📄 PDF</button><button id="notesBackBubble" class="notesBackBubble" type="button" aria-label="Return to notes" title="Return to PDF and notes side by side">✍ Notes</button><div id="pdfStudyFloatBar" class="pdfStudyFloatBar"><button id="pdfStudyInkBtn" type="button">✎ Writing on</button><button id="pdfStudyToolsBtn" type="button">↗ Show tools</button><button id="pdfStudyNotesBtn" type="button">✍ Notes</button><button id="pdfStudyLockBtn" class="lockAction" type="button">🔒 Lock screen</button></div><div id="studyFloatBar" class="studyFloatBar"><button id="studyToolsBtn" type="button">✎ Tools</button><button id="studyLockBtn" class="lockAction" type="button">🔒 Lock screen</button></div><div id="studyLockShield" class="studyLockShield" aria-label="Workspace locked"><button id="studyUnlockBtn" class="studyUnlockBtn" type="button">🔒 Locked · Tap to unlock</button></div></div>
-<div class="modalShade hidden" id="helpModal"><div class="modal"><h2>Welcome to KURAMA 1.7</h2><p><b>PDF:</b> Import a PDF. Select text with touch/mouse and tap “Add selected text”. Use “Crop image”, then drag over a diagram to place it in notes.</p><p><b>Notes:</b> Write with Apple Pencil or stylus. Choose a pen style and colour, pinch with two fingers to zoom, then pan the enlarged white canvas. Use Lasso to circle strokes, drag the selection to move it, or Delete to remove it. Add a flowchart box or switch paper style.</p><p><b>Resize:</b> Drag the divider between PDF and notes. Your notes are saved locally in this browser; this is an early prototype, not yet a native iPad app.</p><div class="modalFoot"><button class="primary" id="closeHelp">Got it</button></div></div></div>
+<div class="modalShade hidden" id="helpModal"><div class="modal"><h2>Welcome to KURAMA 1.9</h2><p><b>PDF:</b> Import a PDF. Select text with touch/mouse and tap “Add selected text”. Use “Crop image”, then drag over a diagram to place it in notes.</p><p><b>Notes:</b> Write with Apple Pencil or stylus. Choose a pen style and colour, pinch with two fingers to zoom, then pan the enlarged white canvas. Use Lasso to circle strokes, drag the selection to move it, or Delete to remove it. Add a flowchart box or switch paper style.</p><p><b>Resize:</b> Drag the divider between PDF and notes. Your notes are saved locally in this browser; this is an early prototype, not yet a native iPad app.</p><div class="modalFoot"><button class="primary" id="closeHelp">Got it</button></div></div></div>
 <div id="toast" class="toast hidden"></div>
 <input id="pdfInput" type="file" accept="application/pdf,.pdf" hidden>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -951,6 +1157,252 @@ $('deleteConfirmYes').onclick=()=>{if(!deleteTarget)return;const t=deleteTarget;
 $('settingsShade').addEventListener('click',e=>{if(e.target===$('settingsShade'))$('settingsShade').classList.add('hidden')});
 $('itemActionShade').addEventListener('click',e=>{if(e.target===$('itemActionShade'))$('actionCancel').click()});
 $('deleteConfirmShade').addEventListener('click',e=>{if(e.target===$('deleteConfirmShade'))$('deleteConfirmNo').click()});
+
+// ===== KURAMA 1.9 library selection and notebook designer =====
+let librarySelectionMode=false;
+const selectedLibraryItems=new Set();
+let librarySearchQuery='';
+let bulkDeleteIds=null;
+let notebookDesignerState={coverTheme:'simple5',paperColor:'#ffffff'};
+function selectionKey(target){return (target.kind==='trash'?'trash:':'item:')+target.id}
+function clearSelection(){librarySelectionMode=false;selectedLibraryItems.clear();bulkDeleteIds=null}
+function toggleSelection(target){librarySelectionMode=true;const key=selectionKey(target);if(selectedLibraryItems.has(key))selectedLibraryItems.delete(key);else selectedLibraryItems.add(key);renderLibrary()}
+function visibleSelectionKeys(){
+ if(activeFolder==='trash')return libraryData.trash.map(entry=>'trash:'+entry.id);
+ return libraryData.items.filter(item=>(activeFolder==='all'||item.folderId===activeFolder)&&(activeFilter==='all'||item.type===activeFilter)).map(item=>'item:'+item.id);
+}
+renderLibrary=function(){
+ const folders=$('folderList');folders.innerHTML='';
+ $('trashCount').textContent=libraryData.trash.length;
+ libraryData.folders.forEach(folder=>{
+  const row=document.createElement('div');row.className='folderRow';
+  const button=document.createElement('button');button.className='folderItem'+(activeFolder===folder.id?' active':'');
+  button.innerHTML='<span>▰</span><span></span><span class="count"></span>';
+  button.children[1].textContent=folder.name;
+  button.children[2].textContent=libraryData.items.filter(item=>item.folderId===folder.id).length;
+  button.onclick=()=>{clearSelection();librarySearchQuery='';activeFolder=folder.id;activeFilter='all';$('libraryTitle').textContent=folder.name;renderLibrary()};
+  attachLongPress(button,{kind:'folder',id:folder.id,name:folder.name});
+  row.append(button);folders.appendChild(row);
+ });
+ document.querySelectorAll('.tab').forEach(tab=>tab.classList.toggle('active',tab.dataset.filter===activeFilter));
+ let items=activeFolder==='trash'
+  ?libraryData.trash.map(entry=>({id:entry.id,name:entry.kind==='folder'?entry.folder.name:entry.item.name,type:entry.kind==='folder'?'folder':entry.item.type,coverTheme:entry.kind==='item'?entry.item.coverTheme:null,coverEnabled:entry.kind==='item'?entry.item.coverEnabled:false,_trash:true,_entry:entry}))
+  :libraryData.items.filter(item=>(activeFolder==='all'||item.folderId===activeFolder)&&(activeFilter==='all'||item.type===activeFilter));
+ if(librarySearchQuery)items=items.filter(item=>String(item.name||'').toLowerCase().includes(librarySearchQuery.toLowerCase()));
+ $('libraryGrid').innerHTML='';$('libraryEmpty').classList.toggle('hidden',items.length>0);
+ items.forEach(item=>{
+  const wrap=document.createElement('div');wrap.className='cardWrap';
+  const button=document.createElement('button');button.type='button';button.className='libraryCard';
+  const key=item._trash?'trash:'+item.id:'item:'+item.id;
+  const selected=selectedLibraryItems.has(key);
+  wrap.classList.toggle('is-selected',selected);button.classList.toggle('is-selected',selected);
+  const thumb=document.createElement('div');
+  if(item.type==='notebook'||item.type==='quick'){
+   const allowed=['simple2','simple3','simple4','simple5','simple7','simple8','waveform1','waveform2'];
+   const theme=item.coverEnabled===false?'plain':(allowed.includes(item.coverTheme)?item.coverTheme:'simple5');
+   thumb.className='cardThumb notebookCover cover-'+theme;
+  }else if(item.type==='pdf'){thumb.className='cardThumb pdfCover';thumb.textContent='PDF'}
+  else if(item.type==='whiteboard'){thumb.className='cardThumb whiteboard';thumb.textContent='▦'}
+  else{thumb.className='cardThumb folder';thumb.textContent='📁'}
+  const name=document.createElement('div');name.className='cardName';name.textContent=item.name;
+  const meta=document.createElement('div');meta.className='cardMeta';
+  meta.textContent=item.type==='pdf'?'PDF document':item.type==='whiteboard'?'Whiteboard':item.type==='quick'?'Quick note':item.type==='folder'?'Folder':'Notebook';
+  button.append(thumb,name,meta);
+  button.onclick=()=>{
+   if(librarySelectionMode)toggleSelection(item._trash?{kind:'trash',id:item.id}:{kind:'item',id:item.id});
+   else if(item._trash)showItemActions({kind:'trash',id:item.id,name:item.name,entry:item._entry});
+   else openLibraryItem(item);
+  };
+  const target=item._trash?{kind:'trash',id:item.id,name:item.name,entry:item._entry}:{kind:'item',id:item.id,name:item.name};
+  attachLongPress(button,target);
+  const check=document.createElement('span');check.className='selectionCheck';check.textContent=selected?'✓':'';
+  wrap.append(button,check);
+  const more=document.createElement('button');more.type='button';more.className='cardMoreActions'+(librarySelectionMode?' hidden':'');more.textContent='⋯';more.title='More options';
+  more.onclick=event=>{event.preventDefault();event.stopPropagation();showItemActions(target)};
+  wrap.appendChild(more);$('libraryGrid').appendChild(wrap);
+ });
+ $('libraryScreen').classList.toggle('selection-mode',librarySelectionMode);
+ const keys=visibleSelectionKeys();
+ const allSelected=keys.length>0&&keys.every(key=>selectedLibraryItems.has(key));
+ $('librarySelectBtn').textContent=activeFolder==='trash'?(allSelected?'Deselect all':'Select all'):(librarySelectionMode?'Done':'Select');
+ $('librarySelectBtn').classList.toggle('is-active',librarySelectionMode);
+ $('libraryBulkBar').classList.toggle('hidden',!librarySelectionMode);
+ $('bulkSelectedCount').textContent=selectedLibraryItems.size+' selected';
+ $('bulkContextHint').textContent=activeFolder==='trash'?'Restore items or permanently remove them':'Select multiple items in this folder';
+ $('bulkRestoreBtn').classList.toggle('hidden',activeFolder!=='trash');
+ $('bulkPermanentBtn').classList.toggle('hidden',activeFolder!=='trash');
+ $('bulkMoveBtn').classList.toggle('hidden',activeFolder==='trash');
+};
+attachLongPress=function(element,target){
+ let timer=null,startX=0,startY=0,fired=false;
+ const clear=()=>{if(timer){clearTimeout(timer);timer=null}};
+ const trigger=()=>{fired=true;if(target.kind==='item'||target.kind==='trash'){toggleSelection(target);toast('Selection mode · tap more items to select them')}else showItemActions(target)};
+ element.addEventListener('pointerdown',event=>{if(event.pointerType==='mouse'&&event.button!==0)return;startX=event.clientX;startY=event.clientY;fired=false;clear();timer=setTimeout(trigger,520)});
+ element.addEventListener('pointermove',event=>{if(Math.hypot(event.clientX-startX,event.clientY-startY)>12)clear()});
+ ['pointerup','pointercancel','pointerleave'].forEach(type=>element.addEventListener(type,clear));
+ element.addEventListener('contextmenu',event=>{event.preventDefault();clear();trigger()});
+ element.addEventListener('click',event=>{if(fired){event.preventDefault();event.stopImmediatePropagation();fired=false}},true);
+};
+function selectAllVisible(){
+ const keys=visibleSelectionKeys(),allSelected=keys.length>0&&keys.every(key=>selectedLibraryItems.has(key));
+ librarySelectionMode=true;
+ if(allSelected)keys.forEach(key=>selectedLibraryItems.delete(key));else keys.forEach(key=>selectedLibraryItems.add(key));
+ renderLibrary();
+}
+function chosenTrash(){return libraryData.trash.filter(entry=>selectedLibraryItems.has('trash:'+entry.id))}
+function chosenItems(){return libraryData.items.filter(item=>selectedLibraryItems.has('item:'+item.id))}
+function moveSelectedToTrash(){
+ if(activeFolder==='trash')return;
+ const chosen=chosenItems();if(!chosen.length){toast('Select at least one item');return}
+ const stamp=Date.now();
+ chosen.forEach((item,index)=>libraryData.trash.push({id:'t'+stamp+'_'+index,kind:'item',item:{...item},deletedAt:stamp}));
+ const ids=new Set(chosen.map(item=>item.id));
+ libraryData.items=libraryData.items.filter(item=>!ids.has(item.id));
+ saveLibrary();clearSelection();renderLibrary();toast(chosen.length+' item(s) moved to Trash');
+}
+function restoreSelectedTrash(){
+ const chosen=chosenTrash();if(!chosen.length){toast('Select at least one item');return}
+ chosen.forEach(entry=>{if(entry.kind==='folder'){libraryData.folders.push(entry.folder);libraryData.items.push(...entry.items)}else libraryData.items.push(entry.item)});
+ const ids=new Set(chosen.map(entry=>entry.id));
+ libraryData.trash=libraryData.trash.filter(entry=>!ids.has(entry.id));
+ saveLibrary();clearSelection();activeFolder='all';activeFilter='all';librarySearchQuery='';$('libraryTitle').textContent='My Library';renderLibrary();toast(chosen.length+' item(s) restored');
+}
+function confirmPermanentBulkDelete(){
+ const chosen=chosenTrash();if(!chosen.length){toast('Select at least one item');return}
+ bulkDeleteIds=new Set(chosen.map(entry=>entry.id));
+ $('confirmDeleteTitle').textContent='Delete '+chosen.length+' item(s) permanently?';
+ $('confirmDeleteHint').textContent='This cannot be undone. The selected items will be removed from Trash.';
+ $('deleteConfirmYes').textContent='Delete permanently';$('deleteConfirmShade').classList.remove('hidden');
+}
+function performPermanentBulkDelete(){
+ if(!bulkDeleteIds)return;
+ let count=0;
+ libraryData.trash=libraryData.trash.filter(entry=>{
+  if(!bulkDeleteIds.has(entry.id))return true;
+  if(entry.kind==='folder')(entry.items||[]).forEach(item=>localStorage.removeItem('kurama_notebook_'+item.id));
+  if(entry.kind==='item')localStorage.removeItem('kurama_notebook_'+entry.item.id);
+  count++;return false;
+ });
+ bulkDeleteIds=null;$('deleteConfirmShade').classList.add('hidden');deleteTarget=null;
+ saveLibrary();clearSelection();renderLibrary();toast(count+' item(s) permanently deleted');
+}
+$('librarySelectBtn').onclick=()=>{
+ if(activeFolder==='trash')selectAllVisible();
+ else if(librarySelectionMode){clearSelection();renderLibrary()}
+ else{librarySelectionMode=true;selectedLibraryItems.clear();renderLibrary()}
+};
+$('bulkCancelBtn').onclick=()=>{clearSelection();renderLibrary()};
+$('bulkMoveBtn').onclick=moveSelectedToTrash;
+$('bulkRestoreBtn').onclick=restoreSelectedTrash;
+$('bulkPermanentBtn').onclick=confirmPermanentBulkDelete;
+const oldDeleteYes=$('deleteConfirmYes').onclick;
+$('deleteConfirmYes').onclick=()=>{if(bulkDeleteIds){performPermanentBulkDelete();return}if(oldDeleteYes)oldDeleteYes()};
+const oldDeleteNo=$('deleteConfirmNo').onclick;
+$('deleteConfirmNo').onclick=()=>{bulkDeleteIds=null;if(oldDeleteNo)oldDeleteNo()};
+$('trashNav').onclick=()=>{clearSelection();librarySearchQuery='';activeFolder='trash';activeFilter='all';$('libraryTitle').textContent='Trash';renderLibrary()};
+$('searchLibrary').onclick=()=>{const query=prompt('Search your library');if(query===null)return;librarySearchQuery=query.trim();renderLibrary()};
+document.querySelectorAll('.tab').forEach(tab=>{
+ tab.onclick=()=>{clearSelection();activeFilter=tab.dataset.filter;renderLibrary()};
+});
+
+function updateNotebookDesigner(){
+ const enabled=$('notebookCoverToggle').checked;
+ const theme=enabled?notebookDesignerState.coverTheme:'plain';
+ $('designerCoverPreviewArt').className='designerCoverArt cover-'+theme;
+ $('designerCoverPreview').classList.toggle('is-disabled',!enabled);
+ $('designerCoverPreview').classList.toggle('is-selected',enabled);
+ $('designerCoverPreviewName').textContent=enabled?notebookDesignerState.coverTheme.replace('waveform','Waveform ').replace('simple','Simple ').replace(/^./,c=>c.toUpperCase()):'No Cover';
+ $('designerPlainPreviewArt').style.backgroundColor=notebookDesignerState.paperColor;
+ document.querySelectorAll('[data-cover-theme]').forEach(button=>{
+  button.classList.toggle('selected',button.dataset.coverTheme===notebookDesignerState.coverTheme);
+  button.disabled=!enabled;
+ });
+ document.querySelectorAll('[data-paper-color]').forEach(button=>button.classList.toggle('selected',button.dataset.paperColor===notebookDesignerState.paperColor));
+}
+function openNotebookDesigner(){
+ notebookDesignerState={coverTheme:'simple5',paperColor:'#ffffff'};
+ $('notebookTitleInput').value='Untitled Notebook';
+ $('notebookDirection').value='vertical';
+ $('notebookPageSize').value='A4';
+ $('notebookCoverToggle').checked=true;
+ $('designerPlainPreview').classList.remove('is-selected');
+ updateNotebookDesigner();
+ $('notebookDesignerShade').classList.remove('hidden');
+ setTimeout(()=>{$('notebookTitleInput').focus();$('notebookTitleInput').select()},80);
+}
+function closeNotebookDesigner(){$('notebookDesignerShade').classList.add('hidden')}
+document.querySelectorAll('[data-cover-theme]').forEach(button=>{
+ button.addEventListener('click',()=>{notebookDesignerState.coverTheme=button.dataset.coverTheme;updateNotebookDesigner()});
+});
+document.querySelectorAll('[data-paper-color]').forEach(button=>{
+ button.addEventListener('click',()=>{notebookDesignerState.paperColor=button.dataset.paperColor;updateNotebookDesigner()});
+});
+$('notebookCoverToggle').onchange=updateNotebookDesigner;
+$('designerCoverPreview').onclick=()=>{
+ $('notebookCoverToggle').checked=!$('notebookCoverToggle').checked;
+ updateNotebookDesigner();
+};
+$('designerPlainPreview').onclick=()=>{
+ $('designerPlainPreview').classList.toggle('is-selected');
+};
+$('notebookDesignerCancel').onclick=closeNotebookDesigner;
+$('notebookDesignerShade').addEventListener('click',event=>{
+ if(event.target===$('notebookDesignerShade'))closeNotebookDesigner();
+});
+$('notebookTitleInput').addEventListener('keydown',event=>{
+ if(event.key==='Enter')$('notebookDesignerCreate').click();
+ if(event.key==='Escape')closeNotebookDesigner();
+});
+const originalCreateItem=createItem;
+createItem=async function(type){
+ $('createMenu').classList.add('hidden');
+ if(type==='notebook'){openNotebookDesigner();return}
+ if(activeFolder==='trash'){clearSelection();activeFolder='all';$('libraryTitle').textContent='My Library'}
+ return originalCreateItem(type);
+};
+$('notebookDesignerCreate').onclick=()=>{
+ const name=$('notebookTitleInput').value.trim()||'Untitled Notebook';
+ const dimensionsBySize={A4:[794,1123],A5:[559,794],Letter:[816,1056],B5:[709,1000]};
+ const size=$('notebookPageSize').value;
+ let dimensions=(dimensionsBySize[size]||dimensionsBySize.A4).slice();
+ const direction=$('notebookDirection').value;
+ if(direction==='horizontal')dimensions=[dimensions[1],dimensions[0]];
+ const hasCover=$('notebookCoverToggle').checked;
+ const item={
+  id:'i'+Date.now(),name,type:'notebook',
+  folderId:activeFolder==='all'||activeFolder==='trash'?null:activeFolder,
+  created:Date.now(),coverEnabled:hasCover,coverTheme:hasCover?notebookDesignerState.coverTheme:'plain',
+  paperColor:notebookDesignerState.paperColor,direction,pageSize:size,pageWidth:dimensions[0],pageHeight:dimensions[1],template:'plain'
+ };
+ libraryData.items.push(item);
+ saveLibrary();closeNotebookDesigner();clearSelection();renderLibrary();openLibraryItem(item);toast('Notebook created with your selected cover');
+};
+const originalLoadNotebook=loadNotebook;
+loadNotebook=function(item){originalLoadNotebook(item);$('paper').style.backgroundColor=item.paperColor||'#ffffff'};
+const originalLayoutPaper=layoutPaper;
+layoutPaper=function(){
+ originalLayoutPaper();
+ if(!activeLibraryItem)return;
+ const ratios={A4:794/1123,A5:559/794,Letter:816/1056,B5:709/1000};
+ let ratio=ratios[activeLibraryItem.pageSize]||ratios.A4;
+ if(activeLibraryItem.direction==='horizontal')ratio=1/ratio;
+ const area=$('notesArea'),paper=$('paper'),stage=$('paperStage');
+ basePaperWidth=Math.max(240,area.clientWidth);
+ notePageHeight=Math.max(500,Math.round(basePaperWidth/ratio));
+ notePageCount=Math.max(2,notePageCount||2);
+ basePaperHeight=notePageHeight*notePageCount;
+ paper.style.width=basePaperWidth+'px';paper.style.minWidth=basePaperWidth+'px';
+ paper.style.height=basePaperHeight+'px';paper.style.minHeight=basePaperHeight+'px';
+ paper.style.backgroundColor=activeLibraryItem.paperColor||'#ffffff';
+ paper.style.setProperty('--note-page-height',notePageHeight+'px');
+ stage.style.width=Math.max(area.clientWidth,basePaperWidth*notesZoom)+'px';
+ stage.style.height=basePaperHeight*notesZoom+'px';
+ fitCanvas();setNotesZoom(notesZoom);
+};
+$('libraryScreen').addEventListener('keydown',event=>{
+ if(event.key==='Escape'&&!$('notebookDesignerShade').classList.contains('hidden'))closeNotebookDesigner();
+});
+
 renderLibrary();
 })();
 </script>
