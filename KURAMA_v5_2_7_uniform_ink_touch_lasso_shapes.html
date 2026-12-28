@@ -1614,6 +1614,7 @@ document.addEventListener('pointerup',e=>{
 document.addEventListener('pointercancel',e=>{if(cropStart&&e.pointerId===cropStart.pointerId)finishPdfCrop(true)});
 let imageClipboard=null;
 function addImageCard(src,label){
+ snapshot();
  const obj=document.createElement('div');obj.className='imageObject';obj.dataset.label=label||'Image';obj.dataset.screenWidth='260';
  const existingImages=[...$('noteItems').querySelectorAll('.imageObject')];
  existingImages.forEach((el,index)=>{if(el.dataset.importIndex==null)el.dataset.importIndex=String(index)});
@@ -1683,7 +1684,7 @@ function bindImageObject(obj){
  const img=obj.querySelector('img');applyImageUiScale(obj);let drag=null,resize=null,crop=null,locked=obj.classList.contains('locked');
  const localPoint=(clientX,clientY)=>{const r=obj.getBoundingClientRect();return{x:(clientX-r.left)*(obj.offsetWidth/Math.max(1,r.width)),y:(clientY-r.top)*(obj.offsetHeight/Math.max(1,r.height))}};
  const beginImageCrop=e=>{
-  if(locked||e.pointerType==='touch'||(e.pointerType!=='pen'&&e.pointerType!=='mouse'))return;e.preventDefault();e.stopPropagation();selectImageObject(obj);obj.classList.add('cropping');
+  if(locked||e.pointerType==='touch'||(e.pointerType!=='pen'&&e.pointerType!=='mouse'))return;snapshot();e.preventDefault();e.stopPropagation();selectImageObject(obj);obj.classList.add('cropping');
   const p=localPoint(e.clientX,e.clientY),box=document.createElement('div');box.className='imageCropSelect';
   Object.assign(box.style,{left:p.x+'px',top:p.y+'px',width:'1px',height:'1px'});obj.appendChild(box);
   crop={id:e.pointerId,x:p.x,y:p.y,points:[p],box};
@@ -1701,12 +1702,12 @@ function bindImageObject(obj){
   }
   if(!arrangeImageMode)return;
   selectImageObject(obj);if(locked||obj.classList.contains('cropping'))return;e.preventDefault();e.stopPropagation();
-  const r=obj.getBoundingClientRect(),paper=$('paper').getBoundingClientRect();drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:parseFloat(obj.style.left)||((r.left-paper.left)/notesZoom),top:parseFloat(obj.style.top)||((r.top-paper.top)/notesZoom)};
+  snapshot();const r=obj.getBoundingClientRect(),paper=$('paper').getBoundingClientRect();drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:parseFloat(obj.style.left)||((r.left-paper.left)/notesZoom),top:parseFloat(obj.style.top)||((r.top-paper.top)/notesZoom)};
   try{obj.setPointerCapture(e.pointerId)}catch(_){}
  });
  obj.addEventListener('pointermove',e=>{
   if(drag&&drag.id===e.pointerId){obj.style.left=(drag.left+(e.clientX-drag.x)/notesZoom)+'px';obj.style.top=(drag.top+(e.clientY-drag.y)/notesZoom)+'px';e.preventDefault();}
-  if(resize&&resize.id===e.pointerId){const dx=(e.clientX-resize.x)/notesZoom;const nextW=Math.max(45,resize.width+(resize.dir.includes('e')?dx:-dx));obj.style.width=nextW+'px';applyImageUiScale(obj);if(resize.dir.includes('w'))obj.style.left=(resize.left-dx)+'px';e.preventDefault();}
+  if(resize&&resize.id===e.pointerId){const dx=(e.clientX-resize.x)/notesZoom,dy=(e.clientY-resize.y)/notesZoom,dir=resize.dir;const dxSize=dir.includes('e')?dx:dir.includes('w')?-dx:0,dySize=dir.includes('s')?dy:dir.includes('n')?-dy:0;const sx=1+dxSize/Math.max(1,resize.width),sy=1+dySize/Math.max(1,resize.height),factor=Math.max(.15,Math.abs(sx-1)>=Math.abs(sy-1)?sx:sy),nextW=Math.max(45,resize.width*factor),nextH=resize.height*(nextW/resize.width);obj.style.width=nextW+'px';applyImageUiScale(obj);if(dir.includes('w'))obj.style.left=(resize.left-(nextW-resize.width))+'px';if(dir.includes('n'))obj.style.top=(resize.top-(nextH-resize.height))+'px';e.preventDefault();}
   if(crop&&crop.id===e.pointerId){
    const p=localPoint(e.clientX,e.clientY);crop.points.push(p);
    const pts=crop.points, minX=Math.min(...pts.map(q=>q.x)),minY=Math.min(...pts.map(q=>q.y));
@@ -1747,7 +1748,7 @@ function bindImageObject(obj){
  obj.addEventListener('pointerup',finish);obj.addEventListener('pointercancel',finish);
  obj.querySelectorAll('.resizeHandle').forEach(h=>h.addEventListener('pointerdown',e=>{
   if(locked||obj.classList.contains('cropping'))return;e.preventDefault();e.stopPropagation();selectImageObject(obj);
-  const r=obj.getBoundingClientRect();resize={id:e.pointerId,x:e.clientX,y:e.clientY,width:obj.offsetWidth,left:parseFloat(obj.style.left)||0,dir:h.dataset.handle};
+  snapshot();const r=obj.getBoundingClientRect();resize={id:e.pointerId,x:e.clientX,y:e.clientY,width:obj.offsetWidth,height:obj.offsetHeight,left:parseFloat(obj.style.left)||0,top:parseFloat(obj.style.top)||0,dir:h.dataset.handle};
   try{h.setPointerCapture(e.pointerId)}catch(_){ }
  }));
  obj.querySelector('.cropOverlay').addEventListener('pointerdown',e=>beginImageCrop(e));
@@ -2342,4 +2343,4 @@ body.focus-pdf #tools.toolbox-floating #toolboxGrip{touch-action:none!important;
 .kuramaQuickActions button{min-height:32px;padding:6px 9px;border:1px solid #4b596e;border-radius:9px;background:#263244;color:#f4f6fb;font-size:12px;font-weight:750}
 .kuramaQuickActions .quickActionGrip{width:26px;min-width:26px;padding:4px;cursor:grab;touch-action:none;font-size:17px}.kuramaQuickActions .quickActionTitle{font-size:10px;letter-spacing:.08em;font-weight:850;color:#b8c8dc}
 @media(max-width:700px){.kuramaQuickActions{right:6px;top:65px;gap:3px;padding:4px}.kuramaQuickActions button{font-size:11px;padding:5px 7px}.kuramaQuickActions .quickActionTitle{display:none}}
-</style></body></html>
+</style><style>body:has(#libraryScreen:not(.hidden)) #kuramaQuickActions{display:none!important}</style></body></html>
