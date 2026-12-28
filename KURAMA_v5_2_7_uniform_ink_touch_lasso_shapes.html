@@ -771,7 +771,7 @@ body.focus-mode #tools.penDock{
 <button class="dockIcon toolboxExpandBtn hidden" id="toolboxExpandBtn" type="button" title="Open selected pen settings" aria-label="Pen settings">⚙</button>
 <button class="dockIcon hidden" id="clearNotes" title="Clear handwriting">▤</button>
 <div class="penSettingsPanel" id="penSettingsPanel"><div class="penSettingsHeader"><strong id="penSettingsTitle">Pen Settings</strong><button type="button" id="resetPenSettings">Reset</button><button type="button" id="advancedPenSettings" aria-expanded="true">Advanced</button></div><div class="penTips" aria-label="Pen colours"><button class="penTip active" data-color="#202b3a" title="Black"><i style="--tip:#202b3a"></i></button><button class="penTip" data-color="#2868b2" title="Blue"><i style="--tip:#2868b2"></i></button><button class="penTip" data-color="#e53935" title="Red"><i style="--tip:#e53935"></i></button><button class="penTip" data-color="#c026d3" title="Purple"><i style="--tip:#c026d3"></i></button><button class="penTip" data-color="#f59e0b" title="Orange"><i style="--tip:#f59e0b"></i></button><button class="penTip" data-color="#16834a" title="Green"><i style="--tip:#16834a"></i></button><input type="color" id="color" value="#202b3a" title="Custom colour"></div>
-<div class="penSettings"><label class="penControl" style="gap:6px">Eraser mode <select id="eraserMode" title="Choose how the eraser behaves"><option value="partial">Circle · erase only inside</option><option value="stroke">Stroke · erase whole line</option></select></label><label class="penControl">Thickness <select id="width" title="Pen thickness"><option value="1">Fine</option><option value="2" selected>Medium</option><option value="4">Thick</option><option value="7">Very thick</option><option value="11">Extra thick</option></select></label><label class="penControl">Stability <input id="stability" type="range" min="0" max="90" step="5" value="35"><output id="stabilityOut">35%</output></label><label class="penControl">Concentration <input id="concentration" type="range" min="20" max="100" step="5" value="100"><output id="concentrationOut">100%</output></label><button class="tool" data-tool="text">T Text</button><span class="small">Pinch with two fingers · Use your stylus to write · Hold briefly at the end of a line, circle or star to auto-correct</span><span class="selectionActions hidden" id="selectionActions"><span class="lassoHint" id="selectionCount">Selected</span><button type="button" id="copySelection">Copy</button><button type="button" id="cutSelection">Cut</button><button type="button" id="pasteSelection" class="hidden">Paste</button><button type="button" id="deleteSelection" class="deleteSelection">Delete</button><button type="button" id="deselectInk">Deselect</button></span></div></div>
+<div class="penSettings"><label class="penControl" style="gap:6px">Eraser mode <select id="eraserMode" title="Choose how the eraser behaves"><option value="partial">Circle · erase only inside</option><option value="stroke">Stroke · erase whole line</option></select></label><label class="penControl">Thickness <input id="width" type="number" min="0.1" max="20" step="0.1" value="0.9" inputmode="decimal" title="Pen thickness in screen pixels"></label><label class="penControl">Stability <input id="stability" type="range" min="0" max="90" step="5" value="35"><output id="stabilityOut">35%</output></label><label class="penControl">Concentration <input id="concentration" type="range" min="20" max="100" step="5" value="100"><output id="concentrationOut">100%</output></label><button class="tool" data-tool="text">T Text</button><span class="small">Pinch with two fingers · Use your stylus to write · Hold briefly at the end of a line, circle or star to auto-correct</span><span class="selectionActions hidden" id="selectionActions"><span class="lassoHint" id="selectionCount">Selected</span><button type="button" id="copySelection">Copy</button><button type="button" id="cutSelection">Cut</button><button type="button" id="pasteSelection" class="hidden">Paste</button><button type="button" id="deleteSelection" class="deleteSelection">Delete</button><button type="button" id="deselectInk">Deselect</button></span></div></div>
 </div><div class="notesZoomBar"><span class="small">Workspace zoom</span><button id="notesZoomOut" type="button">−</button><span class="zoomLabel" id="notesZoomLabel">100%</span><button id="notesZoomIn" type="button">＋</button><button id="notesZoomReset" type="button">100%</button><button id="imageCropModeBtn" type="button" aria-pressed="false" title="Tap this, then draw a lasso on the image you want to crop">✂ Image Crop</button><span class="small">Max 1000%</span></div><div class="notesArea" id="notesArea"><section id="notebookCover" class="hidden"></section><div id="paperStage"><div class="paper" id="paper"><canvas class="ink" id="ink"></canvas><svg class="inkVector" id="inkVector" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg><div class="noteItems" id="noteItems"></div></div></div></div><div class="workspaceScrollbars" aria-label="Workspace position controls"><div class="notesScrollTrack vertical" id="notesVerticalTrack"><button class="notesScrollThumb" id="notesVerticalThumb" type="button" aria-label="Drag to move vertically"></button></div><div class="notesScrollTrack horizontal" id="notesHorizontalTrack"><button class="notesScrollThumb" id="notesHorizontalThumb" type="button" aria-label="Drag to move horizontally"></button></div></div><div class="status"><span id="noteStatus">Ready · Draw with finger or stylus</span><span>Autosave in this browser</span></div></section>
 </main></div>
 <div id="kuramaModeBar"><button id="exitKuramaMode" type="button">↙ Exit mode</button><button id="lockKuramaScreen" type="button">🔒 Lock screen</button></div><div id="kuramaLockShade"><div><div style="font-size:42px">🔒</div><h2>Screen locked</h2><p>Touch is disabled to prevent accidental changes.</p><button id="unlockKuramaScreen" type="button">Unlock</button></div></div>
@@ -801,11 +801,11 @@ function setPenSettingsOpen(open){
  $('toolboxExpandBtn').title=open?'Hide pen settings':'Show pen settings';
 }
 const penDefaults={
- pen:{color:'#202b3a',width:'2',stability:'35',concentration:'100'},
- pencil:{color:'#687789',width:'2',stability:'45',concentration:'82'},
+ pen:{color:'#202b3a',width:'0.9',stability:'35',concentration:'100'},
+ pencil:{color:'#687789',width:'0.9',stability:'45',concentration:'82'},
  highlighter:{color:'#e6b63f',width:'7',stability:'20',concentration:'42'},
- ballpoint:{color:'#2868b2',width:'2',stability:'25',concentration:'100'},
- technical:{color:'#202b3a',width:'1',stability:'40',concentration:'100'},
+ ballpoint:{color:'#2868b2',width:'0.9',stability:'25',concentration:'100'},
+ technical:{color:'#202b3a',width:'0.9',stability:'40',concentration:'100'},
  eraser:{color:'#ffffff',width:'7',stability:'0',concentration:'100'},
  lasso:{color:'#8b5cf6',width:'2',stability:'0',concentration:'100'},
  flow:{color:'#2868b2',width:'2',stability:'35',concentration:'100'},
@@ -990,6 +990,7 @@ function shapePathData(st){
  if(!sh)return strokePathData(st.points,st.stability||0);
  if(st.shape==='line')return `M ${sh.x1} ${sh.y1} L ${sh.x2} ${sh.y2}`;
  if(st.shape==='circle')return `M ${sh.cx-sh.rx} ${sh.cy} A ${sh.rx} ${sh.ry} 0 1 0 ${sh.cx+sh.rx} ${sh.cy} A ${sh.rx} ${sh.ry} 0 1 0 ${sh.cx-sh.rx} ${sh.cy} Z`;
+ if(st.shape==='arc')return `M ${sh.x1} ${sh.y1} A ${sh.r} ${sh.r} 0 ${sh.largeArc} ${sh.sweep} ${sh.x2} ${sh.y2}`;
  if(st.shape==='star')return sh.points.map((p,i)=>(i?'L ':'M ')+p.x+' '+p.y).join(' ')+' Z';
  return strokePathData(st.points,st.stability||0);
 }
@@ -999,61 +1000,30 @@ function polygonArea(points){let a=0;for(let i=0;i<points.length;i++){const p=po
 function recognizeHeldShape(stroke,holdMs){
  const pts=stroke.points;if(!pts||pts.length<8||stroke.erase||holdMs<420)return null;
  let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
- let cx=0,cy=0;for(const p of pts){minX=Math.min(minX,p.x);minY=Math.min(minY,p.y);maxX=Math.max(maxX,p.x);maxY=Math.max(maxY,p.y);cx+=p.x;cy+=p.y}
- const w=maxX-minX,h=maxY-minY,maxDim=Math.max(w,h),minDim=Math.min(w,h);
- if(maxDim<36/notesZoom||minDim<18/notesZoom)return null;
- const first=pts[0],last=pts[pts.length-1],closed=distance2(first,last)<Math.max(16/notesZoom,maxDim*.32);
- const length=strokeLength(pts);
- // A held, nearly straight stroke becomes a ruler-straight line.
- const chord=distance2(first,last),straightness=length?chord/length:0;
- if(length>42/notesZoom&&straightness>.91){
-  return {shape:'line',shapeData:{x1:first.x,y1:first.y,x2:last.x,y2:last.y},status:'Straight line created'};
- }
- if(!closed)return null;
- cx=(minX+maxX)/2;cy=(minY+maxY)/2;
- const ratio=w/Math.max(1,h);
- // First test for a rough circle/ellipse using normalized radial consistency and circularity.
- if(ratio>.58&&ratio<1.72){
-  const rx=w/2,ry=h/2,rad=[];
-  for(const p of pts){rad.push(Math.hypot((p.x-cx)/Math.max(1,rx),(p.y-cy)/Math.max(1,ry)))}
-  const mean=rad.reduce((a,b)=>a+b,0)/rad.length;
-  const variance=rad.reduce((a,b)=>a+(b-mean)*(b-mean),0)/rad.length;
-  const cv=Math.sqrt(variance)/Math.max(.001,mean);
-  const area=polygonArea(pts),circularity=4*Math.PI*area/Math.max(1,length*length);
-  if(cv<.24&&circularity>.58&&circularity<1.25){
-   return {shape:'circle',shapeData:{cx,cy,rx,ry},status:'Perfect circle created'};
+ for(const p of pts){minX=Math.min(minX,p.x);minY=Math.min(minY,p.y);maxX=Math.max(maxX,p.x);maxY=Math.max(maxY,p.y)}
+ const w=maxX-minX,h=maxY-minY,maxDim=Math.max(w,h),minDim=Math.min(w,h),first=pts[0],last=pts[pts.length-1],length=strokeLength(pts),chord=distance2(first,last),straightness=length?chord/length:0;
+ if(length>32/notesZoom&&straightness>.965)return {shape:'line',shapeData:{x1:first.x,y1:first.y,x2:last.x,y2:last.y},status:'Straight line created'};
+ const closed=chord<Math.max(16/notesZoom,maxDim*.28);
+ if(!closed&&length>42/notesZoom&&straightness>.50&&straightness<.94){
+  const mid=pts[Math.floor(pts.length/2)],ax=first.x,ay=first.y,bx=mid.x,by=mid.y,cx=last.x,cy=last.y,det=2*(ax*(by-cy)+bx*(cy-ay)+cx*(ay-by));
+  if(Math.abs(det)>.0001){
+   const aa=ax*ax+ay*ay,bb=bx*bx+by*by,cc=cx*cx+cy*cy,ox=(aa*(by-cy)+bb*(cy-ay)+cc*(ay-by))/det,oy=(aa*(cx-bx)+bb*(ax-cx)+cc*(bx-ax))/det,radius=distance2({x:ox,y:oy},first),error=pts.reduce((s,p)=>s+Math.abs(distance2({x:ox,y:oy},p)-radius),0)/pts.length/Math.max(1,radius);
+   if(radius>20/notesZoom&&error<.16){
+    const a0=Math.atan2(ay-oy,ax-ox),am=Math.atan2(mid.y-oy,mid.x-ox),a1=Math.atan2(cy-oy,cx-ox),tau=Math.PI*2,end=(a1-a0+tau)%tau,middle=(am-a0+tau)%tau,sweep=middle<=end?1:0,span=sweep?end:tau-end;
+    return {shape:'arc',shapeData:{x1:ax,y1:ay,x2:cx,y2:cy,r:radius,largeArc:span>Math.PI?1:0,sweep},status:'Smooth arc created'};
+   }
   }
  }
- // A hand-drawn five-point star has five outer radial peaks and five inner valleys.
- const center={x:pts.reduce((a,p)=>a+p.x,0)/pts.length,y:pts.reduce((a,p)=>a+p.y,0)/pts.length};
- const radial=pts.map(p=>({p,r:distance2(p,center),a:Math.atan2(p.y-center.y,p.x-center.x)}));
- const maxR=Math.max(...radial.map(v=>v.r));
- const minima=[];
- for(let i=2;i<radial.length-2;i++){
-  const r=radial[i].r;
-  if(r<radial[i-1].r&&r<=radial[i+1].r&&r<rMaxSafe(radial,i)&&r<maxR*.82)minima.push(i);
- }
- const peakCandidates=[];
- for(let i=2;i<radial.length-2;i++){
-  const r=radial[i].r;
-  if(r>=radial[i-1].r&&r>radial[i+1].r&&r>maxR*.72)peakCandidates.push(i);
- }
- const peaks=[];
- for(const idx of peakCandidates){
-  const prev=peaks[peaks.length-1];
-  if(prev==null||idx-prev>Math.max(2,Math.floor(radial.length*.055)))peaks.push(idx);
-  else if(radial[idx].r>radial[prev].r)peaks[peaks.length-1]=idx;
- }
- if(peaks.length>=4&&peaks.length<=6&&minima.length>=4&&maxR>0){
-  const innerVals=minima.map(i=>radial[i].r).filter(v=>v<maxR*.78);
-  const inner=innerVals.length?innerVals.reduce((a,b)=>a+b,0)/innerVals.length:maxR*.43;
-  const outer=peaks.reduce((a,i)=>a+radial[i].r,0)/peaks.length;
-  if(outer/Math.max(1,inner)>1.28){
-   const orientation=radial[peaks[0]].a;
-   const points=[];
-   for(let k=0;k<10;k++){const angle=orientation+k*Math.PI/5,r=k%2===0?outer:inner;points.push({x:center.x+Math.cos(angle)*r,y:center.y+Math.sin(angle)*r})}
-   return {shape:'star',shapeData:{points},status:'Five-point star created'};
+ if(closed&&maxDim>36/notesZoom&&minDim>18/notesZoom){
+  const cx=(minX+maxX)/2,cy=(minY+maxY)/2,ratio=w/Math.max(1,h);
+  if(ratio>.58&&ratio<1.72){
+   const rx=w/2,ry=h/2,rad=pts.map(p=>Math.hypot((p.x-cx)/Math.max(1,rx),(p.y-cy)/Math.max(1,ry))),mean=rad.reduce((a,b)=>a+b,0)/rad.length,variance=rad.reduce((a,b)=>a+(b-mean)*(b-mean),0)/rad.length,cv=Math.sqrt(variance)/Math.max(.001,mean),area=polygonArea(pts),circularity=4*Math.PI*area/Math.max(1,length*length);
+   if(cv<.24&&circularity>.58&&circularity<1.25)return {shape:'circle',shapeData:{cx,cy,rx,ry},status:'Perfect circle created'};
   }
+  const center={x:pts.reduce((a,p)=>a+p.x,0)/pts.length,y:pts.reduce((a,p)=>a+p.y,0)/pts.length},radial=pts.map(p=>({p,r:distance2(p,center),a:Math.atan2(p.y-center.y,p.x-center.x)})),maxR=Math.max(...radial.map(v=>v.r)),minima=[],candidates=[];
+  for(let i=2;i<radial.length-2;i++){const r=radial[i].r;if(r<radial[i-1].r&&r<=radial[i+1].r&&r<rMaxSafe(radial,i)&&r<maxR*.82)minima.push(i);if(r>=radial[i-1].r&&r>radial[i+1].r&&r>maxR*.72)candidates.push(i)}
+  const peaks=[];for(const idx of candidates){const prev=peaks[peaks.length-1];if(prev==null||idx-prev>Math.max(2,Math.floor(radial.length*.055)))peaks.push(idx);else if(radial[idx].r>radial[prev].r)peaks[peaks.length-1]=idx}
+  if(peaks.length>=4&&peaks.length<=6&&minima.length>=4&&maxR>0){const vals=minima.map(i=>radial[i].r).filter(v=>v<maxR*.78),inner=vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:maxR*.43,outer=peaks.reduce((a,i)=>a+radial[i].r,0)/peaks.length;if(outer/Math.max(1,inner)>1.28){const orientation=radial[peaks[0]].a,points=[];for(let k=0;k<10;k++){const angle=orientation+k*Math.PI/5,r=k%2===0?outer:inner;points.push({x:center.x+Math.cos(angle)*r,y:center.y+Math.sin(angle)*r})}return {shape:'star',shapeData:{points},status:'Five-point star created'}}}
  }
  return null;
 }
@@ -1087,14 +1057,14 @@ function redrawInk(){
    const mask=svgNode('mask',{id,maskUnits:'userSpaceOnUse',x:0,y:0,width:basePaperWidth,height:basePaperHeight,'mask-type':'luminance'});
    mask.appendChild(svgNode('rect',{x:0,y:0,width:basePaperWidth,height:basePaperHeight,fill:'#fff'}));
    laterErasers.forEach(er=>{
-    mask.appendChild(svgNode('path',{d:shapePathData(er),fill:'none',stroke:'#000','stroke-width':Math.max(.1,er.width||2),'stroke-linecap':'round','stroke-linejoin':'round'}));
+    mask.appendChild(svgNode('path',{d:shapePathData(er),fill:'none',stroke:'#000','stroke-width':Math.max(.1,er.width||2),'stroke-linecap':'round','stroke-linejoin':'round','vector-effect':'non-scaling-stroke'}));
    });
    defs.appendChild(mask);
    pathParent.setAttribute('mask',`url(#${id})`);
   }
   pathParent.appendChild(svgNode('path',{
    d:shapePathData(st),fill:'none',stroke:st.color||'#202b3a','stroke-width':Math.max(.08,st.width||2),
-   'stroke-opacity':st.alpha==null?1:st.alpha,'stroke-linecap':'round','stroke-linejoin':'round','shape-rendering':'geometricPrecision',
+   'stroke-opacity':st.alpha==null?1:st.alpha,'stroke-linecap':'round','stroke-linejoin':'round','shape-rendering':'geometricPrecision','vector-effect':'non-scaling-stroke',
    'stroke-dasharray':Array.isArray(st.dash)&&st.dash.length?st.dash.join(' '):'none'
   }));
   vector.appendChild(pathParent);
@@ -1214,7 +1184,8 @@ function selectByLasso(poly){
  setStatus(count?'Lasso selected '+selectedStrokeIds.size+' stroke(s) and '+selectedImages.size+' image(s)':'No handwriting or images inside lasso');
 }
 function beginLassoPointer(e){
- if(tool!=='lasso'||!penModeActive||pinchActive||e.pointerType==='touch'&&activeTouches.size>1)return;
+ if(e.target.closest('.lassoGroupHandle'))return;
+ if(tool!=='lasso'||!penModeActive||pinchActive||e.pointerType==='touch'||(e.pointerType!=='pen'&&e.pointerType!=='mouse'))return;
  const paperRect=$('paper').getBoundingClientRect();
  if(e.clientX<paperRect.left||e.clientX>paperRect.right||e.clientY<paperRect.top||e.clientY>paperRect.bottom)return;
  e.preventDefault();e.stopPropagation();
@@ -1258,9 +1229,16 @@ $('notesArea').addEventListener('pointermove',moveLassoPointer,{capture:true,pas
 $('notesArea').addEventListener('pointerup',finishLassoPointer,{capture:true,passive:false});
 $('notesArea').addEventListener('pointercancel',finishLassoPointer,{capture:true,passive:false});
 
-$('ink').addEventListener('pointerdown',e=>{if(!penModeActive||pinchActive||e.pointerType==='touch'&&activeTouches.size>1)return;const p=coords(e);if(tool==='text'){let t=prompt('Enter note text');if(t)addTextCard(t,p.x,p.y);return}if(tool==='lasso'&&selectedStrokeIds.size){const selected=strokes.filter(st=>selectedStrokeIds.has(st.id));let xs=[],ys=[];selected.forEach(st=>st.points.forEach(q=>{xs.push(q.x);ys.push(q.y)}));if(xs.length&&p.x>=Math.min(...xs)-12/notesZoom&&p.x<=Math.max(...xs)+12/notesZoom&&p.y>=Math.min(...ys)-12/notesZoom&&p.y<=Math.max(...ys)+12/notesZoom){snapshot();selectionDrag={start:p,ids:[...selectedStrokeIds]};drawing=true;drawPointer=e.pointerId;try{$('ink').setPointerCapture(e.pointerId)}catch(_){}return}}if(tool==='lasso'){drawing=true;drawPointer=e.pointerId;lassoPath=[p];try{$('ink').setPointerCapture(e.pointerId)}catch(_){}redrawInk();return}
-if(tool==='eraser'&&eraserMode==='stroke'){snapshot();drawing=true;drawPointer=e.pointerId;erasedStrokeIds.clear();eraserCursorPoint=p;eraseWholeStrokesAt(p);redrawInk();try{$('ink').setPointerCapture(e.pointerId)}catch(_){}return}
- snapshot();drawing=true;drawPointer=e.pointerId;try{$('ink').setPointerCapture(e.pointerId)}catch(_){}const base=Number($('width').value)/notesZoom;activeStroke={id:'s'+(++strokeId),points:[p],color:tool==='eraser'?'#000':$('color').value,width:tool==='eraser'?eraserRadius*2/notesZoom:base*(tool==='pencil'?.72:tool==='highlighter'?4:tool==='art'?1.8:tool==='flow'?1.35:tool==='technical'?.65:1),alpha:tool==='highlighter'?.25:tool==='pencil'?.62:tool==='laser'?.75:(Number($('concentration').value)/100),erase:tool==='eraser',dash:tool==='laser'?[5/notesZoom,4/notesZoom]:[],stability:Math.min(0.12,Number($('stability').value)/500),startedAt:Date.now(),lastMoveAt:Date.now()};redrawInk();});
+$('ink').addEventListener('pointerdown',e=>{
+ if(e.pointerType==='touch'||(e.pointerType!=='pen'&&e.pointerType!=='mouse')||!penModeActive||pinchActive)return;
+ const p=coords(e);if(tool==='text'){let t=prompt('Enter note text');if(t)addTextCard(t,p.x,p.y);return}
+ if(tool==='lasso'&&selectedStrokeIds.size){const selected=strokes.filter(st=>selectedStrokeIds.has(st.id));let xs=[],ys=[];selected.forEach(st=>st.points.forEach(q=>{xs.push(q.x);ys.push(q.y)}));if(xs.length&&p.x>=Math.min(...xs)-12/notesZoom&&p.x<=Math.max(...xs)+12/notesZoom&&p.y>=Math.min(...ys)-12/notesZoom&&p.y<=Math.max(...ys)+12/notesZoom){snapshot();selectionDrag={start:p,ids:[...selectedStrokeIds]};drawing=true;drawPointer=e.pointerId;try{$('ink').setPointerCapture(e.pointerId)}catch(_){}return}}
+ if(tool==='lasso'){drawing=true;drawPointer=e.pointerId;lassoPath=[p];try{$('ink').setPointerCapture(e.pointerId)}catch(_){}redrawInk();return}
+ if(tool==='eraser'&&eraserMode==='stroke'){snapshot();drawing=true;drawPointer=e.pointerId;erasedStrokeIds.clear();eraserCursorPoint=p;eraseWholeStrokesAt(p);redrawInk();try{$('ink').setPointerCapture(e.pointerId)}catch(_){}return}
+ snapshot();drawing=true;drawPointer=e.pointerId;try{$('ink').setPointerCapture(e.pointerId)}catch(_){}
+ const base=Number($('width').value);activeStroke={id:'s'+(++strokeId),points:[p],color:tool==='eraser'?'#000':$('color').value,width:tool==='eraser'?eraserRadius*2:base*(tool==='pencil'?.72:tool==='highlighter'?4:tool==='art'?1.8:tool==='flow'?1.35:tool==='technical'?.65:1),alpha:tool==='highlighter'?.25:tool==='pencil'?.62:tool==='laser'?.75:(Number($('concentration').value)/100),erase:tool==='eraser',dash:tool==='laser'?[5,4]:[],stability:Math.min(.12,Number($('stability').value)/500),startedAt:Date.now(),lastMoveAt:Date.now()};
+ redrawInk();
+});
 function scheduleVectorInkPaint(){if(inkFramePending)return;inkFramePending=true;requestAnimationFrame(()=>{inkFramePending=false;redrawInk()})}$('ink').addEventListener('pointermove',e=>{if(!drawing||e.pointerId!==drawPointer||pinchActive)return;const coalesced=(typeof e.getCoalescedEvents==='function'&&e.getCoalescedEvents().length)?e.getCoalescedEvents():[e];if(tool==='eraser'){const p=coords(e);eraserCursorPoint=p;if(eraserMode==='stroke'){if(eraseWholeStrokesAt(p))scheduleVectorInkPaint();else scheduleVectorInkPaint();return}}
  if(selectionDrag){const p=coords(e),dx=p.x-selectionDrag.start.x,dy=p.y-selectionDrag.start.y;strokes.forEach(st=>{if(selectionDrag.ids.includes(st.id))st.points.forEach(q=>{q.x+=dx;q.y+=dy})});selectionDrag.start=p;scheduleVectorInkPaint();return}if(tool==='lasso'){coalesced.forEach(ev=>lassoPath.push(coords(ev)));scheduleVectorInkPaint();return}if(activeStroke){coalesced.forEach(ev=>{const q=coords(ev),prev=activeStroke.points[activeStroke.points.length-1];if(Math.hypot(q.x-prev.x,q.y-prev.y)>.012){activeStroke.points.push(q);activeStroke.lastMoveAt=Date.now()}});scheduleVectorInkPaint()}});
 function stopDraw(e){if(!drawing)return;if(tool==='eraser'&&eraserMode==='stroke'){drawing=false;drawPointer=null;eraserCursorPoint=null;redrawInk();setStatus('Whole-stroke eraser used');return}if(e.type==='pointerup'&&activeStroke){const finalPoint=coords(e),prev=activeStroke.points[activeStroke.points.length-1];if(distance2(finalPoint,prev)>.01){activeStroke.points.push(finalPoint);activeStroke.lastMoveAt=Date.now()}}if(selectionDrag){selectionDrag=null;drawing=false;drawPointer=null;return}if(tool==='lasso'){drawing=false;drawPointer=null;selectByLasso(lassoPath);lassoPath=[];return}if(activeStroke)finishStroke();drawPointer=null;}
@@ -1326,16 +1304,13 @@ $('saveBtn').onclick=()=>{saveCurrentNotebook();toast('Vector notes saved on thi
 const activeTouches=new Map();let pinchActive=false,pinchStartDistance=0,pinchStartZoom=1,drawPointer=null,panState=null;
 function touchDistance(){const a=[...activeTouches.values()];if(a.length<2)return 0;return Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)}
 $('notesArea').addEventListener('pointerdown',e=>{
- if(e.target.closest('.imageObject')&&tool!=='lasso')return;
- if(e.pointerType==='touch')activeTouches.set(e.pointerId,{x:e.clientX,y:e.clientY});
- if(activeTouches.size>=2){
-  pinchActive=true;panState=null;drawing=false;drawPointer=null;selectionDrag=null;lassoPath=[];$('notesArea').classList.remove('lasso-active');
-  pinchStartDistance=touchDistance();pinchStartZoom=notesZoom;e.preventDefault();e.stopPropagation();return;
+ if(e.pointerType==='touch'){
+  activeTouches.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(activeTouches.size>=2){pinchActive=true;panState=null;drawing=false;drawPointer=null;selectionDrag=null;lassoPath=[];$('notesArea').classList.remove('lasso-active');pinchStartDistance=touchDistance();pinchStartZoom=notesZoom}
+  else panState={id:e.pointerId,x:e.clientX,y:e.clientY,left:$('notesArea').scrollLeft,top:$('notesArea').scrollTop};
+  try{$('notesArea').setPointerCapture(e.pointerId)}catch(_){}e.preventDefault();e.stopPropagation();return;
  }
- if(!penModeActive){
-  panState={id:e.pointerId,x:e.clientX,y:e.clientY,left:$('notesArea').scrollLeft,top:$('notesArea').scrollTop};
-  e.preventDefault();e.stopPropagation();return;
- }
+ if(e.pointerType==='pen'&&!penModeActive){e.preventDefault();e.stopPropagation();return}
 },true);
 $('notesArea').addEventListener('pointermove',e=>{
  if(activeTouches.has(e.pointerId)){
@@ -1619,7 +1594,7 @@ $('cropBtn').onclick=()=>{
   if(cropMode)toast('Crop mode on · drag around a diagram');
 };
 $('pdfPages').addEventListener('pointerdown',e=>{
-  if(!cropMode)return;
+  if(!cropMode||e.pointerType==='touch'||(e.pointerType!=='pen'&&e.pointerType!=='mouse'))return;
   const pageEl=e.target.closest('.pdfPage');if(!pageEl)return;
   if(e.button!==undefined&&e.button!==0)return;
   e.preventDefault();e.stopPropagation();
@@ -1681,7 +1656,7 @@ function openImageCropDialog(obj,img){
  function coords(e){const r=preview.getBoundingClientRect();return{x:Math.max(0,Math.min(img.naturalWidth,(e.clientX-r.left)*img.naturalWidth/r.width)),y:Math.max(0,Math.min(img.naturalHeight,(e.clientY-r.top)*img.naturalHeight/r.height))};}
  function pathFor(p){if(!p.length)return '';if(mode==='rect'&&p.length>=2){const a=p[0],b=p[p.length-1];return 'M'+a.x+','+a.y+' L'+b.x+','+a.y+' L'+b.x+','+b.y+' L'+a.x+','+b.y+' Z';}return 'M'+p.map(q=>q.x+','+q.y).join(' L')+(p.length>2?' Z':'');}
  function redraw(){shape.setAttribute('d',pathFor(points));}
- svg.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();start=coords(e);points=[start];try{svg.setPointerCapture(e.pointerId)}catch(_){}redraw();});
+ svg.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||(e.pointerType!=='pen'&&e.pointerType!=='mouse'))return;e.preventDefault();e.stopPropagation();start=coords(e);points=[start];try{svg.setPointerCapture(e.pointerId)}catch(_){}redraw();});
  svg.addEventListener('pointermove',e=>{if(!start)return;e.preventDefault();const p=coords(e);if(mode==='rect')points=[start,p];else points.push(p);redraw();});
  function finish(e){if(!start)return;if(mode==='rect')points=[start,coords(e)];else points.push(coords(e));start=null;redraw();}
  svg.addEventListener('pointerup',finish);svg.addEventListener('pointercancel',finish);
@@ -1707,7 +1682,7 @@ function bindImageObject(obj){
  const img=obj.querySelector('img');applyImageUiScale(obj);let drag=null,resize=null,crop=null,locked=obj.classList.contains('locked');
  const localPoint=(clientX,clientY)=>{const r=obj.getBoundingClientRect();return{x:(clientX-r.left)*(obj.offsetWidth/Math.max(1,r.width)),y:(clientY-r.top)*(obj.offsetHeight/Math.max(1,r.height))}};
  const beginImageCrop=e=>{
-  if(locked)return;e.preventDefault();e.stopPropagation();selectImageObject(obj);obj.classList.add('cropping');
+  if(locked||e.pointerType==='touch'||(e.pointerType!=='pen'&&e.pointerType!=='mouse'))return;e.preventDefault();e.stopPropagation();selectImageObject(obj);obj.classList.add('cropping');
   const p=localPoint(e.clientX,e.clientY),box=document.createElement('div');box.className='imageCropSelect';
   Object.assign(box.style,{left:p.x+'px',top:p.y+'px',width:'1px',height:'1px'});obj.appendChild(box);
   crop={id:e.pointerId,x:p.x,y:p.y,points:[p],box};
