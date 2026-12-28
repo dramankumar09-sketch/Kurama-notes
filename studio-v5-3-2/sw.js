@@ -1,4 +1,4 @@
-const CACHE_NAME="kurama-studio-5.3.2";
+const CACHE_NAME="kurama-studio-5.3.2-iconfix";
 const CORE=["./","./index.html","./manifest.webmanifest","./kurama-icon-128.png"];
 self.addEventListener("install",event=>{
  event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting()));
