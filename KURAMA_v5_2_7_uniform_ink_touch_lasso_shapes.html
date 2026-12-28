@@ -739,7 +739,7 @@ body.focus-mode #tools.penDock{
   <div id="deleteConfirmShade" class="actionShade hidden" role="dialog" aria-modal="true"><div class="actionPanel"><h2 id="confirmDeleteTitle">Delete item?</h2><p class="settingsInfo" id="confirmDeleteHint"></p><button id="deleteConfirmYes" class="danger">Delete permanently</button><button id="deleteConfirmNo" class="closeAction">Cancel</button></div></div>
 </div>
 <div class="app hidden">
-<header class="top"><div><div class="brand">KURAMA</div><div class="sub">MEDICAL NOTES STUDIO · STUDIO UPDATE 5.2.6</div></div><div class="actions"><button id="focusModeBtn" type="button">Focus Mode</button><button id="studyModeBtn" type="button">Study Mode</button><button id="libraryBtn" type="button">⌂ Library</button><button id="saveBtn" title="Save notes on this device">Save</button><button id="helpBtn">How to use</button></div></header>
+<header class="top"><div><div class="brand">KURAMA</div><div class="sub">MEDICAL NOTES STUDIO · STUDIO UPDATE 5.2.7</div></div><div class="actions"><button id="focusModeBtn" type="button">Focus Mode</button><button id="studyModeBtn" type="button">Study Mode</button><button id="libraryBtn" type="button">⌂ Library</button><button id="saveBtn" title="Save notes on this device">Save</button><button id="helpBtn">How to use</button></div></header>
 <main class="workspace" id="workspace">
 <section class="pane pdfPane" id="pdfPane" style="width:50%"><div class="paneHead"><span class="paneTitle">📄 PDF READER</span><div class="actions"><button class="btn primary" id="importPdfBtn" type="button">＋ Import PDF</button></div></div><div class="toolbar"><button class="tool" id="prevPage">‹</button><span class="small" id="pageLabel">No PDF loaded</span><button class="tool" id="nextPage">›</button><button class="tool" id="zoomOut">−</button><button class="tool" id="zoomIn">＋</button><button class="tool" id="cropBtn" aria-pressed="false">Crop image</button></div><div class="pdfScroll" id="pdfScroll"><div class="empty" id="pdfEmpty"><div class="big">📚</div><b>Bring your textbook into KURAMA</b><span>Import a PDF, then tap Crop image to transfer diagrams into Notes.</span><button class="btn primary" id="choosePdfBtn" type="button">Choose PDF</button></div><div id="pdfPages"></div></div><div class="status"><span id="pdfStatus">If buttons do nothing, open this HTML file in Safari or Chrome—not the Files/ChatGPT preview.</span><span>PDF panel</span></div></section>
 <div class="divider" id="divider" title="Drag to resize panels"></div>
@@ -1677,7 +1677,7 @@ function openImageCropDialog(obj,img){
   if(maxX-minX<2||maxY-minY<2){toast('Selection is too small');return;}
   const cv=document.createElement('canvas');cv.width=maxX-minX;cv.height=maxY-minY;
   const ctx=cv.getContext('2d');ctx.beginPath();poly.forEach((p,i)=>{const x=p.x-minX,y=p.y-minY;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.closePath();ctx.clip();ctx.drawImage(img,minX,minY,cv.width,cv.height,0,0,cv.width,cv.height);
-  try{img.src=cv.toDataURL('image/png');obj.classList.remove('cropping');toast(mode==='free'?'Freehand crop applied':'Rectangle crop applied');close();}catch(err){toast('Could not crop this image');}
+  try{img.src=cv.toDataURL('image/png');obj.classList.remove('cropping','selected');toast(mode==='free'?'Freehand crop applied':'Rectangle crop applied');close();}catch(err){toast('Could not crop this image');}
  };
 }
 function bindImageObject(obj){
@@ -1739,11 +1739,11 @@ function bindImageObject(obj){
       const ctx=cv.getContext('2d');ctx.beginPath();
       srcPts.forEach((p,i)=>{const x=p.x-minX,y=p.y-minY;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});
       ctx.closePath();ctx.clip();ctx.drawImage(img,minX,minY,sw,sh,0,0,sw,sh);
-      img.src=cv.toDataURL('image/png');toast('Freeform image crop applied');
+      img.src=cv.toDataURL('image/png');obj.classList.remove('selected');toast('Freeform image crop applied');
      }catch(err){console.error(err);toast('Could not crop this image. Try again.')}
     }else toast('Crop area is too small. Draw a larger shape.');
    }else toast('Draw a closed shape around the area to keep.');
-   crop.box.remove();crop=null;obj.classList.remove('cropping');
+   crop.box.remove();crop=null;obj.classList.remove('cropping','selected');
   }
  };
  obj.addEventListener('pointerup',finish);obj.addEventListener('pointercancel',finish);
