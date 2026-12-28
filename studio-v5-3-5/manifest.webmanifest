@@ -1,0 +1,25 @@
+{
+  "name": "KURAMA Medical Notes Studio",
+  "short_name": "KURAMA",
+  "description": "Medical notes workspace",
+  "start_url":"./",
+  "scope":"./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#111722",
+  "icons": [
+    {
+      "src": "./apple-touch-icon.png",
+      "sizes": "128x128",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./apple-touch-icon.png",
+      "sizes": "128x128",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
