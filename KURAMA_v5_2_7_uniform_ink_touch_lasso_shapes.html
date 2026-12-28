@@ -2205,7 +2205,7 @@ document.getElementById('nsCreate').onclick=()=>{const name=document.getElementB
  let active=null,timer=null,drag=false;
  const clear=()=>{clearTimeout(timer);if(active)active.classList.remove('dragging-pen');active=null;drag=false};
  rail.addEventListener('pointerdown',e=>{
-   const b=e.target.closest('.quickPen');if(!b||e.target.closest('.penRemove'))return;
+   const b=e.target.closest('.quickPen');if(!b||e.target.closest('.penRemove')||e.pointerType==='touch')return;
    if(e.pointerType==='mouse'&&e.button!==0)return;
    clear();active=b;drag=false;const id=e.pointerId;
    try{rail.setPointerCapture(id)}catch(_){}
