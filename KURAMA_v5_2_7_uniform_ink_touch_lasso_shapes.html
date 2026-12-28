@@ -961,8 +961,8 @@ function layoutPaper(){
 }
 const areaObserver=new ResizeObserver(()=>{layoutPaper()});areaObserver.observe($('notesArea'));setTimeout(layoutPaper,120);
 let legacyInkImage=null,strokes=[],selectedStrokeIds=new Set(),selectedImages=new Set(),lassoPath=[],activeStroke=null,strokeId=0,selectionDrag=null,inkFramePending=false;
-function snapshot(){undoStack.push(JSON.stringify(strokes));if(undoStack.length>40)undoStack.shift();redoStack=[]}
-function redrawUndo(data){try{strokes=JSON.parse(data);selectedStrokeIds.clear();redrawInk()}catch(e){}}
+function snapshot(){undoStack.push(JSON.stringify({strokes:strokes.map(st=>JSON.parse(JSON.stringify(st))),items:$('noteItems').innerHTML}));if(undoStack.length>60)undoStack.shift();redoStack=[]}
+function redrawUndo(data){try{const state=JSON.parse(data);if(Array.isArray(state))strokes=state;else{strokes=Array.isArray(state.strokes)?state.strokes:[];$('noteItems').innerHTML=state.items||'';bindSavedImageObjects()}selectedStrokeIds.clear();selectedImages.forEach(o=>o.classList.remove('lasso-selected'));selectedImages.clear();redrawInk()}catch(e){console.warn('Undo restore failed',e)}}
 const SVG_NS='http://www.w3.org/2000/svg';
 function svgNode(name,attrs={}){
  const node=document.createElementNS(SVG_NS,name);
@@ -1089,6 +1089,7 @@ function redrawInk(){
   vector.appendChild(svgNode('circle',{cx:eraserCursorPoint.x,cy:eraserCursorPoint.y,r:eraserRadius/notesZoom,fill:'rgba(239,142,154,.12)',stroke:'#d66b78','stroke-width':1.5/notesZoom,'pointer-events':'none'}));
  }
  updateLassoSelectionUi();
+ if(typeof updateLassoResizeOverlay==='function')updateLassoResizeOverlay();
 }
 function coords(e){
  const canvas=$('ink'),rect=canvas.getBoundingClientRect();
@@ -1255,7 +1256,7 @@ function copyCurrentLassoSelection(){
 }
 function deleteCurrentLassoSelection(){
  if(!selectedStrokeIds.size&&!selectedImages.size)return;
- if(selectedStrokeIds.size)snapshot();
+ snapshot();
  strokes=strokes.filter(st=>!selectedStrokeIds.has(st.id));
  selectedImages.forEach(obj=>obj.remove());
  clearLassoSelection();
@@ -1267,7 +1268,7 @@ $('deleteSelection').onclick=()=>{deleteCurrentLassoSelection();toast('Selected 
 $('deselectInk').onclick=()=>{clearLassoSelection();redrawInk()};
 $('pasteSelection').onclick=()=>{const b=getCurrentSelectionBounds();if(!b){toast('Select items first');return;}pasteCopiedItemsAt(b.left+24,b.top+24);};
 
-if($('undo'))$('undo').onclick=()=>{if(undoStack.length){redoStack.push(JSON.stringify(strokes));redrawUndo(undoStack.pop())}else toast('Nothing to undo')};if($('redoInk'))$('redoInk').onclick=()=>{if(redoStack.length){undoStack.push(JSON.stringify(strokes));redrawUndo(redoStack.pop())}else toast('Nothing to redo')};$('clearNotes').onclick=()=>{if(confirm('Clear all handwriting on this page?')){snapshot();strokes=[];selectedStrokeIds.clear();redrawInk();toast('Ink cleared')}};
+if($('undo'))$('undo').onclick=()=>{if(undoStack.length){redoStack.push(JSON.stringify({strokes:strokes.map(st=>JSON.parse(JSON.stringify(st))),items:$('noteItems').innerHTML}));redrawUndo(undoStack.pop())}else toast('Nothing to undo')};if($('redoInk'))$('redoInk').onclick=()=>{if(redoStack.length){undoStack.push(JSON.stringify({strokes:strokes.map(st=>JSON.parse(JSON.stringify(st))),items:$('noteItems').innerHTML}));redrawUndo(redoStack.pop())}else toast('Nothing to redo')};$('clearNotes').onclick=()=>{if(confirm('Clear all handwriting on this page?')){snapshot();strokes=[];selectedStrokeIds.clear();redrawInk();toast('Ink cleared')}};
 function addTextCard(text,x=24,y=24){let d=document.createElement('div');d.className='noteCard importedTransfer';d.contentEditable='true';d.style.left=Math.max(4,x)+'px';d.style.top=Math.max(4,y)+'px';d.innerHTML='<div class="tag">Extracted / typed note <button class="remove" title="Remove">×</button></div><div class="body"></div>';d.querySelector('.body').textContent=text;d.querySelector('.remove').onclick=()=>d.remove();$('noteItems').appendChild(d);d.addEventListener('pointerdown',()=>{d.style.zIndex=10;d.classList.add('transferAccepted')},{once:true});
 d.addEventListener('focusin',()=>d.classList.add('transferAccepted'),{once:true});
 setStatus('Text added · tap to edit');}
@@ -1689,15 +1690,19 @@ function bindImageObject(obj){
   try{obj.setPointerCapture(e.pointerId)}catch(_){ }
  };
  obj.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='touch')return;
   if(obj.classList.contains('transferFresh')){obj.classList.remove('transferFresh');obj.dataset.transferAccepted='1'}
   if(e.target.closest('.objectToolbar')||e.target.classList.contains('resizeHandle')||e.target.classList.contains('cropOverlay'))return;
-  if(!arrangeImageMode&&!imageCropPickMode)return;
-  if(imageCropPickMode){selectImageObject(obj);obj.classList.add('cropping');setStatus('Image selected · draw a freehand lasso over the part to keep.');toast('Image selected · draw your lasso');return;}
-  selectImageObject(obj);if(locked||obj.classList.contains('cropping'))return;
-  e.preventDefault();e.stopPropagation();
-  const r=obj.getBoundingClientRect(),paper=$('paper').getBoundingClientRect();
-  drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:parseFloat(obj.style.left)||((r.left-paper.left)/notesZoom),top:parseFloat(obj.style.top)||((r.top-paper.top)/notesZoom)};
-  try{obj.setPointerCapture(e.pointerId)}catch(_){ }
+  if(tool==='lasso')return;
+  if(imageCropPickMode){selectImageObject(obj);obj.classList.add('cropping');setStatus('Image selected · draw a freehand lasso over the part to keep.');toast('Image selected · draw your lasso');return}
+  if(e.pointerType==='pen'||e.pointerType==='mouse'){
+   selectImageObject(obj);selectedImages.forEach(x=>x.classList.remove('lasso-selected'));selectedImages.clear();e.preventDefault();e.stopPropagation();
+   if(!arrangeImageMode){setStatus('Image selected · Crop, Cut, Copy, Delete or resize from a corner.');return}
+  }
+  if(!arrangeImageMode)return;
+  selectImageObject(obj);if(locked||obj.classList.contains('cropping'))return;e.preventDefault();e.stopPropagation();
+  const r=obj.getBoundingClientRect(),paper=$('paper').getBoundingClientRect();drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:parseFloat(obj.style.left)||((r.left-paper.left)/notesZoom),top:parseFloat(obj.style.top)||((r.top-paper.top)/notesZoom)};
+  try{obj.setPointerCapture(e.pointerId)}catch(_){}
  });
  obj.addEventListener('pointermove',e=>{
   if(drag&&drag.id===e.pointerId){obj.style.left=(drag.left+(e.clientX-drag.x)/notesZoom)+'px';obj.style.top=(drag.top+(e.clientY-drag.y)/notesZoom)+'px';e.preventDefault();}
@@ -1747,7 +1752,7 @@ function bindImageObject(obj){
  }));
  obj.querySelector('.cropOverlay').addEventListener('pointerdown',e=>beginImageCrop(e));
  obj.querySelector('.objectToolbar').addEventListener('click',e=>{
-  const a=e.target.dataset.action;if(!a)return;e.stopPropagation();
+  const a=e.target.dataset.action;if(!a)return;e.stopPropagation();if(a!=='lock')snapshot();
   if(a==='crop'){openImageCropDialog(obj,img);}
   if(a==='rotate'){if(!img.complete||!img.naturalWidth){toast('Image is still loading');return;}const cv=document.createElement('canvas');cv.width=img.naturalHeight;cv.height=img.naturalWidth;const cx=cv.getContext('2d');cx.translate(cv.width,0);cx.rotate(Math.PI/2);cx.drawImage(img,0,0);img.src=cv.toDataURL('image/png');toast('Image rotated 90°');}
   if(a==='cut'){imageClipboard=img.src;obj.remove();toast('Image cut');}
@@ -1908,6 +1913,48 @@ $('studyModeBtn').addEventListener('click',()=>enterKuramaMode('study'));
 $('exitKuramaMode').addEventListener('click',exitKuramaMode);
 $('lockKuramaScreen').addEventListener('click',()=>$('kuramaLockShade').classList.add('visible'));
 $('unlockKuramaScreen').addEventListener('click',()=>$('kuramaLockShade').classList.remove('visible'));
+/* KURAMA 5.2.7 primary modes and movable quick actions */
+(()=>{
+ const row=$('penQuickRow');
+ if(row){
+  if(!$('lassoModeQuick')){const b=document.createElement('button');b.type='button';b.id='lassoModeQuick';b.className='dockIcon';b.textContent='◌';b.title='Lasso · select, move, resize, copy, cut or delete';b.setAttribute('aria-label',b.title);$('penModeBtn').insertAdjacentElement('afterend',b);b.addEventListener('click',()=>{chooseTool('lasso');b.classList.add('active')})}
+  const crop=$('imageCropModeBtn');if(crop&&crop.parentElement!==row){crop.classList.add('dockIcon');crop.title='Image crop · stylus only';crop.style.minWidth='34px';crop.style.height='34px';crop.style.padding='5px';row.appendChild(crop)}
+ }
+ const group=document.createElement('div');group.id='kuramaQuickActions';group.className='kuramaQuickActions';group.innerHTML='<button type="button" class="quickActionGrip" aria-label="Move quick actions" title="Drag to move">⠿</button><span class="quickActionTitle">KURAMA</span><button type="button" id="kuramaUndoButton">↶ Undo</button><button type="button" id="kuramaRedoButton">↷</button><button type="button" id="kuramaBackLibraryButton">⌂ Library</button>';document.body.appendChild(group);
+ const state=()=>JSON.stringify({strokes:strokes.map(st=>JSON.parse(JSON.stringify(st))),items:$('noteItems').innerHTML});
+ $('kuramaUndoButton').onclick=()=>{if(!undoStack.length){toast('Nothing to undo');return}redoStack.push(state());redrawUndo(undoStack.pop());toast('Undo')};
+ $('kuramaRedoButton').onclick=()=>{if(!redoStack.length){toast('Nothing to redo');return}undoStack.push(state());redrawUndo(redoStack.pop());toast('Redo')};
+ $('kuramaBackLibraryButton').onclick=()=>{$('saveBtn').click();$('libraryBtn').click()};
+ const grip=group.querySelector('.quickActionGrip');let drag=null;
+ grip.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;const r=group.getBoundingClientRect();drag={id:e.pointerId,x:e.clientX,y:e.clientY,l:r.left,t:r.top};try{grip.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+ grip.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;group.style.left=Math.max(4,Math.min(innerWidth-group.offsetWidth-4,drag.l+e.clientX-drag.x))+'px';group.style.top=Math.max(4,Math.min(innerHeight-group.offsetHeight-4,drag.t+e.clientY-drag.y))+'px';group.style.right='auto';e.preventDefault()});
+ const done=e=>{if(drag&&drag.id===e.pointerId){try{localStorage.setItem('kurama_quick_actions_527',JSON.stringify({x:parseFloat(group.style.left),y:parseFloat(group.style.top)}))}catch(_){}drag=null}};
+ grip.addEventListener('pointerup',done);grip.addEventListener('pointercancel',done);
+ try{const p=JSON.parse(localStorage.getItem('kurama_quick_actions_527')||'null');if(p&&Number.isFinite(p.x)&&Number.isFinite(p.y)){group.style.left=p.x+'px';group.style.top=p.y+'px';group.style.right='auto'}}catch(_){}
+ window.addEventListener('resize',()=>{const r=group.getBoundingClientRect();group.style.left=Math.max(4,Math.min(innerWidth-group.offsetWidth-4,r.left))+'px';group.style.top=Math.max(4,Math.min(innerHeight-group.offsetHeight-4,r.top))+'px'});
+})();
+let lassoResizeBox=null,lassoResizeState=null;
+function updateLassoResizeOverlay(){
+ const b=getCurrentSelectionBounds(),paper=$('paper');if(!b){if(lassoResizeBox){lassoResizeBox.remove();lassoResizeBox=null}return}
+ if(!lassoResizeBox){lassoResizeBox=document.createElement('div');lassoResizeBox.className='lassoGroupBounds';const pos={nw:[0,0],n:[50,0],ne:[100,0],e:[100,50],se:[100,100],s:[50,100],sw:[0,100],w:[0,50]};Object.entries(pos).forEach(([dir,p])=>{const q=document.createElement('button');q.type='button';q.className='lassoGroupHandle';q.dataset.dir=dir;q.title='Resize selection '+dir;q.setAttribute('aria-label',q.title);q.style.left=p[0]+'%';q.style.top=p[1]+'%';q.addEventListener('pointerdown',e=>beginLassoGroupResize(e,dir));lassoResizeBox.appendChild(q)});paper.appendChild(lassoResizeBox)}
+ Object.assign(lassoResizeBox.style,{left:b.left*notesZoom+'px',top:b.top*notesZoom+'px',width:Math.max(8,b.right-b.left)*notesZoom+'px',height:Math.max(8,b.bottom-b.top)*notesZoom+'px'});
+}
+function beginLassoGroupResize(e,dir){
+ if(e.pointerType==='touch'||(e.pointerType!=='pen'&&e.pointerType!=='mouse'))return;const b=getCurrentSelectionBounds();if(!b)return;snapshot();
+ lassoResizeState={id:e.pointerId,dir,bounds:b,strokes:strokes.filter(st=>selectedStrokeIds.has(st.id)).map(st=>JSON.parse(JSON.stringify(st))),images:[...selectedImages].filter(o=>o.isConnected).map(o=>({obj:o,left:parseFloat(o.style.left)||0,top:parseFloat(o.style.top)||0,width:o.offsetWidth||parseFloat(o.style.width)||260,height:o.offsetHeight||120}))};
+ try{$('notesArea').setPointerCapture(e.pointerId)}catch(_){}e.preventDefault();e.stopPropagation();
+}
+function moveLassoGroupResize(e){
+ const s=lassoResizeState;if(!s||s.id!==e.pointerId)return;const b=s.bounds,p=coords(e);let l=b.left,r=b.right,t=b.top,bt=b.bottom;
+ if(s.dir.includes('w'))l=Math.min(p.x,r-8);if(s.dir.includes('e'))r=Math.max(p.x,l+8);if(s.dir.includes('n'))t=Math.min(p.y,bt-8);if(s.dir.includes('s'))bt=Math.max(p.y,t+8);
+ const sx=(r-l)/Math.max(1,b.right-b.left),sy=(bt-t)/Math.max(1,b.bottom-b.top),mp=q=>({x:l+(q.x-b.left)*sx,y:t+(q.y-b.top)*sy});
+ s.strokes.forEach(orig=>{const cur=strokes.find(st=>st.id===orig.id);if(!cur)return;cur.points=orig.points.map(mp);if(orig.shapeData){const d=JSON.parse(JSON.stringify(orig.shapeData));if(orig.shape==='line'){const a=mp({x:d.x1,y:d.y1}),z=mp({x:d.x2,y:d.y2});d.x1=a.x;d.y1=a.y;d.x2=z.x;d.y2=z.y}else if(orig.shape==='circle'){const c=mp({x:d.cx,y:d.cy});d.cx=c.x;d.cy=c.y;d.rx*=Math.abs(sx);d.ry*=Math.abs(sy)}else if(orig.shape==='star'&&Array.isArray(d.points))d.points=d.points.map(mp);else{cur.shape=null;cur.shapeData=null}if(cur.shape)cur.shapeData=d}});
+ s.images.forEach(it=>{if(!it.obj.isConnected)return;it.obj.style.left=(l+(it.left-b.left)*sx)+'px';it.obj.style.top=(t+(it.top-b.top)*sy)+'px';it.obj.style.width=Math.max(30,it.width*Math.abs(sx))+'px';it.obj.style.height=Math.max(24,it.height*Math.abs(sy))+'px'});
+ redrawInk();e.preventDefault();
+}
+function finishLassoGroupResize(e){if(lassoResizeState&&lassoResizeState.id===e.pointerId){lassoResizeState=null;redrawInk()}}
+window.addEventListener('pointermove',moveLassoGroupResize,{passive:false});window.addEventListener('pointerup',finishLassoGroupResize);window.addEventListener('pointercancel',finishLassoGroupResize);
+
 // Drag the floating toolbox by holding its quick-tools strip.
 (()=>{const dock=$('tools'),handle=dock.querySelector('.penQuick');let hold=null,moved=false;
 handle.addEventListener('pointerdown',e=>{if(!document.body.classList.contains('focus-mode')||e.target.closest('button'))return;hold={x:e.clientX,y:e.clientY,left:dock.getBoundingClientRect().left,top:dock.getBoundingClientRect().top,id:e.pointerId};moved=false;handle.setPointerCapture(e.pointerId)});
@@ -2281,4 +2328,18 @@ body.focus-pdf #tools.toolbox-floating #toolboxGrip{touch-action:none!important;
 </style>
 <style>
 #eraserMode{max-width:190px;padding:5px 7px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#26364b;font-weight:600}
+</style><style>
+#width{width:78px;min-width:72px;padding:6px 7px;background:#fff;color:#243247;border:1px solid #cbd5e1;border-radius:8px;font-weight:750;font-variant-numeric:tabular-nums}
+#tools .penQuick,#tools #penQuickRow,#tools #penRail{overflow-x:hidden!important;overflow-y:hidden!important;touch-action:none!important;overscroll-behavior:none!important}
+#tools .toolboxGrip{touch-action:none!important}#tools.toolbox-floating{width:min(1000px,calc(100vw - 24px))!important}#tools #penQuickRow{flex-wrap:nowrap!important}#tools #penRail{flex:1 1 auto!important;min-width:0!important}
+#tools #imageCropModeBtn{white-space:nowrap!important;flex:0 0 auto!important;background:#edf5ff!important;color:#1f5d9e!important;border:1px solid #c8d8eb!important;border-radius:11px!important;font-weight:800!important}
+#tools #lassoModeQuick{font-size:21px!important;color:#2868b2!important;background:#edf5ff!important;border:1px solid #c8d8eb!important;border-radius:11px!important}
+.imageObject.selected .resizeHandle{display:block!important}
+.lassoGroupBounds{position:absolute;z-index:90;box-sizing:border-box;border:2px dashed #8b5cf6;pointer-events:none;background:#8b5cf60a}
+.lassoGroupHandle{position:absolute;z-index:2;width:13px;height:13px;min-width:13px;min-height:13px;padding:0;border:2px solid #fff;border-radius:50%;background:#4285f4;box-shadow:0 0 0 1.5px #6d4bd2;transform:translate(-50%,-50%);pointer-events:auto;touch-action:none}
+.lassoGroupHandle[data-dir="nw"]{background:#ff4d8d}.lassoGroupHandle[data-dir="ne"]{background:#18bfae}.lassoGroupHandle[data-dir="sw"]{background:#ffb020}
+.kuramaQuickActions{position:fixed;top:76px;right:14px;left:auto;z-index:16000;display:flex;align-items:center;gap:5px;padding:6px 8px;border:1px solid #465367;border-radius:15px;background:rgba(23,29,40,.96);box-shadow:0 8px 25px #0004;color:#f4f6fb;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);touch-action:none;white-space:nowrap}
+.kuramaQuickActions button{min-height:32px;padding:6px 9px;border:1px solid #4b596e;border-radius:9px;background:#263244;color:#f4f6fb;font-size:12px;font-weight:750}
+.kuramaQuickActions .quickActionGrip{width:26px;min-width:26px;padding:4px;cursor:grab;touch-action:none;font-size:17px}.kuramaQuickActions .quickActionTitle{font-size:10px;letter-spacing:.08em;font-weight:850;color:#b8c8dc}
+@media(max-width:700px){.kuramaQuickActions{right:6px;top:65px;gap:3px;padding:4px}.kuramaQuickActions button{font-size:11px;padding:5px 7px}.kuramaQuickActions .quickActionTitle{display:none}}
 </style></body></html>
