@@ -2410,7 +2410,7 @@ body.focus-pdf #tools.toolbox-floating #toolboxGrip{touch-action:none!important;
  }
  const observer=new MutationObserver(()=>requestAnimationFrame(placePanel));
  observer.observe(dock,{attributes:true,attributeFilter:['class']});
- observer.observe(panel,{attributes:true,attributeFilter:['class','style']});
+ observer.observe(panel,{attributes:true,attributeFilter:['class']});
  window.addEventListener('resize',placePanel,{passive:true});
  window.addEventListener('orientationchange',()=>setTimeout(placePanel,120),{passive:true});
  row.addEventListener('pointerup',()=>setTimeout(placePanel,40),true);
