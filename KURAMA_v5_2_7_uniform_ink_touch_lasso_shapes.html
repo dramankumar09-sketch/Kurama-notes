@@ -1948,9 +1948,9 @@ function beginLassoGroupResize(e,dir){
 function moveLassoGroupResize(e){
  const s=lassoResizeState;if(!s||s.id!==e.pointerId)return;const b=s.bounds,p=coords(e);let l=b.left,r=b.right,t=b.top,bt=b.bottom;
  if(s.dir.includes('w'))l=Math.min(p.x,r-8);if(s.dir.includes('e'))r=Math.max(p.x,l+8);if(s.dir.includes('n'))t=Math.min(p.y,bt-8);if(s.dir.includes('s'))bt=Math.max(p.y,t+8);
- const sx=(r-l)/Math.max(1,b.right-b.left),sy=(bt-t)/Math.max(1,b.bottom-b.top),mp=q=>({x:l+(q.x-b.left)*sx,y:t+(q.y-b.top)*sy});
+ const rawSx=(r-l)/Math.max(1,b.right-b.left),rawSy=(bt-t)/Math.max(1,b.bottom-b.top),factor=Math.max(.15,Math.abs(rawSx-1)>=Math.abs(rawSy-1)?rawSx:rawSy),newW=(b.right-b.left)*factor,newH=(b.bottom-b.top)*factor;l=s.dir.includes('w')?b.right-newW:b.left;t=s.dir.includes('n')?b.bottom-newH:b.top;r=l+newW;bt=t+newH;const sx=factor,sy=factor,mp=q=>({x:l+(q.x-b.left)*sx,y:t+(q.y-b.top)*sy});
  s.strokes.forEach(orig=>{const cur=strokes.find(st=>st.id===orig.id);if(!cur)return;cur.points=orig.points.map(mp);if(orig.shapeData){const d=JSON.parse(JSON.stringify(orig.shapeData));if(orig.shape==='line'){const a=mp({x:d.x1,y:d.y1}),z=mp({x:d.x2,y:d.y2});d.x1=a.x;d.y1=a.y;d.x2=z.x;d.y2=z.y}else if(orig.shape==='circle'){const c=mp({x:d.cx,y:d.cy});d.cx=c.x;d.cy=c.y;d.rx*=Math.abs(sx);d.ry*=Math.abs(sy)}else if(orig.shape==='star'&&Array.isArray(d.points))d.points=d.points.map(mp);else{cur.shape=null;cur.shapeData=null}if(cur.shape)cur.shapeData=d}});
- s.images.forEach(it=>{if(!it.obj.isConnected)return;it.obj.style.left=(l+(it.left-b.left)*sx)+'px';it.obj.style.top=(t+(it.top-b.top)*sy)+'px';it.obj.style.width=Math.max(30,it.width*Math.abs(sx))+'px';it.obj.style.height=Math.max(24,it.height*Math.abs(sy))+'px'});
+ s.images.forEach(it=>{if(!it.obj.isConnected)return;it.obj.style.left=(l+(it.left-b.left)*sx)+'px';it.obj.style.top=(t+(it.top-b.top)*sy)+'px';it.obj.style.width=Math.max(30,it.width*Math.abs(sx))+'px';it.obj.style.height='';applyImageUiScale(it.obj)});
  redrawInk();e.preventDefault();
 }
 function finishLassoGroupResize(e){if(lassoResizeState&&lassoResizeState.id===e.pointerId){lassoResizeState=null;redrawInk()}}
