@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#080b1b"><title>Gravity Glitch</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080b1b;color:#fff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;touch-action:none}
+#game{display:block;width:100vw;height:100dvh;background:radial-gradient(ellipse at 50% 15%,#18234b 0,#090d22 55%,#050711 100%)}
+#hud{position:fixed;top:env(safe-area-inset-top,12px);left:0;right:0;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;pointer-events:none;text-shadow:0 2px 8px #000}
+.pill{background:#111a35cc;border:1px solid #5268a777;border-radius:18px;padding:8px 13px;font-weight:800;letter-spacing:.5px}
+#overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;background:#050817a8}
+.panel{width:min(440px,100%);padding:28px 24px;border:1px solid #7186ff66;border-radius:28px;background:linear-gradient(145deg,#19254bfa,#0a1028fa);box-shadow:0 20px 80px #000a;text-align:center}
+h1{font-size:clamp(34px,10vw,54px);line-height:.95;margin:8px 0 12px;letter-spacing:-2px;background:linear-gradient(90deg,#70f5ff,#a58cff,#ff78d6);color:transparent;background-clip:text}
+p{color:#c5d0f2;line-height:1.5;margin:12px 0 22px}.sub{font-size:12px;color:#91a2d4;letter-spacing:2px;font-weight:900}
+button{border:0;border-radius:16px;padding:15px 24px;background:linear-gradient(90deg,#55e8ff,#9b83ff);color:#071025;font-weight:950;font-size:17px;width:100%;box-shadow:0 8px 30px #6b8aff55}
+#hint{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);left:0;right:0;text-align:center;color:#9baad8;font-size:12px;pointer-events:none}
+.hidden{display:none!important}
+</style></head>
+<body>
+<canvas id="game"></canvas>
+<div id="hud"><div class="pill">⚡ <span id="score">0</span></div><div class="pill">✦ <span id="best">0</span></div></div>
+<div id="overlay"><div class="panel"><div class="sub">A TINY GAME FROM THE CHAOS LAB</div><h1>GRAVITY<br>GLITCH</h1><p>The city has lost its gravity. Flip between floor and ceiling, dodge the neon traps, and steal as many energy orbs as you can.</p><button id="start">START RUN</button><p style="font-size:12px;margin-bottom:0">Tap anywhere to flip gravity · Avoid the red spikes</p></div></div>
+<div id="hint">TAP ANYWHERE TO FLIP GRAVITY</div>
+<script>
+(()=> {
+const c=document.getElementById('game'),ctx=c.getContext('2d'),overlay=document.getElementById('overlay'),start=document.getElementById('start');
+let w,h,dpr,playing=false,dead=false,last=0,world=0,score=0,best=+(localStorage.ggBest||0),speed=300,spawn=0,orbSpawn=0,player,obstacles=[],orbs=[],particles=[];
+document.getElementById('best').textContent=best;
+function resize(){dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;c.width=w*dpr;c.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);if(player){player.x=w*.22;}}
+addEventListener('resize',resize);resize();
+function reset(){score=0;world=0;speed=300;spawn=.8;orbSpawn=1.1;obstacles=[];orbs=[];particles=[];player={x:w*.22,y:h*.5,vy:0,r:13,grav:1,trail:[]};document.getElementById('score').textContent='0';}
+function flip(){if(!playing)return;player.grav*=-1;player.vy=player.grav*220;burst(player.x,player.y,'#75f5ff',8);}
+function burst(x,y,col,n){for(let i=0;i<n;i++)particles.push({x,y,vx:(Math.random()-.5)*260,vy:(Math.random()-.5)*260,life:.5+Math.random()*.35,col});}
+function begin(){reset();playing=true;overlay.classList.add('hidden');last=performance.now();requestAnimationFrame(loop);}
+start.addEventListener('click',e=>{e.stopPropagation();begin()});
+function action(e){if(!playing){if(dead)begin();return;}flip();}
+c.addEventListener('pointerdown',action);overlay.addEventListener('pointerdown',e=>{if(e.target===overlay&&dead)begin()});
+function end(){playing=false;dead=true;best=Math.max(best,score);localStorage.ggBest=best;document.getElementById('best').textContent=best;overlay.innerHTML=`<div class="panel"><div class="sub">RUN TERMINATED</div><h1>GLITCHED!</h1><p>You collected <b>${score}</b> energy orbs.<br>Best run: <b>${best}</b></p><button id="again">TRY AGAIN</button><p style="font-size:12px;margin-bottom:0">Tap to flip gravity · Survive the city</p></div>`;overlay.classList.remove('hidden');document.getElementById('again').onclick=begin;}
+function loop(t){if(!playing)return;let dt=Math.min((t-last)/1000,.033);last=t;update(dt);draw();requestAnimationFrame(loop);}
+function update(dt){world+=dt;speed=300+Math.min(world*8,260);player.vy+=player.grav*1100*dt;player.y+=player.vy*dt;player.trail.push({x:player.x,y:player.y});if(player.trail.length>9)player.trail.shift();
+if(player.y-player.r<58||player.y+player.r>h-58){end();return;}
+spawn-=dt;if(spawn<=0){let gap=150+Math.random()*Math.max(0,70-world);let top=Math.random()>.5;obstacles.push({x:w+40,y:top?58:h-58,width:25,height:35,side:top?1:-1});spawn=Math.max(.72,1.35-world*.008)+Math.random()*.35;}
+orbSpawn-=dt;if(orbSpawn<=0){orbs.push({x:w+25,y:100+Math.random()*(h-200),r:9,phase:Math.random()*6});orbSpawn=.9+Math.random()*.8;}
+for(let o of obstacles)o.x-=speed*dt;for(let o of orbs)o.x-=speed*dt;
+obstacles=obstacles.filter(o=>o.x>-60);orbs=orbs.filter(o=>o.x>-30);
+for(let o of obstacles){let ox=Math.max(o.x,Math.min(player.x,o.x+o.width)),oy=o.side===1?o.y+o.height/2:o.y-o.height/2;if(Math.hypot(player.x-ox,player.y-oy)<player.r+17){end();return;}}
+for(let i=orbs.length-1;i>=0;i--){let o=orbs[i];o.phase+=dt*5;if(Math.hypot(player.x-o.x,player.y-o.y)<player.r+o.r+4){score++;document.getElementById('score').textContent=score;burst(o.x,o.y,'#ffe879',12);orbs.splice(i,1);}}
+for(let p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;}particles=particles.filter(p=>p.life>0);
+}
+function draw(){ctx.clearRect(0,0,w,h);
+let grd=ctx.createLinearGradient(0,0,0,h);grd.addColorStop(0,'#111c3b');grd.addColorStop(.5,'#080d20');grd.addColorStop(1,'#151035');ctx.fillStyle=grd;ctx.fillRect(0,0,w,h);
+for(let i=0;i<45;i++){let x=(i*97-world*18%(w+100)+w+100)%(w+100),y=(i*53)%h;ctx.fillStyle=i%3?'#6e8bff55':'#d4eaff88';ctx.fillRect(x,y,2,2);}
+ctx.fillStyle='#1a2d56';ctx.fillRect(0,0,w,58);ctx.fillRect(0,h-58,w,58);ctx.fillStyle='#63edff';ctx.fillRect(0,56,w,2);ctx.fillRect(0,h-58,w,2);
+for(let x=0;x<w;x+=48){ctx.strokeStyle='#334b7a55';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,58);ctx.lineTo(x+25,h-58);ctx.stroke();}
+for(let o of obstacles){ctx.save();ctx.shadowBlur=18;ctx.shadowColor='#ff3d73';ctx.fillStyle='#ff456f';ctx.beginPath();if(o.side===1){ctx.moveTo(o.x,58);ctx.lineTo(o.x+o.width/2,93);ctx.lineTo(o.x+o.width,58);}else{ctx.moveTo(o.x,h-58);ctx.lineTo(o.x+o.width/2,h-93);ctx.lineTo(o.x+o.width,h-58);}ctx.closePath();ctx.fill();ctx.restore();}
+for(let o of orbs){let pulse=Math.sin(o.phase)*2;ctx.save();ctx.shadowBlur=22;ctx.shadowColor='#ffe879';ctx.fillStyle='#fff2a3';ctx.beginPath();ctx.arc(o.x,o.y,o.r+pulse,0,Math.PI*2);ctx.fill();ctx.restore();}
+for(let p of particles){ctx.globalAlpha=Math.max(0,p.life*2);ctx.fillStyle=p.col;ctx.fillRect(p.x,p.y,4,4);}ctx.globalAlpha=1;
+if(player){for(let i=0;i<player.trail.length;i++){let p=player.trail[i];ctx.globalAlpha=i/player.trail.length*.3;ctx.fillStyle='#64f4ff';ctx.beginPath();ctx.arc(p.x,p.y,player.r*i/player.trail.length,0,7);ctx.fill();}ctx.globalAlpha=1;ctx.save();ctx.shadowBlur=25;ctx.shadowColor='#55edff';let g=ctx.createRadialGradient(player.x-4,player.y-5,2,player.x,player.y,player.r+5);g.addColorStop(0,'#fff');g.addColorStop(.4,'#7bf5ff');g.addColorStop(1,'#5b7aff');ctx.fillStyle=g;ctx.beginPath();ctx.arc(player.x,player.y,player.r,0,7);ctx.fill();ctx.restore();}
+}
+})();
+</script></body></html>
